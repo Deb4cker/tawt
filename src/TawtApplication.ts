@@ -1,7 +1,7 @@
-import { TawtElement } from "./TawtElement";
-import { TawtMainPanel } from "./Tawt";
-import { MAIN, BODY } from "./TawtTagNames";
-import { CssProperties } from "./TawtCSSProperties";
+import { TawtElement } from './TawtElement';
+import { TawtMainPanel } from './Tawt';
+import { MAIN, BODY } from './TawtTagNames';
+import { CssProperties } from './TawtCSSProperties';
 
 export class TawtApplication {
     public main: TawtMainPanel;
@@ -15,14 +15,14 @@ export class TawtApplication {
         body.css(CssProperties.HEIGHT, '100vh');
         body.css(CssProperties.OVERFLOW, 'hidden');
 
-        this.main = new TawtMainPanel()
+        this.main = new TawtMainPanel();
         const mainPanel = $(MAIN);
         mainPanel.css(CssProperties.WIDTH, '100%');
         mainPanel.css(CssProperties.HEIGHT, '100%');
 
         const mainPanelElement = this.main.htmlElement;
         if (mainPanelElement) {
-            mainPanelElement.id = "app";
+            mainPanelElement.id = 'app';
             body.append(mainPanelElement);
         }
     }

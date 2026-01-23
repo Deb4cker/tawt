@@ -1,7 +1,7 @@
 export const FontFamilies = Object.freeze({
-    
     System: Object.freeze({
-        DEFAULT: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
+        DEFAULT:
+            '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
     }),
 
     Arial: Object.freeze({
@@ -48,10 +48,9 @@ export const FontFamilies = Object.freeze({
     Impact: Object.freeze({
         STANDARD: 'Impact, Charcoal, sans-serif',
     }),
-
 } as const);
 
 type ValueOf<T> = T[keyof T];
 export type FontFamilies = ValueOf<{
-    [K in keyof typeof FontFamilies]: ValueOf<typeof FontFamilies[K]>
+    [K in keyof typeof FontFamilies]: ValueOf<(typeof FontFamilies)[K]>;
 }>;

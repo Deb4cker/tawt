@@ -42,7 +42,7 @@ export const CssProperties = {
     OVERFLOW: 'overflow',
 } as const;
 
-export type CssProperties = typeof CssProperties[keyof typeof CssProperties];
+export type CssProperties = (typeof CssProperties)[keyof typeof CssProperties];
 
 export const CssDisplay = {
     FLEX: 'flex',
@@ -52,7 +52,7 @@ export const CssDisplay = {
     GRID: 'grid',
     NONE: 'none',
     TABLE: 'table',
-    CONTENTS: 'contents'
+    CONTENTS: 'contents',
 } as const;
 export type CssDisplay = (typeof CssDisplay)[keyof typeof CssDisplay];
 
@@ -61,7 +61,7 @@ export const CssPosition = {
     RELATIVE: 'relative',
     ABSOLUTE: 'absolute',
     FIXED: 'fixed',
-    STICKY: 'sticky'
+    STICKY: 'sticky',
 } as const;
 export type CssPosition = (typeof CssPosition)[keyof typeof CssPosition];
 
@@ -69,13 +69,13 @@ export const CssOverflow = {
     VISIBLE: 'visible',
     HIDDEN: 'hidden',
     SCROLL: 'scroll',
-    AUTO: 'auto'
+    AUTO: 'auto',
 } as const;
 export type CssOverflow = (typeof CssOverflow)[keyof typeof CssOverflow];
 
 export const CssBoxSizing = {
     CONTENT_BOX: 'content-box',
-    BORDER_BOX: 'border-box'
+    BORDER_BOX: 'border-box',
 } as const;
 export type CssBoxSizing = (typeof CssBoxSizing)[keyof typeof CssBoxSizing];
 
@@ -83,14 +83,15 @@ export const CssFlexDirection = {
     ROW: 'row',
     ROW_REVERSE: 'row-reverse',
     COLUMN: 'column',
-    COLUMN_REVERSE: 'column-reverse'
+    COLUMN_REVERSE: 'column-reverse',
 } as const;
-export type CssFlexDirection = (typeof CssFlexDirection)[keyof typeof CssFlexDirection];
+export type CssFlexDirection =
+    (typeof CssFlexDirection)[keyof typeof CssFlexDirection];
 
 export const CssFlexWrap = {
     NO_WRAP: 'nowrap',
     WRAP: 'wrap',
-    WRAP_REVERSE: 'wrap-reverse'
+    WRAP_REVERSE: 'wrap-reverse',
 } as const;
 export type CssFlexWrap = (typeof CssFlexWrap)[keyof typeof CssFlexWrap];
 
@@ -100,7 +101,7 @@ export const CssJustify = {
     CENTER: 'center',
     SPACE_BETWEEN: 'space-between',
     SPACE_AROUND: 'space-around',
-    SPACE_EVENLY: 'space-evenly'
+    SPACE_EVENLY: 'space-evenly',
 } as const;
 export type CssJustify = (typeof CssJustify)[keyof typeof CssJustify];
 
@@ -109,7 +110,7 @@ export const CssAlign = {
     START: 'flex-start',
     END: 'flex-end',
     CENTER: 'center',
-    BASELINE: 'baseline'
+    BASELINE: 'baseline',
 } as const;
 export type CssAlign = (typeof CssAlign)[keyof typeof CssAlign];
 
@@ -117,7 +118,7 @@ export const CssTextAlign = {
     LEFT: 'left',
     RIGHT: 'right',
     CENTER: 'center',
-    JUSTIFY: 'justify'
+    JUSTIFY: 'justify',
 } as const;
 export type CssTextAlign = (typeof CssTextAlign)[keyof typeof CssTextAlign];
 
@@ -134,14 +135,17 @@ export const CssFontWeight = {
     W600: '600',
     W700: '700',
     W800: '800',
-    W900: '900'
+    W900: '900',
 } as const;
-export type CssFontWeight = (typeof CssFontWeight)[keyof typeof CssFontWeight] | string | number;
+export type CssFontWeight =
+    | (typeof CssFontWeight)[keyof typeof CssFontWeight]
+    | string
+    | number;
 
 export const CssFontStyle = {
     NORMAL: 'normal',
     ITALIC: 'italic',
-    OBLIQUE: 'oblique'
+    OBLIQUE: 'oblique',
 } as const;
 export type CssFontStyle = (typeof CssFontStyle)[keyof typeof CssFontStyle];
 
@@ -149,23 +153,25 @@ export const CssTextDecoration = {
     NONE: 'none',
     UNDERLINE: 'underline',
     OVERLINE: 'overline',
-    LINE_THROUGH: 'line-through'
+    LINE_THROUGH: 'line-through',
 } as const;
-export type CssTextDecoration = (typeof CssTextDecoration)[keyof typeof CssTextDecoration];
+export type CssTextDecoration =
+    (typeof CssTextDecoration)[keyof typeof CssTextDecoration];
 
 export const CssTextTransform = {
     NONE: 'none',
     CAPITALIZE: 'capitalize',
     UPPERCASE: 'uppercase',
-    LOWERCASE: 'lowercase'
+    LOWERCASE: 'lowercase',
 } as const;
-export type CssTextTransform = (typeof CssTextTransform)[keyof typeof CssTextTransform];
+export type CssTextTransform =
+    (typeof CssTextTransform)[keyof typeof CssTextTransform];
 
 export const CssWhiteSpace = {
     NORMAL: 'normal',
     NO_WRAP: 'nowrap',
     PRE: 'pre',
-    PRE_WRAP: 'pre-wrap'
+    PRE_WRAP: 'pre-wrap',
 } as const;
 export type CssWhiteSpace = (typeof CssWhiteSpace)[keyof typeof CssWhiteSpace];
 
@@ -178,9 +184,10 @@ export const CssBorderStyle = {
     GROOVE: 'groove',
     RIDGE: 'ridge',
     INSET: 'inset',
-    OUTSET: 'outset'
+    OUTSET: 'outset',
 } as const;
-export type CssBorderStyle = (typeof CssBorderStyle)[keyof typeof CssBorderStyle];
+export type CssBorderStyle =
+    (typeof CssBorderStyle)[keyof typeof CssBorderStyle];
 
 export const CssCursor = {
     AUTO: 'auto',
@@ -191,7 +198,7 @@ export const CssCursor = {
     NOT_ALLOWED: 'not-allowed',
     WAIT: 'wait',
     CROSSHAIR: 'crosshair',
-    HELP: 'help'
+    HELP: 'help',
 } as const;
 export type CssCursor = (typeof CssCursor)[keyof typeof CssCursor];
 
@@ -208,6 +215,6 @@ export const CssColors = {
     ORANGE: 'orange',
     PURPLE: 'purple',
     CYAN: 'cyan',
-    MAGENTA: 'magenta'
+    MAGENTA: 'magenta',
 } as const;
 export type CssColors = (typeof CssColors)[keyof typeof CssColors] | string;
