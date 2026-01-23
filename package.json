@@ -1,43 +1,43 @@
 {
-  "name": "@nico_debach/tawt", 
-  "version": "0.0.1",
-  "description": "TAWT is a jQuery plugin that allows you to create a tooltip for any element. Based on Java Swing's tooltip.",
-  "author": "Nicolas Debacher <ndebacher@gmail.com>",
-  "license": "MIT",
-  "type": "module",
-  "main": "./dist/tawt.umd.cjs",
-  "module": "./dist/tawt.js",
-  "types": "./dist/index.d.ts",
-  "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/tawt.js",
-      "require": "./dist/tawt.umd.cjs"
+    "name": "@nico_debach/tawt",
+    "version": "0.0.1",
+    "description": "TAWT is a jQuery plugin that allows you to create a tooltip for any element. Based on Java Swing's tooltip.",
+    "author": "Nicolas Debacher <ndebacher@gmail.com>",
+    "license": "MIT",
+    "type": "module",
+    "main": "./dist/tawt.umd.cjs",
+    "module": "./dist/tawt.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/tawt.js",
+            "require": "./dist/tawt.umd.cjs"
+        }
+    },
+    "files": [
+        "dist"
+    ],
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc && vite build",
+        "prepublishOnly": "npm run build"
+    },
+    "peerDependencies": {
+        "jquery": ">=4.0.0"
+    },
+    "devDependencies": {
+        "@types/jquery": "^3.5.33",
+        "@types/node": "^25.0.10",
+        "eslint": "^9.39.2",
+        "eslint-config-prettier": "^10.1.8",
+        "jquery": "^4.0.0",
+        "prettier": "^3.8.1",
+        "typescript": "~5.7.2",
+        "vite": "^6.0.0",
+        "vite-plugin-dts": "^4.5.0"
+    },
+    "optionalDependencies": {
+        "@rollup/rollup-linux-x64-gnu": "^4.56.0"
     }
-  },
-  "files": [
-    "dist"
-  ],
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "prepublishOnly": "npm run build"
-  },
-  "peerDependencies": {
-    "jquery": ">=4.0.0"
-  },
-  "devDependencies": {
-    "@types/jquery": "^3.5.33",
-    "@types/node": "^25.0.10",
-    "eslint": "^9.39.2",
-    "eslint-config-prettier": "^10.1.8",
-    "jquery": "^4.0.0",
-    "prettier": "^3.8.1",
-    "typescript": "~5.7.2",
-    "vite": "^6.0.0",
-    "vite-plugin-dts": "^4.5.0"
-  },
-  "optionalDependencies": {
-    "@rollup/rollup-linux-x64-gnu": "^4.56.0"
-  }
 }
