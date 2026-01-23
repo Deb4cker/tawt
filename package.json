@@ -1,6 +1,6 @@
 {
     "name": "tawt",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "description": "TAWT is a jQuery plugin that allows you to create a tooltip for any element. Based on Java Swing's tooltip.",
     "author": "Nicolas Debacher <ndebacher@gmail.com>",
     "license": "MIT",

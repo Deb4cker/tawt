@@ -21,7 +21,7 @@ export default defineConfig({
     plugins: [
         dts({
             rollupTypes: false,
-            tsconfigPath: './tsconfig.json'
+            tsconfigPath: './tsconfig.json',
         }),
     ],
 });
