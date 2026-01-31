@@ -5,8 +5,8 @@ import {
     CssDisplay,
     CssFlexDirection,
     CssJustify,
-} from './TawtCSSProperties';
-import { CssMeasure } from './CssMeasures';
+} from '../css/CssProperties';
+import { CssMeasure } from '../css/CssMeasures';
 
 export abstract class TawtBase {
     protected _jqueryElement: JQuery<HTMLElement>;
@@ -609,13 +609,5 @@ export class TawtElement extends TawtBase {
     public removeClass(className: string): this {
         this._jqueryElement.removeClass(className);
         return this;
-    }
-}
-
-import { MAIN } from './TawtTagNames';
-
-export class TawtMainPanel extends TawtBase {
-    constructor() {
-        super(MAIN);
     }
 }

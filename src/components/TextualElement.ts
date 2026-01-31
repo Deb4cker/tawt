@@ -1,4 +1,4 @@
-import { TawtElement } from './TawtElement';
+import { TawtElement } from '../core/TawtElement';
 
 export class TextualElement extends TawtElement {
     constructor(tagName: string) {
