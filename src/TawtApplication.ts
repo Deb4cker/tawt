@@ -2,6 +2,7 @@ import { TawtElement } from './TawtElement';
 import { TawtMainPanel } from './Tawt';
 import { MAIN, BODY } from './TawtTagNames';
 import { CssProperties } from './TawtCSSProperties';
+import $ from 'jquery';
 
 export class TawtApplication {
     public main: TawtMainPanel;
