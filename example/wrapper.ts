@@ -12,6 +12,7 @@ import { ComplexGridDemo } from './components/ComplexGridDemo.ts';
 import { ListDemo } from './components/ListDemo.ts';
 import { ImageDemo } from './components/ImageDemo.ts';
 import { DynamicDemo } from './components/DynamicDemo.ts';
+import { HttpDemo } from './components/HttpDemo.ts';
 
 export class Wrapper extends TawtPanel {
     constructor() {
@@ -45,7 +46,8 @@ export class Wrapper extends TawtPanel {
             .add(new TableDemo())
             .add(new DynamicDemo())
             .add(new ListDemo())
-            .add(new ImageDemo());
+            .add(new ImageDemo())
+            .add(new HttpDemo());
 
         return demosPanel;
     }

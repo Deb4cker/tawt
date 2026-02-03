@@ -237,6 +237,122 @@ row.addColumn().setWeight(1).setBackground('#4ECDC4'); // 1/3 width
 
 ---
 
+## 🌐 HTTP Client
+
+TAWT includes a built-in HTTP client with a fluent API, using native `fetch` for maximum performance and zero dependencies.
+
+### Quick Start
+
+```typescript
+import { TawtHttp } from 'tawt';
+
+// Simple GET request
+const response = await TawtHttp.get<User>('https://api.example.com/users/1');
+console.log(response.data);
+
+// POST request
+const newUser = await TawtHttp.post<User>('https://api.example.com/users', {
+    name: 'John Doe',
+    email: 'john@example.com',
+});
+```
+
+### Fluent Configuration
+
+```typescript
+import { TawtHttp } from 'tawt';
+
+const api = new TawtHttp()
+    .baseUrl('https://api.example.com')
+    .bearer('your-token-here')
+    .header('X-Custom-Header', 'value')
+    .timeout(5000); // 5 seconds
+
+// All requests use the configured base URL and headers
+const users = await api.get<User[]>('/users');
+const user = await api.post<User>('/users', { name: 'Jane' });
+```
+
+### HTTP Methods
+
+```typescript
+// GET
+const data = await api.get<T>('/endpoint');
+
+// POST
+const created = await api.post<T>('/endpoint', { data });
+
+// PUT
+const updated = await api.put<T>('/endpoint/1', { data });
+
+// PATCH
+const patched = await api.patch<T>('/endpoint/1', { partial });
+
+// DELETE
+const deleted = await api.delete<T>('/endpoint/1');
+```
+
+### Authentication
+
+```typescript
+// Bearer token
+api.bearer('your-jwt-token');
+
+// Basic auth
+api.basic('username', 'password');
+
+// Custom headers
+api.header('Authorization', 'Custom scheme');
+```
+
+### Error Handling
+
+```typescript
+import { TawtHttp, TawtHttpError } from 'tawt';
+
+try {
+    const data = await TawtHttp.get('/api/users/1');
+} catch (error) {
+    if (error instanceof TawtHttpError) {
+        console.log(error.status); // 404
+        console.log(error.statusText); // "Not Found"
+        console.log(error.url); // Full URL
+        console.log(error.response); // Response body
+
+        // Helper methods
+        if (error.isClientError()) {
+            /* 4xx */
+        }
+        if (error.isServerError()) {
+            /* 5xx */
+        }
+        if (error.isNetworkError()) {
+            /* Network failure */
+        }
+    }
+}
+```
+
+### Response Object
+
+```typescript
+const response = await api.get<User>('/users/1');
+
+response.data; // Typed response data
+response.status; // 200
+response.statusText; // "OK"
+response.ok; // true
+response.headers; // Headers object
+
+// Helper methods
+response.isSuccess(); // true for 2xx
+response.isError(); // true for 4xx/5xx
+response.getHeader('Content-Type');
+response.hasHeader('X-Custom');
+```
+
+---
+
 ## 🎨 CSS Styling
 
 ### Compile-Time CSS Loading

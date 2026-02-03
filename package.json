@@ -1,7 +1,7 @@
 {
     "name": "tawt",
-    "version": "0.0.6",
-    "description": "A lightweight, Swing-inspired TypeScript library for building web user interfaces with a fluent, object-oriented API.",
+    "version": "0.0.7",
+    "description": "A lightweight library for building web user interfaces with a fluent, object-oriented API.",
     "author": "Nicolas Debacher <ndebacher@gmail.com>",
     "license": "MIT",
     "sideEffects": false,
