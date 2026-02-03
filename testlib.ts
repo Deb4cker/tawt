@@ -213,12 +213,40 @@ autoIdCard.add(autoTitle);
 autoIdCard.add(explainer);
 autoIdCard.add(listPanel);
 
+// =========================================================================
+// Demo 4: Custom ID via Constructor
+// =========================================================================
+const customIdPanel = new TawtPanel(cardStyle, 'custom-id-panel-container')
+    .setWidth('350px');
+
+const customIdTitle = new TawtLabel('Custom ID Demo', undefined, 'lbl-custom-title')
+    .setFontWeight(CssFontWeight.BOLD);
+
+const customIdBtn = new TawtButton(
+    'Button with Custom ID',
+    () => alert('Clicked button with ID: ' + customIdBtn.getId()),
+    undefined,
+    'btn-custom-id-123'
+);
+customIdBtn.setPadding('10px')
+    .setBackground(CssColors.GREEN)
+    .setColor(CssColors.WHITE)
+    .setBorderRadius('6px')
+    .setCursor(CssCursor.POINTER);
+
+const checkIdLabel = new TawtLabel('Inspect me to see ID="btn-custom-id-123"');
+
+customIdPanel.add(customIdTitle)
+    .add(customIdBtn)
+    .add(checkIdLabel);
+
 // -------------------------------------------------------------------------
 // 5. Mount Application
 // -------------------------------------------------------------------------
 contentGrid.add(form);
 contentGrid.add(dynamicCard);
 contentGrid.add(autoIdCard);
+contentGrid.add(customIdPanel);
 
 appPannel.add(header);
 appPannel.add(contentGrid);

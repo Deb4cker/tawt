@@ -50,11 +50,16 @@ export abstract class TawtBase {
      * Create a new TawtBase.
      * @param tagName The HTML tag name to create (e.g. 'div', 'button').
      * @param cssClass Optional TawtCSSClass to apply.
+     * @param id Optional custom ID. If not provided, an auto-ID will be generated.
      */
-    constructor(tagName: string, cssClass?: TawtCSSClass) {
+    constructor(tagName: string, cssClass?: TawtCSSClass, id?: string) {
         this._htmlElement = document.createElement(tagName);
         if (cssClass) {
             this.applyCSSClass(cssClass);
+        }
+
+        if (id) {
+            this._htmlElement.id = id;
         }
 
         // Auto-assign ID if not present

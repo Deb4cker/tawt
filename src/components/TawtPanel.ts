@@ -3,7 +3,7 @@ import { TawtCSSClass } from '../css';
 import { TagNames } from '../dom';
 
 export class TawtPanel extends TawtElement {
-    constructor(cssClass?: TawtCSSClass) {
-        super(TagNames.DIV, cssClass);
+    constructor(cssClass?: TawtCSSClass, id?: string) {
+        super(TagNames.DIV, cssClass, id);
     }
 }

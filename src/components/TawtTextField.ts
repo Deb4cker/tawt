@@ -3,8 +3,8 @@ import { TawtCSSClass } from '../css';
 import { TagNames } from '../dom';
 
 export class TawtTextField extends TawtFormElement {
-    constructor(initialText?: string, cssClass?: TawtCSSClass) {
-        super(TagNames.INPUT, cssClass);
+    constructor(initialText?: string, cssClass?: TawtCSSClass, id?: string) {
+        super(TagNames.INPUT, cssClass, id);
         this.setAttribute('type', 'text');
         this.setValue(initialText || '');
     }

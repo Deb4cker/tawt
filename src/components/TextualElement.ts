@@ -2,8 +2,8 @@ import { TawtElement } from '../core';
 import { TawtCSSClass } from '../css';
 
 export class TextualElement extends TawtElement {
-    constructor(tagName: string, cssClass?: TawtCSSClass) {
-        super(tagName, cssClass);
+    constructor(tagName: string, cssClass?: TawtCSSClass, id?: string) {
+        super(tagName, cssClass, id);
     }
 
     public getValue(): string {

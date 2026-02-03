@@ -21,8 +21,8 @@ import { TawtCSSClass } from '../css';
  * ```
  */
 export class TawtForm extends TawtElement {
-    constructor(cssClass?: TawtCSSClass) {
-        super(TagNames.FORM, cssClass);
+    constructor(cssClass?: TawtCSSClass, id?: string) {
+        super(TagNames.FORM, cssClass, id);
     }
 
     /**

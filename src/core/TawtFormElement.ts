@@ -10,8 +10,8 @@ import { TawtCSSClass } from '../css';
  * within a `TawtForm`.
  */
 export abstract class TawtFormElement extends TawtElement {
-    constructor(tagName: string, cssClass?: TawtCSSClass) {
-        super(tagName, cssClass);
+    constructor(tagName: string, cssClass?: TawtCSSClass, id?: string) {
+        super(tagName, cssClass, id);
         // Ensure name attribute exists for accessibility and form data
         if (!this.getAttribute('name')) {
             this.setAttribute('name', this.getId());

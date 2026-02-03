@@ -6,9 +6,10 @@ export class TawtButton extends TawtElement {
     constructor(
         text?: string,
         onClick?: (e: any) => void,
-        cssClass?: TawtCSSClass
+        cssClass?: TawtCSSClass,
+        id?: string
     ) {
-        super(TagNames.BUTTON, cssClass);
+        super(TagNames.BUTTON, cssClass, id);
         this.setText(text || '');
         if (onClick) {
             this.onClick(onClick);
