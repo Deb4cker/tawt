@@ -17,7 +17,10 @@ export class CssFontLoader {
      * @param family The font family name (e.g., "Inter", "Roboto").
      * @param weights Optional array of weights (e.g., [400, 700]). Defaults to 400.
      */
-    public static loadGoogleFont(family: string, weights: number[] = [400]): void {
+    public static loadGoogleFont(
+        family: string,
+        weights: number[] = [400]
+    ): void {
         const familyParam = family.replace(/ /g, '+');
         const weightParam = weights.join(';');
         const url = `https://fonts.googleapis.com/css2?family=${familyParam}:wght@${weightParam}&display=swap`;
@@ -36,7 +39,8 @@ export class CssFontLoader {
      */
     public static loadViaLink(url: string): void {
         const linkId = `tawt-font-${CssFontLoader.hashCode(url)}`;
-        if (typeof document !== 'undefined' && document.getElementById(linkId)) return;
+        if (typeof document !== 'undefined' && document.getElementById(linkId))
+            return;
 
         if (typeof document !== 'undefined') {
             const link = document.createElement('link');
@@ -48,11 +52,13 @@ export class CssFontLoader {
     }
 
     private static hashCode(str: string): number {
-        let hash = 0, i, chr;
+        let hash = 0,
+            i,
+            chr;
         if (str.length === 0) return hash;
         for (i = 0; i < str.length; i++) {
             chr = str.charCodeAt(i);
-            hash = ((hash << 5) - hash) + chr;
+            hash = (hash << 5) - hash + chr;
             hash |= 0;
         }
         return hash;

@@ -3,7 +3,11 @@ import { TawtCSSClass } from '../css';
 import { TagNames } from '../dom';
 
 export class TawtButton extends TawtElement {
-    constructor(text?: string, onClick?: (e: any) => void, cssClass?: TawtCSSClass) {
+    constructor(
+        text?: string,
+        onClick?: (e: any) => void,
+        cssClass?: TawtCSSClass
+    ) {
         super(TagNames.BUTTON, cssClass);
         this.setText(text || '');
         if (onClick) {

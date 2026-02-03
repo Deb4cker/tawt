@@ -23,7 +23,7 @@ import {
     CssColors,
     CssMeasure,
     FontFamilies,
-    TawtCSSClass
+    TawtCSSClass,
 } from './css';
 
 import { Events, TawtElement, TawtBase, TawtApplication } from './core';
@@ -34,7 +34,7 @@ import {
     TawtTextField,
     TawtPanel,
     TawtMainPanel,
-    TextualElement
+    TextualElement,
 } from './components';
 
 export function tawt() {
@@ -63,7 +63,7 @@ export function tawt() {
                 CssWhiteSpace,
                 CssBorderStyle,
                 CssCursor,
-                CssColors
+                CssColors,
             },
             cssMeasures: { CssMeasure },
             cssFontFamilies: { FontFamilies },
@@ -81,6 +81,6 @@ export function tawt() {
             tawtPanel: TawtPanel,
             tawtMainPanel: TawtMainPanel,
             textualElement: TextualElement,
-        }
+        },
     };
 }

@@ -22,7 +22,7 @@ import {
     CssTimingFunction,
     TawtApplication,
     FontFamilies,
-    CssFontLoader
+    CssFontLoader,
 } from 'tawt';
 
 // -------------------------------------------------------------------------
@@ -76,14 +76,16 @@ headerIdStyle.fontWeight = CssFontWeight.BOLD;
 
 // --- App Container ---
 const appPannel = new TawtPanel();
-appPannel.setSize(100, CssMeasure.VW, 100, CssMeasure.VH)
-    .setFontFamily(FontFamilies.Inter.STANDARD)
+appPannel
+    .setSize(100, CssMeasure.VW, 100, CssMeasure.VH)
+    .setFontFamily('Inter')
     .setBackground('#f0f2f5')
     .setDisplay(CssDisplay.FLEX)
     .setFlexDirection(CssFlexDirection.COLUMN);
 
 // --- Header ---
 const header = new TawtLabel('Tawt Library Showcase')
+    .setFontFamily(FontFamilies.ComicSans.COMIC_SANS_MS)
     .applyCSSId(headerIdStyle); // Applies the ID #unique-main-header
 
 // --- Content Grid ---
@@ -96,23 +98,27 @@ const contentGrid = new TawtPanel()
 // =========================================================================
 // Demo 1: The Form (TawtForm)
 // =========================================================================
-const formTitle = new TawtLabel('Login Form Demo').setFontWeight(CssFontWeight.BOLD);
+const formTitle = new TawtLabel('Login Form Demo').setFontWeight(
+    CssFontWeight.BOLD
+);
 
-const userField = new TawtTextField(undefined, inputStyle)
-    .setPlaceholder('Username (try "admin")');
+const userField = new TawtTextField(undefined, inputStyle).setPlaceholder(
+    'Username (try "admin")'
+);
 
 const passField = new TawtTextField(undefined, inputStyle)
     .setAttribute('type', 'password')
     .setPlaceholder('Password');
 
 const submitBtn = new TawtButton('Login');
-submitBtn.setPadding('10px')
+submitBtn
+    .setPadding('10px')
     .setBackground(CssColors.BLUE)
     .setColor(CssColors.WHITE)
     .setBorderRadius('6px')
     .setCursor(CssCursor.POINTER)
-    .on(Mouse.ENTER, (e) => (e.target as HTMLElement).style.opacity = '0.9')
-    .on(Mouse.LEAVE, (e) => (e.target as HTMLElement).style.opacity = '1');
+    .on(Mouse.ENTER, (e) => ((e.target as HTMLElement).style.opacity = '0.9'))
+    .on(Mouse.LEAVE, (e) => ((e.target as HTMLElement).style.opacity = '1'));
 
 const form = new TawtForm()
     .applyCSSClass(cardStyle) // Reusing the card class
@@ -130,15 +136,14 @@ form.onSubmit(() => {
     alert(`Form Submitted!\nUser: ${user}\nID: ${userField.getId()}`);
 });
 
-
 // =========================================================================
 // Demo 2: Dynamic ID Styling & Events
 // =========================================================================
-const dynamicCard = new TawtPanel()
-    .applyCSSClass(cardStyle)
-    .setWidth('350px');
+const dynamicCard = new TawtPanel().applyCSSClass(cardStyle).setWidth('350px');
 
-const dynTitle = new TawtLabel('Dynamic Interactions').setFontWeight(CssFontWeight.BOLD);
+const dynTitle = new TawtLabel('Dynamic Interactions').setFontWeight(
+    CssFontWeight.BOLD
+);
 const infoLabel = new TawtLabel('Hover over the button to see dynamic styles.');
 
 // Create a unique style for this button
@@ -150,12 +155,16 @@ magicStyle.color = CssColors.WHITE;
 magicStyle.borderRadius = '50px';
 magicStyle.textAlign = CssAlign.CENTER;
 magicStyle.cursor = CssCursor.POINTER;
-magicStyle.transition = transition(CssProperties.ALL, 0.3, CssTimingFunction.EASE);
+magicStyle.transition = transition(
+    CssProperties.ALL,
+    0.3,
+    CssTimingFunction.EASE
+);
 
 const magicBtn = new TawtButton('Magic Button')
     .applyCSSId(magicStyle)
     .on(Mouse.CLICK, () => {
-        // Direct DO manipulation allowed via generic event if needed, 
+        // Direct DO manipulation allowed via generic event if needed,
         // but typically we'd change state or classes.
         alert('Magic happens!');
     });
@@ -165,30 +174,37 @@ dynamicCard.add(dynTitle);
 dynamicCard.add(infoLabel);
 dynamicCard.add(magicBtn);
 
-
 // =========================================================================
 // Demo 3: Auto-Generated IDs
 // =========================================================================
-const autoIdCard = new TawtPanel()
-    .applyCSSClass(cardStyle)
-    .setWidth('350px');
+const autoIdCard = new TawtPanel().applyCSSClass(cardStyle).setWidth('350px');
 
-const autoTitle = new TawtLabel('Auto-ID Generation').setFontWeight(CssFontWeight.BOLD);
-const explainer = new TawtLabel('The elements below have auto-generated IDs based on the global pattern set at the top.');
+const autoTitle = new TawtLabel('Auto-ID Generation').setFontWeight(
+    CssFontWeight.BOLD
+);
+const explainer = new TawtLabel(
+    'The elements below have auto-generated IDs based on the global pattern set at the top.'
+);
 
-const listPanel = new TawtPanel().setFlex(CssFlexDirection.COLUMN).setGap('10px');
+const listPanel = new TawtPanel()
+    .setFlex(CssFlexDirection.COLUMN)
+    .setGap('10px');
 
 // Creating items in a loop
 for (let i = 1; i <= 3; i++) {
     const item = new TawtLabel(`Item ${i}`);
-    item.setPadding('8px')
-        .setBackground('#eee')
-        .setBorderRadius('4px');
+    item.setPadding('8px').setBackground('#eee').setBorderRadius('4px');
 
     // We can read the ID immediately
-    const idLabel = new TawtLabel(`(ID: ${item.getId()})`).setFontSize('12px').setColor('#666');
+    const idLabel = new TawtLabel(`(ID: ${item.getId()})`)
+        .setFontSize('12px')
+        .setColor('#666');
 
-    const row = new TawtPanel().setFlex(CssFlexDirection.ROW, CssJustify.SPACE_BETWEEN, CssAlign.CENTER);
+    const row = new TawtPanel().setFlex(
+        CssFlexDirection.ROW,
+        CssJustify.SPACE_BETWEEN,
+        CssAlign.CENTER
+    );
     row.add(item).add(idLabel);
     listPanel.add(row);
 }

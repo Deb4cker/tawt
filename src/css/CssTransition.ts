@@ -3,7 +3,7 @@ import { CssTimingFunction } from './CssProperties';
 /**
  * Helper to generate a CSS transition string.
  * Usage: style.transition = transition(CssProperties.ALL, 0.3, CssTimingFunction.EASE);
- * 
+ *
  * @param property The CSS property to animate (e.g. 'all', 'opacity', 'width').
  * @param duration The duration in seconds (if number) or string (e.g. '300ms').
  * @param timingFunction The timing function (e.g. 'ease', 'linear').

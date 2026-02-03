@@ -26,7 +26,7 @@ export default defineConfig({
     ],
     resolve: {
         alias: {
-            'tawt': resolve(__dirname, 'src/index.ts'),
+            tawt: resolve(__dirname, 'src/index.ts'),
         },
     },
 });

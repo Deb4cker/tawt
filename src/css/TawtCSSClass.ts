@@ -14,9 +14,7 @@ export class TawtCSSClass extends TawtBaseCSS {
         return this._className;
     }
 
-    constructor(
-        className?: string,
-    ) {
+    constructor(className?: string) {
         super();
         if (className) {
             this._className = className;
@@ -29,7 +27,10 @@ export class TawtCSSClass extends TawtBaseCSS {
     /**
      * Invalidate cache when property changes.
      */
-    protected onPropertyChange(_property: string, _value: string | number | undefined): void {
+    protected onPropertyChange(
+        _property: string,
+        _value: string | number | undefined
+    ): void {
         this._isDirty = true;
         this._cachedRules = null;
     }
@@ -42,7 +43,10 @@ export class TawtCSSClass extends TawtBaseCSS {
         // If not dirty and we have a cache, try injecting existing rules (Registry handles deduplication)
         if (!this._isDirty && this._cachedRules !== null) {
             if (this._cachedRules) {
-                TawtStyleRegistry.getInstance().inject(this._className, this._cachedRules);
+                TawtStyleRegistry.getInstance().inject(
+                    this._className,
+                    this._cachedRules
+                );
             }
             return;
         }

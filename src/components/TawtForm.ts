@@ -6,11 +6,11 @@ import { TawtCSSClass } from '../css';
 
 /**
  * Represents a logical form container.
- * 
+ *
  * DESIGN:
  * Acts as a wrapper for `<form>`. It provides structured methods to add inputs (`TawtFormElement`)
  * and handles form submission logic (prevent default).
- * 
+ *
  * USAGE:
  * ```typescript
  * const form = new TawtForm();
@@ -21,7 +21,6 @@ import { TawtCSSClass } from '../css';
  * ```
  */
 export class TawtForm extends TawtElement {
-
     constructor(cssClass?: TawtCSSClass) {
         super(TagNames.FORM, cssClass);
     }

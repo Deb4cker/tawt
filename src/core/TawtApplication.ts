@@ -5,7 +5,7 @@ import { body } from '../dom';
 
 /**
  * The main application entry point for Tawt.
- * 
+ *
  * RESPONSIBILITY:
  * This class initializes the document body styles and sets up the root `TawtMainPanel`.
  * It acts as the container for all other Tawt components.

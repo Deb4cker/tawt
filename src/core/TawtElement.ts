@@ -6,29 +6,32 @@ import {
     CssJustify,
     CssMeasure,
     TawtCSSClass,
-    TawtCSSId
+    TawtCSSId,
 } from '../css';
 
 /**
  * Base abstract class for all Tawt components.
- * 
+ *
  * DESIGN NOTE:
  * This class wraps a native `HTMLElement`. It provides a fluent API similar to
  * Java Swing, abstracting away the direct DOM manipulation.
- * 
+ *
  * INTERNAL USAGE:
  * Contributors should avoid accessing `_htmlElement` directly unless implementing
  * a new core feature that cannot be achieved via existing methods.
  */
 export abstract class TawtBase {
     private static _uniqueIdCounter = 0;
-    private static _idGenerator: (index: number) => string = (i) => `tawt-uid-${i}`;
+    private static _idGenerator: (index: number) => string = (i) =>
+        `tawt-uid-${i}`;
 
     /**
      * Configure the pattern used for auto-generated IDs.
      * @param generator A function that takes the current index and returns an ID string, OR a simple prefix string.
      */
-    public static setAutoIdPattern(pattern: string | ((index: number) => string)) {
+    public static setAutoIdPattern(
+        pattern: string | ((index: number) => string)
+    ) {
         if (typeof pattern === 'string') {
             TawtBase._idGenerator = (i) => `${pattern}${i}`;
             return;
@@ -56,16 +59,18 @@ export abstract class TawtBase {
 
         // Auto-assign ID if not present
         if (!this._htmlElement.id) {
-            this._htmlElement.id = TawtBase._idGenerator(TawtBase._uniqueIdCounter++);
+            this._htmlElement.id = TawtBase._idGenerator(
+                TawtBase._uniqueIdCounter++
+            );
         }
     }
 
     /**
      * Applies a set of CSS properties defined in a `TawtCSSClass` object.
-     * 
+     *
      * @param cssClass The TawtCSSClass instance containing style definitions.
      * @returns this instance for method chaining.
-     * 
+     *
      * IMPLEMENTATION DETAIL:
      * Iterates over valid properties in the TawtCSSClass and applies them via `setCSS`.
      */
@@ -106,7 +111,7 @@ export abstract class TawtBase {
 
     /**
      * Exposes the underlying `HTMLElement` for cases where direct DOM access is required.
-     * 
+     *
      * CAUTION:
      * Direct manipulation of this element may bypass Tawt's internal state tracking consistent logic.
      * Use with care.
@@ -121,10 +126,10 @@ export abstract class TawtBase {
 
     /**
      * Sets a single CSS property on the element.
-     * 
+     *
      * @param property The CSS property name (kebab-case preferred, e.g., 'background-color').
      * @param value The value to apply.
-     * 
+     *
      * NOTE:
      * Uses `style.setProperty` to ensure compatibility and correct handling of priority (though priority is not currently exposed).
      */
@@ -388,16 +393,37 @@ export abstract class TawtBase {
      */
     public setPadding(padding: string | number): this;
     public setPadding(padding: number, unit: CssMeasure): this;
-    public setPadding(top: number, right: number, bottom: number, left: number, unit?: CssMeasure): this;
-    public setPadding(arg1: string | number, arg2?: CssMeasure | number, arg3?: number, arg4?: number, unit?: CssMeasure): this {
-        if (typeof arg1 === 'number' && typeof arg2 === 'number' && typeof arg3 === 'number' && typeof arg4 === 'number') {
+    public setPadding(
+        top: number,
+        right: number,
+        bottom: number,
+        left: number,
+        unit?: CssMeasure
+    ): this;
+    public setPadding(
+        arg1: string | number,
+        arg2?: CssMeasure | number,
+        arg3?: number,
+        arg4?: number,
+        unit?: CssMeasure
+    ): this {
+        if (
+            typeof arg1 === 'number' &&
+            typeof arg2 === 'number' &&
+            typeof arg3 === 'number' &&
+            typeof arg4 === 'number'
+        ) {
             const u = unit || CssMeasure.PX;
-            return this.setCSS(CssProperties.PADDING, `${arg1}${u} ${arg2}${u} ${arg3}${u} ${arg4}${u}`);
+            return this.setCSS(
+                CssProperties.PADDING,
+                `${arg1}${u} ${arg2}${u} ${arg3}${u} ${arg4}${u}`
+            );
         }
 
-        const value = arg2 && Object.values(CssMeasure).includes(arg2 as CssMeasure)
-            ? `${arg1}${arg2}`
-            : arg1;
+        const value =
+            arg2 && Object.values(CssMeasure).includes(arg2 as CssMeasure)
+                ? `${arg1}${arg2}`
+                : arg1;
         return this.setCSS(CssProperties.PADDING, value);
     }
 
@@ -409,16 +435,37 @@ export abstract class TawtBase {
      */
     public setMargin(margin: string | number): this;
     public setMargin(margin: number, unit: CssMeasure): this;
-    public setMargin(top: number, right: number, bottom: number, left: number, unit?: CssMeasure): this;
-    public setMargin(arg1: string | number, arg2?: CssMeasure | number, arg3?: number, arg4?: number, unit?: CssMeasure): this {
-        if (typeof arg1 === 'number' && typeof arg2 === 'number' && typeof arg3 === 'number' && typeof arg4 === 'number') {
+    public setMargin(
+        top: number,
+        right: number,
+        bottom: number,
+        left: number,
+        unit?: CssMeasure
+    ): this;
+    public setMargin(
+        arg1: string | number,
+        arg2?: CssMeasure | number,
+        arg3?: number,
+        arg4?: number,
+        unit?: CssMeasure
+    ): this {
+        if (
+            typeof arg1 === 'number' &&
+            typeof arg2 === 'number' &&
+            typeof arg3 === 'number' &&
+            typeof arg4 === 'number'
+        ) {
             const u = unit || CssMeasure.PX;
-            return this.setCSS(CssProperties.MARGIN, `${arg1}${u} ${arg2}${u} ${arg3}${u} ${arg4}${u}`);
+            return this.setCSS(
+                CssProperties.MARGIN,
+                `${arg1}${u} ${arg2}${u} ${arg3}${u} ${arg4}${u}`
+            );
         }
 
-        const value = arg2 && Object.values(CssMeasure).includes(arg2 as CssMeasure)
-            ? `${arg1}${arg2}`
-            : arg1;
+        const value =
+            arg2 && Object.values(CssMeasure).includes(arg2 as CssMeasure)
+                ? `${arg1}${arg2}`
+                : arg1;
         return this.setCSS(CssProperties.MARGIN, value);
     }
 
@@ -628,10 +675,12 @@ export abstract class TawtBase {
             const element = node as HTMLElement;
             const tagName = element.tagName.toLowerCase();
             const attributes = Array.from(element.attributes)
-                .map(attr => `${attr.name}="${attr.value}"`)
+                .map((attr) => `${attr.name}="${attr.value}"`)
                 .join(' ');
 
-            const startTag = attributes ? `<${tagName} ${attributes}>` : `<${tagName}>`;
+            const startTag = attributes
+                ? `<${tagName} ${attributes}>`
+                : `<${tagName}>`;
             const childNodes = Array.from(element.childNodes);
 
             if (childNodes.length === 0) {
@@ -639,8 +688,8 @@ export abstract class TawtBase {
             }
 
             const childrenHTML = childNodes
-                .map(child => this.formatNode(child, level + 1))
-                .filter(s => s.length > 0)
+                .map((child) => this.formatNode(child, level + 1))
+                .filter((s) => s.length > 0)
                 .join('\n');
 
             return `${indent}${startTag}\n${childrenHTML}\n${indent}</${tagName}>`;
@@ -711,10 +760,7 @@ export abstract class TawtBase {
     /**
      * Add an event listener.
      */
-    public on(
-        event: string,
-        handler: (event: Event) => void
-    ): this {
+    public on(event: string, handler: (event: Event) => void): this {
         this._htmlElement.addEventListener(event, handler);
         return this;
     }
@@ -722,14 +768,11 @@ export abstract class TawtBase {
     /**
      * Remove an event listener.
      */
-    public off(
-        event: string,
-        handler?: (event: Event) => void
-    ): this {
+    public off(event: string, handler?: (event: Event) => void): this {
         if (handler) {
             this._htmlElement.removeEventListener(event, handler);
         }
-        // Note: Without handler, removeEventListener doesn't work like jQuery's .off(). 
+        // Note: Without handler, removeEventListener doesn't work like jQuery's .off().
         // Native DOM requires the specific handler instance to remove it.
         // For strict compatibility we'd need to store handlers, but for now we follow native behavior.
         return this;
@@ -753,7 +796,9 @@ export abstract class TawtBase {
             return this;
         }
 
-        this._htmlElement.appendChild(document.createTextNode(String(component)));
+        this._htmlElement.appendChild(
+            document.createTextNode(String(component))
+        );
         return this;
     }
 
@@ -766,12 +811,15 @@ export abstract class TawtBase {
      * @param destination Selector string (e.g. '#app', 'body') or HTMLElement. Defaults to 'body'.
      */
     public mount(destination: string | HTMLElement = 'body'): this {
-        const target = typeof destination === 'string'
-            ? document.querySelector(destination)
-            : destination;
+        const target =
+            typeof destination === 'string'
+                ? document.querySelector(destination)
+                : destination;
 
         if (!target) {
-            throw new Error(`Tawt: Target element not found for selector "${destination}"`);
+            throw new Error(
+                `Tawt: Target element not found for selector "${destination}"`
+            );
         }
 
         target.appendChild(this._htmlElement);

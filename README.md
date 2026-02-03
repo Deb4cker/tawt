@@ -260,13 +260,15 @@ headerIdStyle.fontWeight = CssFontWeight.BOLD;
 const appPannel = new TawtPanel();
 appPannel
     .setSize(100, CssMeasure.VW, 100, CssMeasure.VH)
-    .setFontFamily(FontFamilies.Inter.STANDARD)
+    .setFontFamily('Inter')
     .setBackground('#f0f2f5')
     .setDisplay(CssDisplay.FLEX)
     .setFlexDirection(CssFlexDirection.COLUMN);
 
 // --- Header ---
-const header = new TawtLabel('Tawt Library Showcase').applyCSSId(headerIdStyle); // Applies the ID #unique-main-header
+const header = new TawtLabel('Tawt Library Showcase')
+    .setFontFamily(FontFamilies.ComicSans.COMIC_SANS_MS)
+    .applyCSSId(headerIdStyle); // Applies the ID #unique-main-header
 
 // --- Content Grid ---
 const contentGrid = new TawtPanel()

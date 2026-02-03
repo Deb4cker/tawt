@@ -201,7 +201,9 @@ export const CssProperties = {
     WILL_CHANGE: 'will-change',
 } as const;
 
-export type CssProperties = (typeof CssProperties)[keyof typeof CssProperties] | string;
+export type CssProperties =
+    | (typeof CssProperties)[keyof typeof CssProperties]
+    | string;
 
 export const CssTimingFunction = {
     LINEAR: 'linear',
@@ -212,7 +214,8 @@ export const CssTimingFunction = {
     STEP_START: 'step-start',
     STEP_END: 'step-end',
 } as const;
-export type CssTimingFunction = (typeof CssTimingFunction)[keyof typeof CssTimingFunction];
+export type CssTimingFunction =
+    (typeof CssTimingFunction)[keyof typeof CssTimingFunction];
 
 // Re-exporting enums for convenience (unchanged from previous)
 export const CssDisplay = {
