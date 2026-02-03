@@ -24,4 +24,9 @@ export default defineConfig({
             tsconfigPath: './tsconfig.json',
         }),
     ],
+    resolve: {
+        alias: {
+            'tawt': resolve(__dirname, 'src/index.ts'),
+        },
+    },
 });

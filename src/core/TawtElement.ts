@@ -48,10 +48,8 @@ export abstract class TawtBase {
      * Iterates over valid properties in the TawtCSSClass and applies them via `setCSS`.
      */
     public applyCSSClass(cssClass: TawtCSSClass): this {
-        const props = cssClass.getValidProperties();
-        Object.entries(props).forEach(([property, value]) => {
-            this.setCSS(property, value);
-        });
+        cssClass.ensureInjected();
+        this._htmlElement.className = cssClass.className;
         return this;
     }
 

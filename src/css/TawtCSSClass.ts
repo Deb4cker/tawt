@@ -17,6 +17,7 @@ import {
     CssColors,
     CssProperties,
 } from './CssProperties';
+import { TawtStyleRegistry } from './TawtStyleRegistry';
 
 /**
  * Represents a set of CSS styles that can be applied to TawtElements.
@@ -70,6 +71,129 @@ export class TawtCSSClass {
     private _cursor: CssCursor | undefined;
     private _gap: string | number | undefined;
     private _overflow: CssOverflow | undefined;
+
+    private static _autoIdCounter = 0;
+    private _className: string;
+
+    public get className(): string {
+        return this._className;
+    }
+
+    constructor(
+        className?: string,
+        // ... params ...
+        display?: CssDisplay,
+        boxSizing?: CssBoxSizing,
+        position?: CssPosition,
+        top?: string | number,
+        right?: string | number,
+        bottom?: string | number,
+        left?: string | number,
+        width?: string | number,
+        height?: string | number,
+        margin?: string | number,
+        padding?: string | number,
+        border?: string,
+        borderColor?: string,
+        borderStyle?: CssBorderStyle,
+        borderWidth?: string | number,
+        borderRadius?: string | number,
+        flex?: string | number,
+        flexDirection?: CssFlexDirection,
+        flexWrap?: CssFlexWrap,
+        justifyContent?: CssJustify,
+        alignItems?: CssAlign,
+        alignSelf?: CssAlign,
+        justifySelf?: CssAlign,
+        justifyItems?: CssAlign,
+        alignContent?: CssAlign,
+        flexGrow?: string | number,
+        flexShrink?: string | number,
+        flexBasis?: string | number,
+        order?: string | number,
+        color?: CssColors,
+        backgroundColor?: CssColors,
+        fontSize?: string | number,
+        fontWeight?: CssFontWeight,
+        fontFamily?: string,
+        textAlign?: CssTextAlign,
+        textDecoration?: CssTextDecoration,
+        textTransform?: CssTextTransform,
+        whiteSpace?: CssWhiteSpace,
+        cursor?: CssCursor,
+        gap?: string | number,
+        overflow?: CssOverflow,
+    ) {
+        if (className) {
+            this._className = className;
+        } else {
+            this._className = `tawt-cls-${TawtCSSClass._autoIdCounter++}`;
+        }
+
+        this._display = display;
+        this._boxSizing = boxSizing;
+        this._position = position;
+        this._top = top;
+        this._right = right;
+        this._bottom = bottom;
+        this._left = left;
+        this._width = width;
+        this._height = height;
+        this._margin = margin;
+        this._padding = padding;
+        this._border = border;
+        this._borderColor = borderColor;
+        this._borderStyle = borderStyle;
+        this._borderWidth = borderWidth;
+        this._borderRadius = borderRadius;
+        this._flex = flex;
+        this._flexDirection = flexDirection;
+        this._flexWrap = flexWrap;
+        this._justifyContent = justifyContent;
+        this._alignItems = alignItems;
+        this._alignSelf = alignSelf;
+        this._justifySelf = justifySelf;
+        this._justifyItems = justifyItems;
+        this._alignContent = alignContent;
+        this._flexGrow = flexGrow;
+        this._flexShrink = flexShrink;
+        this._flexBasis = flexBasis;
+        this._order = order;
+        this._color = color;
+        this._backgroundColor = backgroundColor;
+        this._fontSize = fontSize;
+        this._fontWeight = fontWeight;
+        this._fontFamily = fontFamily;
+        this._textAlign = textAlign;
+        this._textDecoration = textDecoration;
+        this._textTransform = textTransform;
+        this._whiteSpace = whiteSpace;
+        this._cursor = cursor;
+        this._gap = gap;
+        this._overflow = overflow;
+        // Deprecated: Constructor injection removed in favor of lazy injection via ensureInjected()
+        // which captures properties set after instantiation.
+    }
+
+    /**
+     * Compiles the current properties into a CSS rule and injects it into the DOM
+     * if it hasn't been injected already.
+     */
+    public ensureInjected(): void {
+        if (!this._className) return;
+        const props = this.getValidProperties();
+        const rules = Object.entries(props)
+            // Convert kebab-case property values if needed, though getValidProperties returns raw string/numbers.
+            // We just map key: value.
+            .map(([prop, val]) => `${prop}: ${val}`)
+            .join('; ');
+
+        if (rules) {
+            TawtStyleRegistry.getInstance().inject(this._className, rules);
+        } else {
+            console.warn(`Tawt: No properties found for class .${this._className} during ensureInjected()`);
+        }
+    }
 
     // Display
     public set display(value: CssDisplay | undefined) {
