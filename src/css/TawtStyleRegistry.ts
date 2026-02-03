@@ -60,7 +60,6 @@ export class TawtStyleRegistry {
     private injectSelector(selector: string, cssRules: string) {
         if (!selector || this.injectedClasses.has(selector)) return;
 
-        console.log(`Tawt: Injecting style for ${selector}: ${cssRules}`);
         this.ensureStyleElement();
 
         if (this.styleElement && this.styleElement.sheet) {

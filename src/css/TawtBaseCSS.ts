@@ -43,6 +43,14 @@ export abstract class TawtBaseCSS {
     }
 
     /**
+     * Hook to notify subclasses when a property changes.
+     * Can be overridden to implement dirty checking or other logic.
+     */
+    protected onPropertyChange(_property: string, _value: string | number | undefined): void {
+        // Default no-op
+    }
+
+    /**
      * Internal helper to set properties. Not exposed publicly.
      */
     private setProperty(property: string, value: string | number | undefined) {
@@ -51,6 +59,7 @@ export abstract class TawtBaseCSS {
             return;
         }
         this._properties.set(property, value);
+        this.onPropertyChange(property, value);
     }
 
     private getProperty(property: string): string | number | undefined {

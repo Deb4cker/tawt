@@ -190,6 +190,7 @@ import {
     CssProperties,
     CssTimingFunction,
     TawtApplication,
+    FontFamilies,
 } from 'tawt';
 
 // -------------------------------------------------------------------------
@@ -242,6 +243,7 @@ headerIdStyle.fontWeight = CssFontWeight.BOLD;
 const appPannel = new TawtPanel();
 appPannel
     .setSize(100, CssMeasure.VW, 100, CssMeasure.VH)
+    .setFontFamily(FontFamilies.Inter.STANDARD)
     .setBackground('#f0f2f5')
     .setDisplay(CssDisplay.FLEX)
     .setFlexDirection(CssFlexDirection.COLUMN);
