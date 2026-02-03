@@ -64,10 +64,19 @@ export abstract class TawtBase {
 
         // Auto-assign ID if not present
         if (!this._htmlElement.id) {
-            this._htmlElement.id = TawtBase._idGenerator(
-                TawtBase._uniqueIdCounter++
-            );
+            this._htmlElement.id = TawtBase._idGenerator(TawtBase._uniqueIdCounter++);
         }
+
+        this.init();
+    }
+
+    /**
+     * Lifecycle method called after the constructor (and ID generation) is complete.
+     * Override this method to initialize your component's UI, add children, or set up events.
+     * This avoids cluttering the constructor.
+     */
+    protected init(): void {
+        // No-op by default
     }
 
     /**

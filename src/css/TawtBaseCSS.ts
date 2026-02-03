@@ -17,6 +17,7 @@ import {
     CssColors,
     CssProperties,
 } from './CssProperties';
+import { CssMeasure } from './CssMeasures';
 
 /**
  * Abstract base class containing all CSS properties.
@@ -65,1078 +66,1041 @@ export abstract class TawtBaseCSS {
         this.onPropertyChange(property, value);
     }
 
-    private getProperty(property: string): string | number | undefined {
+    public getProperty(property: string): string | number | undefined {
         return this._properties.get(property);
+    }
+
+    /**
+     * Generic fluent setter for any CSS property.
+     * @param property The CSS property name (kebab-case preferred).
+     * @param value The value to set.
+     */
+    public setCSS(property: string, value: string | number | undefined): this {
+        this.setProperty(property, value);
+        return this;
+    }
+
+    /**
+     * Helper for fluent property access.
+     * @param property The CSS property name.
+     * @param v The value to set (optional).
+     * @param unit The unit to append (optional).
+     */
+    protected fluentAccess<T>(
+        property: string,
+        v?: T | string | number,
+        unit?: CssMeasure
+    ): this | T | undefined {
+        if (v !== undefined) {
+            const val = unit ? `${v}${unit}` : (v as string | number);
+            this.setProperty(property, val);
+            return this;
+        }
+        return this.getProperty(property) as T | undefined;
     }
 
     // =========================================================================
     // Layout
     // =========================================================================
-    public set all(v: string | undefined) {
-        this.setProperty(CssProperties.ALL, v);
-    }
-    public get all() {
-        return this.getProperty(CssProperties.ALL) as string;
-    }
-
-    public set display(v: CssDisplay | undefined) {
-        this.setProperty(CssProperties.DISPLAY, v);
-    }
-    public get display() {
-        return this.getProperty(CssProperties.DISPLAY) as CssDisplay;
+    public all(v: string, unit?: CssMeasure): this;
+    public all(): string | undefined;
+    public all(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.ALL, v, unit);
     }
 
-    public set position(v: CssPosition | undefined) {
-        this.setProperty(CssProperties.POSITION, v);
-    }
-    public get position() {
-        return this.getProperty(CssProperties.POSITION) as CssPosition;
-    }
-
-    public set top(v: string | number | undefined) {
-        this.setProperty(CssProperties.TOP, v);
-    }
-    public get top() {
-        return this.getProperty(CssProperties.TOP);
+    public display(v: CssDisplay): this;
+    public display(): CssDisplay | undefined;
+    public display(v?: CssDisplay): this | CssDisplay | undefined {
+        return this.fluentAccess<CssDisplay>(CssProperties.DISPLAY, v);
     }
 
-    public set right(v: string | number | undefined) {
-        this.setProperty(CssProperties.RIGHT, v);
-    }
-    public get right() {
-        return this.getProperty(CssProperties.RIGHT);
-    }
-
-    public set bottom(v: string | number | undefined) {
-        this.setProperty(CssProperties.BOTTOM, v);
-    }
-    public get bottom() {
-        return this.getProperty(CssProperties.BOTTOM);
+    public position(v: CssPosition): this;
+    public position(): CssPosition | undefined;
+    public position(v?: CssPosition): this | CssPosition | undefined {
+        return this.fluentAccess<CssPosition>(CssProperties.POSITION, v);
     }
 
-    public set left(v: string | number | undefined) {
-        this.setProperty(CssProperties.LEFT, v);
-    }
-    public get left() {
-        return this.getProperty(CssProperties.LEFT);
-    }
-
-    public set zIndex(v: string | number | undefined) {
-        this.setProperty(CssProperties.Z_INDEX, v);
-    }
-    public get zIndex() {
-        return this.getProperty(CssProperties.Z_INDEX);
+    public top(v: string | number, unit?: CssMeasure): this;
+    public top(): string | number | undefined;
+    public top(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.TOP, v, unit);
     }
 
-    public set float(v: string | undefined) {
-        this.setProperty(CssProperties.FLOAT, v);
-    }
-    public get float() {
-        return this.getProperty(CssProperties.FLOAT) as string;
-    }
-
-    public set clear(v: string | undefined) {
-        this.setProperty(CssProperties.CLEAR, v);
-    }
-    public get clear() {
-        return this.getProperty(CssProperties.CLEAR) as string;
+    public right(v: string | number, unit?: CssMeasure): this;
+    public right(): string | number | undefined;
+    public right(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.RIGHT, v, unit);
     }
 
-    public set visibility(v: string | undefined) {
-        this.setProperty(CssProperties.VISIBILITY, v);
-    }
-    public get visibility() {
-        return this.getProperty(CssProperties.VISIBILITY) as string;
-    }
-
-    public set overflow(v: CssOverflow | undefined) {
-        this.setProperty(CssProperties.OVERFLOW, v);
-    }
-    public get overflow() {
-        return this.getProperty(CssProperties.OVERFLOW) as CssOverflow;
+    public bottom(v: string | number, unit?: CssMeasure): this;
+    public bottom(): string | number | undefined;
+    public bottom(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BOTTOM, v, unit);
     }
 
-    public set overflowX(v: CssOverflow | undefined) {
-        this.setProperty(CssProperties.OVERFLOW_X, v);
-    }
-    public get overflowX() {
-        return this.getProperty(CssProperties.OVERFLOW_X) as CssOverflow;
-    }
-
-    public set overflowY(v: CssOverflow | undefined) {
-        this.setProperty(CssProperties.OVERFLOW_Y, v);
-    }
-    public get overflowY() {
-        return this.getProperty(CssProperties.OVERFLOW_Y) as CssOverflow;
+    public left(v: string | number, unit?: CssMeasure): this;
+    public left(): string | number | undefined;
+    public left(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.LEFT, v, unit);
     }
 
-    public set clip(v: string | undefined) {
-        this.setProperty(CssProperties.CLIP, v);
-    }
-    public get clip() {
-        return this.getProperty(CssProperties.CLIP) as string;
+    public zIndex(v: string | number, unit?: CssMeasure): this;
+    public zIndex(): string | number | undefined;
+    public zIndex(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.Z_INDEX, v, unit);
     }
 
-    public set clipPath(v: string | undefined) {
-        this.setProperty(CssProperties.CLIP_PATH, v);
+    public float(v: string, unit?: CssMeasure): this;
+    public float(): string | undefined;
+    public float(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.FLOAT, v, unit);
     }
-    public get clipPath() {
-        return this.getProperty(CssProperties.CLIP_PATH) as string;
+
+    public clear(v: string, unit?: CssMeasure): this;
+    public clear(): string | undefined;
+    public clear(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.CLEAR, v, unit);
+    }
+
+    public visibility(v: string): this;
+    public visibility(): string | undefined;
+    public visibility(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.VISIBILITY, v);
+    }
+
+    public overflow(v: CssOverflow): this;
+    public overflow(): CssOverflow | undefined;
+    public overflow(v?: CssOverflow): this | CssOverflow | undefined {
+        return this.fluentAccess<CssOverflow>(CssProperties.OVERFLOW, v);
+    }
+
+    public overflowX(v: CssOverflow): this;
+    public overflowX(): CssOverflow | undefined;
+    public overflowX(v?: CssOverflow): this | CssOverflow | undefined {
+        return this.fluentAccess<CssOverflow>(CssProperties.OVERFLOW_X, v);
+    }
+
+    public overflowY(v: CssOverflow): this;
+    public overflowY(): CssOverflow | undefined;
+    public overflowY(v?: CssOverflow): this | CssOverflow | undefined {
+        return this.fluentAccess<CssOverflow>(CssProperties.OVERFLOW_Y, v);
+    }
+
+    public clip(v: string, unit?: CssMeasure): this;
+    public clip(): string | undefined;
+    public clip(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.CLIP, v, unit);
+    }
+
+    public clipPath(v: string, unit?: CssMeasure): this;
+    public clipPath(): string | undefined;
+    public clipPath(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.CLIP_PATH, v, unit);
     }
 
     // =========================================================================
     // Box Model
     // =========================================================================
-    public set width(v: string | number | undefined) {
-        this.setProperty(CssProperties.WIDTH, v);
-    }
-    public get width() {
-        return this.getProperty(CssProperties.WIDTH);
-    }
-
-    public set height(v: string | number | undefined) {
-        this.setProperty(CssProperties.HEIGHT, v);
-    }
-    public get height() {
-        return this.getProperty(CssProperties.HEIGHT);
+    public width(v: string | number, unit?: CssMeasure): this;
+    public width(): string | number | undefined;
+    public width(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.WIDTH, v, unit);
     }
 
-    public set minWidth(v: string | number | undefined) {
-        this.setProperty(CssProperties.MIN_WIDTH, v);
-    }
-    public get minWidth() {
-        return this.getProperty(CssProperties.MIN_WIDTH);
-    }
-
-    public set minHeight(v: string | number | undefined) {
-        this.setProperty(CssProperties.MIN_HEIGHT, v);
-    }
-    public get minHeight() {
-        return this.getProperty(CssProperties.MIN_HEIGHT);
+    public height(v: string | number, unit?: CssMeasure): this;
+    public height(): string | number | undefined;
+    public height(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.HEIGHT, v, unit);
     }
 
-    public set maxWidth(v: string | number | undefined) {
-        this.setProperty(CssProperties.MAX_WIDTH, v);
-    }
-    public get maxWidth() {
-        return this.getProperty(CssProperties.MAX_WIDTH);
-    }
-
-    public set maxHeight(v: string | number | undefined) {
-        this.setProperty(CssProperties.MAX_HEIGHT, v);
-    }
-    public get maxHeight() {
-        return this.getProperty(CssProperties.MAX_HEIGHT);
+    public minWidth(v: string | number, unit?: CssMeasure): this;
+    public minWidth(): string | number | undefined;
+    public minWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.MIN_WIDTH, v, unit);
     }
 
-    public set margin(v: string | number | undefined) {
-        this.setProperty(CssProperties.MARGIN, v);
-    }
-    public get margin() {
-        return this.getProperty(CssProperties.MARGIN);
-    }
-
-    public set marginTop(v: string | number | undefined) {
-        this.setProperty(CssProperties.MARGIN_TOP, v);
-    }
-    public get marginTop() {
-        return this.getProperty(CssProperties.MARGIN_TOP);
+    public minHeight(v: string | number, unit?: CssMeasure): this;
+    public minHeight(): string | number | undefined;
+    public minHeight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.MIN_HEIGHT, v, unit);
     }
 
-    public set marginRight(v: string | number | undefined) {
-        this.setProperty(CssProperties.MARGIN_RIGHT, v);
-    }
-    public get marginRight() {
-        return this.getProperty(CssProperties.MARGIN_RIGHT);
-    }
-
-    public set marginBottom(v: string | number | undefined) {
-        this.setProperty(CssProperties.MARGIN_BOTTOM, v);
-    }
-    public get marginBottom() {
-        return this.getProperty(CssProperties.MARGIN_BOTTOM);
+    public maxWidth(v: string | number, unit?: CssMeasure): this;
+    public maxWidth(): string | number | undefined;
+    public maxWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.MAX_WIDTH, v, unit);
     }
 
-    public set marginLeft(v: string | number | undefined) {
-        this.setProperty(CssProperties.MARGIN_LEFT, v);
-    }
-    public get marginLeft() {
-        return this.getProperty(CssProperties.MARGIN_LEFT);
-    }
-
-    public set padding(v: string | number | undefined) {
-        this.setProperty(CssProperties.PADDING, v);
-    }
-    public get padding() {
-        return this.getProperty(CssProperties.PADDING);
+    public maxHeight(v: string | number, unit?: CssMeasure): this;
+    public maxHeight(): string | number | undefined;
+    public maxHeight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.MAX_HEIGHT, v, unit);
     }
 
-    public set paddingTop(v: string | number | undefined) {
-        this.setProperty(CssProperties.PADDING_TOP, v);
-    }
-    public get paddingTop() {
-        return this.getProperty(CssProperties.PADDING_TOP);
-    }
-
-    public set paddingRight(v: string | number | undefined) {
-        this.setProperty(CssProperties.PADDING_RIGHT, v);
-    }
-    public get paddingRight() {
-        return this.getProperty(CssProperties.PADDING_RIGHT);
-    }
-
-    public set paddingBottom(v: string | number | undefined) {
-        this.setProperty(CssProperties.PADDING_BOTTOM, v);
-    }
-    public get paddingBottom() {
-        return this.getProperty(CssProperties.PADDING_BOTTOM);
-    }
-
-    public set paddingLeft(v: string | number | undefined) {
-        this.setProperty(CssProperties.PADDING_LEFT, v);
-    }
-    public get paddingLeft() {
-        return this.getProperty(CssProperties.PADDING_LEFT);
-    }
-
-    public set boxSizing(v: CssBoxSizing | undefined) {
-        this.setProperty(CssProperties.BOX_SIZING, v);
-    }
-    public get boxSizing() {
-        return this.getProperty(CssProperties.BOX_SIZING) as CssBoxSizing;
+    public margin(v: string | number, unit?: CssMeasure): this;
+    public margin(margin: number, unit: CssMeasure): this;
+    public margin(
+        top: number,
+        right: number,
+        bottom: number,
+        left: number,
+        unit?: CssMeasure
+    ): this;
+    public margin(): string | number | undefined;
+    public margin(
+        v?: string | number,
+        v2?: CssMeasure | number,
+        v3?: number,
+        v4?: number,
+        v5?: CssMeasure
+    ): this | string | number | undefined {
+        if (
+            typeof v === 'number' &&
+            typeof v2 === 'number' &&
+            typeof v3 === 'number' &&
+            typeof v4 === 'number'
+        ) {
+            const u = v5 || CssMeasure.PX;
+            return this.fluentAccess<string>(
+                CssProperties.MARGIN,
+                `${v}${u} ${v2}${u} ${v3}${u} ${v4}${u}`
+            );
+        }
+        return this.fluentAccess<string | number>(CssProperties.MARGIN, v, v2 as CssMeasure);
     }
 
-    public set boxShadow(v: string | undefined) {
-        this.setProperty(CssProperties.BOX_SHADOW, v);
-    }
-    public get boxShadow() {
-        return this.getProperty(CssProperties.BOX_SHADOW) as string;
+    public marginTop(v: string | number, unit?: CssMeasure): this;
+    public marginTop(): string | number | undefined;
+    public marginTop(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.MARGIN_TOP, v, unit);
     }
 
-    public set opacity(v: string | number | undefined) {
-        this.setProperty(CssProperties.OPACITY, v);
+    public marginRight(v: string | number, unit?: CssMeasure): this;
+    public marginRight(): string | number | undefined;
+    public marginRight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.MARGIN_RIGHT, v, unit);
     }
-    public get opacity() {
-        return this.getProperty(CssProperties.OPACITY);
+
+    public marginBottom(v: string | number, unit?: CssMeasure): this;
+    public marginBottom(): string | number | undefined;
+    public marginBottom(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.MARGIN_BOTTOM, v, unit);
+    }
+
+    public marginLeft(v: string | number, unit?: CssMeasure): this;
+    public marginLeft(): string | number | undefined;
+    public marginLeft(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.MARGIN_LEFT, v, unit);
+    }
+
+    public padding(v: string | number, unit?: CssMeasure): this;
+    public padding(padding: number, unit: CssMeasure): this;
+    public padding(
+        top: number,
+        right: number,
+        bottom: number,
+        left: number,
+        unit?: CssMeasure
+    ): this;
+    public padding(): string | number | undefined;
+    public padding(
+        v?: string | number,
+        v2?: CssMeasure | number,
+        v3?: number,
+        v4?: number,
+        v5?: CssMeasure
+    ): this | string | number | undefined {
+        if (
+            typeof v === 'number' &&
+            typeof v2 === 'number' &&
+            typeof v3 === 'number' &&
+            typeof v4 === 'number'
+        ) {
+            const u = v5 || CssMeasure.PX;
+            return this.fluentAccess<string>(
+                CssProperties.PADDING,
+                `${v}${u} ${v2}${u} ${v3}${u} ${v4}${u}`
+            );
+        }
+        return this.fluentAccess<string | number>(CssProperties.PADDING, v, v2 as CssMeasure);
+    }
+
+    public paddingTop(v: string | number, unit?: CssMeasure): this;
+    public paddingTop(): string | number | undefined;
+    public paddingTop(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.PADDING_TOP, v, unit);
+    }
+
+    public paddingRight(v: string | number, unit?: CssMeasure): this;
+    public paddingRight(): string | number | undefined;
+    public paddingRight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.PADDING_RIGHT, v, unit);
+    }
+
+    public paddingBottom(v: string | number, unit?: CssMeasure): this;
+    public paddingBottom(): string | number | undefined;
+    public paddingBottom(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.PADDING_BOTTOM, v, unit);
+    }
+
+    public paddingLeft(v: string | number, unit?: CssMeasure): this;
+    public paddingLeft(): string | number | undefined;
+    public paddingLeft(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.PADDING_LEFT, v, unit);
+    }
+
+    public boxSizing(v: CssBoxSizing): this;
+    public boxSizing(): CssBoxSizing | undefined;
+    public boxSizing(v?: CssBoxSizing): this | CssBoxSizing | undefined {
+        return this.fluentAccess<CssBoxSizing>(CssProperties.BOX_SIZING, v);
+    }
+
+    public boxShadow(v: string, unit?: CssMeasure): this;
+    public boxShadow(): string | undefined;
+    public boxShadow(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BOX_SHADOW, v, unit);
+    }
+
+    public opacity(v: string | number, unit?: CssMeasure): this;
+    public opacity(): string | number | undefined;
+    public opacity(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.OPACITY, v, unit);
     }
 
     // =========================================================================
     // Flexbox & Grid
     // =========================================================================
-    public set flex(v: string | number | undefined) {
-        this.setProperty(CssProperties.FLEX, v);
-    }
-    public get flex() {
-        return this.getProperty(CssProperties.FLEX);
+    public flex(
+        direction: CssFlexDirection,
+        justify?: CssJustify,
+        align?: CssAlign
+    ): this;
+    public flex(v: string | number, unit?: CssMeasure): this;
+    public flex(): string | number | undefined;
+    public flex(
+        v?: string | number | CssFlexDirection,
+        v2?: CssMeasure | CssJustify,
+        v3?: CssAlign
+    ): this | string | number | undefined {
+        const isDirection = (val: any): val is CssFlexDirection => {
+            return Object.values(CssFlexDirection).includes(val as any);
+        };
+
+        if (
+            (v !== undefined && isDirection(v)) ||
+            (arguments.length > 1 && v2 && Object.values(CssJustify).includes(v2 as any)) // Disambiguation heuristics
+        ) {
+            this.display(CssDisplay.FLEX);
+            this.flexDirection((v as CssFlexDirection) || CssFlexDirection.COLUMN);
+            if (v2) {
+                this.justifyContent((v2 as CssJustify) || CssJustify.START);
+            } else {
+                this.justifyContent(CssJustify.START);
+            }
+            if (v3) {
+                this.alignItems(v3 as CssAlign);
+            } else {
+                this.alignItems(CssAlign.STRETCH);
+            }
+            return this;
+        }
+
+        // Standard property setter
+        return this.fluentAccess<string | number>(
+            CssProperties.FLEX,
+            v as string | number,
+            v2 as CssMeasure
+        );
     }
 
-    public set flexDirection(v: CssFlexDirection | undefined) {
-        this.setProperty(CssProperties.FLEX_DIRECTION, v);
-    }
-    public get flexDirection() {
-        return this.getProperty(
-            CssProperties.FLEX_DIRECTION
-        ) as CssFlexDirection;
+    public flexDirection(v: CssFlexDirection): this;
+    public flexDirection(): CssFlexDirection | undefined;
+    public flexDirection(v?: CssFlexDirection): this | CssFlexDirection | undefined {
+        return this.fluentAccess<CssFlexDirection>(CssProperties.FLEX_DIRECTION, v);
     }
 
-    public set flexWrap(v: CssFlexWrap | undefined) {
-        this.setProperty(CssProperties.FLEX_WRAP, v);
-    }
-    public get flexWrap() {
-        return this.getProperty(CssProperties.FLEX_WRAP) as CssFlexWrap;
-    }
-
-    public set flexFlow(v: string | undefined) {
-        this.setProperty(CssProperties.FLEX_FLOW, v);
-    }
-    public get flexFlow() {
-        return this.getProperty(CssProperties.FLEX_FLOW) as string;
+    public flexWrap(v: CssFlexWrap): this;
+    public flexWrap(): CssFlexWrap | undefined;
+    public flexWrap(v?: CssFlexWrap): this | CssFlexWrap | undefined {
+        return this.fluentAccess<CssFlexWrap>(CssProperties.FLEX_WRAP, v);
     }
 
-    public set justifyContent(v: CssJustify | undefined) {
-        this.setProperty(CssProperties.JUSTIFY_CONTENT, v);
-    }
-    public get justifyContent() {
-        return this.getProperty(CssProperties.JUSTIFY_CONTENT) as CssJustify;
-    }
-
-    public set alignItems(v: CssAlign | undefined) {
-        this.setProperty(CssProperties.ALIGN_ITEMS, v);
-    }
-    public get alignItems() {
-        return this.getProperty(CssProperties.ALIGN_ITEMS) as CssAlign;
+    public flexFlow(v: string, unit?: CssMeasure): this;
+    public flexFlow(): string | undefined;
+    public flexFlow(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.FLEX_FLOW, v, unit);
     }
 
-    public set alignContent(v: CssAlign | undefined) {
-        this.setProperty(CssProperties.ALIGN_CONTENT, v);
-    }
-    public get alignContent() {
-        return this.getProperty(CssProperties.ALIGN_CONTENT) as CssAlign;
-    }
-
-    public set order(v: string | number | undefined) {
-        this.setProperty(CssProperties.ORDER, v);
-    }
-    public get order() {
-        return this.getProperty(CssProperties.ORDER);
+    public justifyContent(v: CssJustify): this;
+    public justifyContent(): CssJustify | undefined;
+    public justifyContent(v?: CssJustify): this | CssJustify | undefined {
+        return this.fluentAccess<CssJustify>(CssProperties.JUSTIFY_CONTENT, v);
     }
 
-    public set flexGrow(v: string | number | undefined) {
-        this.setProperty(CssProperties.FLEX_GROW, v);
-    }
-    public get flexGrow() {
-        return this.getProperty(CssProperties.FLEX_GROW);
-    }
-
-    public set flexShrink(v: string | number | undefined) {
-        this.setProperty(CssProperties.FLEX_SHRINK, v);
-    }
-    public get flexShrink() {
-        return this.getProperty(CssProperties.FLEX_SHRINK);
+    public alignItems(v: CssAlign): this;
+    public alignItems(): CssAlign | undefined;
+    public alignItems(v?: CssAlign): this | CssAlign | undefined {
+        return this.fluentAccess<CssAlign>(CssProperties.ALIGN_ITEMS, v);
     }
 
-    public set flexBasis(v: string | number | undefined) {
-        this.setProperty(CssProperties.FLEX_BASIS, v);
-    }
-    public get flexBasis() {
-        return this.getProperty(CssProperties.FLEX_BASIS);
-    }
-
-    public set alignSelf(v: CssAlign | undefined) {
-        this.setProperty(CssProperties.ALIGN_SELF, v);
-    }
-    public get alignSelf() {
-        return this.getProperty(CssProperties.ALIGN_SELF) as CssAlign;
+    public alignContent(v: CssAlign): this;
+    public alignContent(): CssAlign | undefined;
+    public alignContent(v?: CssAlign): this | CssAlign | undefined {
+        return this.fluentAccess<CssAlign>(CssProperties.ALIGN_CONTENT, v);
     }
 
-    public set justifySelf(v: CssAlign | undefined) {
-        this.setProperty(CssProperties.JUSTIFY_SELF, v);
-    }
-    public get justifySelf() {
-        return this.getProperty(CssProperties.JUSTIFY_SELF) as CssAlign;
-    }
-
-    public set justifyItems(v: CssAlign | undefined) {
-        this.setProperty(CssProperties.JUSTIFY_ITEMS, v);
-    }
-    public get justifyItems() {
-        return this.getProperty(CssProperties.JUSTIFY_ITEMS) as CssAlign;
+    public order(v: string | number, unit?: CssMeasure): this;
+    public order(): string | number | undefined;
+    public order(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.ORDER, v, unit);
     }
 
-    public set gap(v: string | number | undefined) {
-        this.setProperty(CssProperties.GAP, v);
-    }
-    public get gap() {
-        return this.getProperty(CssProperties.GAP);
-    }
-
-    public set rowGap(v: string | number | undefined) {
-        this.setProperty(CssProperties.ROW_GAP, v);
-    }
-    public get rowGap() {
-        return this.getProperty(CssProperties.ROW_GAP);
+    public flexGrow(v: string | number, unit?: CssMeasure): this;
+    public flexGrow(): string | number | undefined;
+    public flexGrow(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.FLEX_GROW, v, unit);
     }
 
-    public set columnGap(v: string | number | undefined) {
-        this.setProperty(CssProperties.COLUMN_GAP, v);
-    }
-    public get columnGap() {
-        return this.getProperty(CssProperties.COLUMN_GAP);
-    }
-
-    public set grid(v: string | undefined) {
-        this.setProperty(CssProperties.GRID, v);
-    }
-    public get grid() {
-        return this.getProperty(CssProperties.GRID) as string;
+    public flexShrink(v: string | number, unit?: CssMeasure): this;
+    public flexShrink(): string | number | undefined;
+    public flexShrink(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.FLEX_SHRINK, v, unit);
     }
 
-    public set gridArea(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_AREA, v);
-    }
-    public get gridArea() {
-        return this.getProperty(CssProperties.GRID_AREA) as string;
-    }
-
-    public set gridAutoColumns(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_AUTO_COLUMNS, v);
-    }
-    public get gridAutoColumns() {
-        return this.getProperty(CssProperties.GRID_AUTO_COLUMNS) as string;
+    public flexBasis(v: string | number, unit?: CssMeasure): this;
+    public flexBasis(): string | number | undefined;
+    public flexBasis(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.FLEX_BASIS, v, unit);
     }
 
-    public set gridAutoFlow(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_AUTO_FLOW, v);
-    }
-    public get gridAutoFlow() {
-        return this.getProperty(CssProperties.GRID_AUTO_FLOW) as string;
-    }
-
-    public set gridAutoRows(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_AUTO_ROWS, v);
-    }
-    public get gridAutoRows() {
-        return this.getProperty(CssProperties.GRID_AUTO_ROWS) as string;
+    public alignSelf(v: CssAlign): this;
+    public alignSelf(): CssAlign | undefined;
+    public alignSelf(v?: CssAlign): this | CssAlign | undefined {
+        return this.fluentAccess<CssAlign>(CssProperties.ALIGN_SELF, v);
     }
 
-    public set gridColumn(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_COLUMN, v);
-    }
-    public get gridColumn() {
-        return this.getProperty(CssProperties.GRID_COLUMN) as string;
-    }
-
-    public set gridColumnEnd(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_COLUMN_END, v);
-    }
-    public get gridColumnEnd() {
-        return this.getProperty(CssProperties.GRID_COLUMN_END) as string;
+    public justifySelf(v: CssAlign): this;
+    public justifySelf(): CssAlign | undefined;
+    public justifySelf(v?: CssAlign): this | CssAlign | undefined {
+        return this.fluentAccess<CssAlign>(CssProperties.JUSTIFY_SELF, v);
     }
 
-    public set gridColumnGap(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_COLUMN_GAP, v);
-    }
-    public get gridColumnGap() {
-        return this.getProperty(CssProperties.GRID_COLUMN_GAP) as string;
-    }
-
-    public set gridColumnStart(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_COLUMN_START, v);
-    }
-    public get gridColumnStart() {
-        return this.getProperty(CssProperties.GRID_COLUMN_START) as string;
+    public justifyItems(v: CssAlign): this;
+    public justifyItems(): CssAlign | undefined;
+    public justifyItems(v?: CssAlign): this | CssAlign | undefined {
+        return this.fluentAccess<CssAlign>(CssProperties.JUSTIFY_ITEMS, v);
     }
 
-    public set gridGap(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_GAP, v);
-    }
-    public get gridGap() {
-        return this.getProperty(CssProperties.GRID_GAP) as string;
-    }
-
-    public set gridRow(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_ROW, v);
-    }
-    public get gridRow() {
-        return this.getProperty(CssProperties.GRID_ROW) as string;
+    public gap(v: string | number, unit?: CssMeasure): this;
+    public gap(): string | number | undefined;
+    public gap(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.GAP, v, unit);
     }
 
-    public set gridRowEnd(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_ROW_END, v);
-    }
-    public get gridRowEnd() {
-        return this.getProperty(CssProperties.GRID_ROW_END) as string;
-    }
-
-    public set gridRowGap(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_ROW_GAP, v);
-    }
-    public get gridRowGap() {
-        return this.getProperty(CssProperties.GRID_ROW_GAP) as string;
+    public rowGap(v: string | number, unit?: CssMeasure): this;
+    public rowGap(): string | number | undefined;
+    public rowGap(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.ROW_GAP, v, unit);
     }
 
-    public set gridRowStart(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_ROW_START, v);
-    }
-    public get gridRowStart() {
-        return this.getProperty(CssProperties.GRID_ROW_START) as string;
-    }
-
-    public set gridTemplate(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_TEMPLATE, v);
-    }
-    public get gridTemplate() {
-        return this.getProperty(CssProperties.GRID_TEMPLATE) as string;
+    public columnGap(v: string | number, unit?: CssMeasure): this;
+    public columnGap(): string | number | undefined;
+    public columnGap(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.COLUMN_GAP, v, unit);
     }
 
-    public set gridTemplateAreas(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_TEMPLATE_AREAS, v);
-    }
-    public get gridTemplateAreas() {
-        return this.getProperty(CssProperties.GRID_TEMPLATE_AREAS) as string;
-    }
-
-    public set gridTemplateColumns(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_TEMPLATE_COLUMNS, v);
-    }
-    public get gridTemplateColumns() {
-        return this.getProperty(CssProperties.GRID_TEMPLATE_COLUMNS) as string;
+    public grid(v: string, unit?: CssMeasure): this;
+    public grid(): string | undefined;
+    public grid(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID, v, unit);
     }
 
-    public set gridTemplateRows(v: string | undefined) {
-        this.setProperty(CssProperties.GRID_TEMPLATE_ROWS, v);
+    public gridArea(v: string, unit?: CssMeasure): this;
+    public gridArea(): string | undefined;
+    public gridArea(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_AREA, v, unit);
     }
-    public get gridTemplateRows() {
-        return this.getProperty(CssProperties.GRID_TEMPLATE_ROWS) as string;
+
+    public gridAutoColumns(v: string, unit?: CssMeasure): this;
+    public gridAutoColumns(): string | undefined;
+    public gridAutoColumns(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_AUTO_COLUMNS, v, unit);
+    }
+
+    public gridAutoFlow(v: string, unit?: CssMeasure): this;
+    public gridAutoFlow(): string | undefined;
+    public gridAutoFlow(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_AUTO_FLOW, v, unit);
+    }
+
+    public gridAutoRows(v: string, unit?: CssMeasure): this;
+    public gridAutoRows(): string | undefined;
+    public gridAutoRows(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_AUTO_ROWS, v, unit);
+    }
+
+    public gridColumn(v: string, unit?: CssMeasure): this;
+    public gridColumn(): string | undefined;
+    public gridColumn(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_COLUMN, v, unit);
+    }
+
+    public gridColumnEnd(v: string, unit?: CssMeasure): this;
+    public gridColumnEnd(): string | undefined;
+    public gridColumnEnd(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_COLUMN_END, v, unit);
+    }
+
+    public gridColumnGap(v: string, unit?: CssMeasure): this;
+    public gridColumnGap(): string | undefined;
+    public gridColumnGap(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_COLUMN_GAP, v, unit);
+    }
+
+    public gridColumnStart(v: string, unit?: CssMeasure): this;
+    public gridColumnStart(): string | undefined;
+    public gridColumnStart(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_COLUMN_START, v, unit);
+    }
+
+    public gridGap(v: string, unit?: CssMeasure): this;
+    public gridGap(): string | undefined;
+    public gridGap(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_GAP, v, unit);
+    }
+
+    public gridRow(v: string, unit?: CssMeasure): this;
+    public gridRow(): string | undefined;
+    public gridRow(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_ROW, v, unit);
+    }
+
+    public gridRowEnd(v: string, unit?: CssMeasure): this;
+    public gridRowEnd(): string | undefined;
+    public gridRowEnd(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_ROW_END, v, unit);
+    }
+
+    public gridRowGap(v: string, unit?: CssMeasure): this;
+    public gridRowGap(): string | undefined;
+    public gridRowGap(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_ROW_GAP, v, unit);
+    }
+
+    public gridRowStart(v: string, unit?: CssMeasure): this;
+    public gridRowStart(): string | undefined;
+    public gridRowStart(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_ROW_START, v, unit);
+    }
+
+    public gridTemplate(v: string, unit?: CssMeasure): this;
+    public gridTemplate(): string | undefined;
+    public gridTemplate(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_TEMPLATE, v, unit);
+    }
+
+    public gridTemplateAreas(v: string, unit?: CssMeasure): this;
+    public gridTemplateAreas(): string | undefined;
+    public gridTemplateAreas(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_TEMPLATE_AREAS, v, unit);
+    }
+
+    public gridTemplateColumns(v: string, unit?: CssMeasure): this;
+    public gridTemplateColumns(): string | undefined;
+    public gridTemplateColumns(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_TEMPLATE_COLUMNS, v, unit);
+    }
+
+    public gridTemplateRows(v: string, unit?: CssMeasure): this;
+    public gridTemplateRows(): string | undefined;
+    public gridTemplateRows(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.GRID_TEMPLATE_ROWS, v, unit);
     }
 
     // =========================================================================
     // Typography
     // =========================================================================
-    public set color(v: CssColors | undefined) {
-        this.setProperty(CssProperties.COLOR, v);
-    }
-    public get color() {
-        return this.getProperty(CssProperties.COLOR) as CssColors;
-    }
-
-    public set font(v: string | undefined) {
-        this.setProperty(CssProperties.FONT, v);
-    }
-    public get font() {
-        return this.getProperty(CssProperties.FONT) as string;
+    public color(v: CssColors, unit?: CssMeasure): this;
+    public color(): CssColors | undefined;
+    public color(v?: CssColors, unit?: CssMeasure): this | CssColors | undefined {
+        return this.fluentAccess<CssColors>(CssProperties.COLOR, v, unit);
     }
 
-    public set fontFamily(v: string | undefined) {
-        this.setProperty(CssProperties.FONT_FAMILY, v);
-    }
-    public get fontFamily() {
-        return this.getProperty(CssProperties.FONT_FAMILY) as string;
-    }
-
-    public set fontSize(v: string | number | undefined) {
-        this.setProperty(CssProperties.FONT_SIZE, v);
-    }
-    public get fontSize() {
-        return this.getProperty(CssProperties.FONT_SIZE);
+    public font(v: string, unit?: CssMeasure): this;
+    public font(): string | undefined;
+    public font(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.FONT, v, unit);
     }
 
-    public set fontStyle(v: string | undefined) {
-        this.setProperty(CssProperties.FONT_STYLE, v);
-    }
-    public get fontStyle() {
-        return this.getProperty(CssProperties.FONT_STYLE) as string;
-    }
-
-    public set fontVariant(v: string | undefined) {
-        this.setProperty(CssProperties.FONT_VARIANT, v);
-    }
-    public get fontVariant() {
-        return this.getProperty(CssProperties.FONT_VARIANT) as string;
+    public fontFamily(v: string, unit?: CssMeasure): this;
+    public fontFamily(): string | undefined;
+    public fontFamily(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.FONT_FAMILY, v, unit);
     }
 
-    public set fontWeight(v: CssFontWeight | undefined) {
-        this.setProperty(CssProperties.FONT_WEIGHT, v);
-    }
-    public get fontWeight() {
-        return this.getProperty(CssProperties.FONT_WEIGHT) as CssFontWeight;
-    }
-
-    public set fontSizeAdjust(v: string | undefined) {
-        this.setProperty(CssProperties.FONT_SIZE_ADJUST, v);
-    }
-    public get fontSizeAdjust() {
-        return this.getProperty(CssProperties.FONT_SIZE_ADJUST) as string;
+    public fontSize(v: string | number, unit?: CssMeasure): this;
+    public fontSize(): string | number | undefined;
+    public fontSize(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.FONT_SIZE, v, unit);
     }
 
-    public set fontStretch(v: string | undefined) {
-        this.setProperty(CssProperties.FONT_STRETCH, v);
-    }
-    public get fontStretch() {
-        return this.getProperty(CssProperties.FONT_STRETCH) as string;
-    }
-
-    public set lineHeight(v: string | number | undefined) {
-        this.setProperty(CssProperties.LINE_HEIGHT, v);
-    }
-    public get lineHeight() {
-        return this.getProperty(CssProperties.LINE_HEIGHT);
+    public fontStyle(v: string): this;
+    public fontStyle(): string | undefined;
+    public fontStyle(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.FONT_STYLE, v);
     }
 
-    public set textAlign(v: CssTextAlign | undefined) {
-        this.setProperty(CssProperties.TEXT_ALIGN, v);
-    }
-    public get textAlign() {
-        return this.getProperty(CssProperties.TEXT_ALIGN) as CssTextAlign;
-    }
-
-    public set textAlignLast(v: string | undefined) {
-        this.setProperty(CssProperties.TEXT_ALIGN_LAST, v);
-    }
-    public get textAlignLast() {
-        return this.getProperty(CssProperties.TEXT_ALIGN_LAST) as string;
+    public fontVariant(v: string): this;
+    public fontVariant(): string | undefined;
+    public fontVariant(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.FONT_VARIANT, v);
     }
 
-    public set textDecoration(v: CssTextDecoration | undefined) {
-        this.setProperty(CssProperties.TEXT_DECORATION, v);
-    }
-    public get textDecoration() {
-        return this.getProperty(
-            CssProperties.TEXT_DECORATION
-        ) as CssTextDecoration;
+    public fontWeight(v: CssFontWeight): this;
+    public fontWeight(): CssFontWeight | undefined;
+    public fontWeight(v?: CssFontWeight): this | CssFontWeight | undefined {
+        return this.fluentAccess<CssFontWeight>(CssProperties.FONT_WEIGHT, v);
     }
 
-    public set textDecorationColor(v: string | undefined) {
-        this.setProperty(CssProperties.TEXT_DECORATION_COLOR, v);
-    }
-    public get textDecorationColor() {
-        return this.getProperty(CssProperties.TEXT_DECORATION_COLOR) as string;
-    }
-
-    public set textDecorationLine(v: string | undefined) {
-        this.setProperty(CssProperties.TEXT_DECORATION_LINE, v);
-    }
-    public get textDecorationLine() {
-        return this.getProperty(CssProperties.TEXT_DECORATION_LINE) as string;
+    public fontSizeAdjust(v: string, unit?: CssMeasure): this;
+    public fontSizeAdjust(): string | undefined;
+    public fontSizeAdjust(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.FONT_SIZE_ADJUST, v, unit);
     }
 
-    public set textDecorationStyle(v: string | undefined) {
-        this.setProperty(CssProperties.TEXT_DECORATION_STYLE, v);
-    }
-    public get textDecorationStyle() {
-        return this.getProperty(CssProperties.TEXT_DECORATION_STYLE) as string;
-    }
-
-    public set textIndent(v: string | number | undefined) {
-        this.setProperty(CssProperties.TEXT_INDENT, v);
-    }
-    public get textIndent() {
-        return this.getProperty(CssProperties.TEXT_INDENT);
+    public fontStretch(v: string, unit?: CssMeasure): this;
+    public fontStretch(): string | undefined;
+    public fontStretch(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.FONT_STRETCH, v, unit);
     }
 
-    public set textJustify(v: string | undefined) {
-        this.setProperty(CssProperties.TEXT_JUSTIFY, v);
-    }
-    public get textJustify() {
-        return this.getProperty(CssProperties.TEXT_JUSTIFY) as string;
-    }
-
-    public set textOverflow(v: string | undefined) {
-        this.setProperty(CssProperties.TEXT_OVERFLOW, v);
-    }
-    public get textOverflow() {
-        return this.getProperty(CssProperties.TEXT_OVERFLOW) as string;
+    public lineHeight(v: string | number, unit?: CssMeasure): this;
+    public lineHeight(): string | number | undefined;
+    public lineHeight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.LINE_HEIGHT, v, unit);
     }
 
-    public set textShadow(v: string | undefined) {
-        this.setProperty(CssProperties.TEXT_SHADOW, v);
-    }
-    public get textShadow() {
-        return this.getProperty(CssProperties.TEXT_SHADOW) as string;
-    }
-
-    public set textTransform(v: CssTextTransform | undefined) {
-        this.setProperty(CssProperties.TEXT_TRANSFORM, v);
-    }
-    public get textTransform() {
-        return this.getProperty(
-            CssProperties.TEXT_TRANSFORM
-        ) as CssTextTransform;
+    public textAlign(v: CssTextAlign): this;
+    public textAlign(): CssTextAlign | undefined;
+    public textAlign(v?: CssTextAlign): this | CssTextAlign | undefined {
+        return this.fluentAccess<CssTextAlign>(CssProperties.TEXT_ALIGN, v);
     }
 
-    public set whiteSpace(v: CssWhiteSpace | undefined) {
-        this.setProperty(CssProperties.WHITE_SPACE, v);
-    }
-    public get whiteSpace() {
-        return this.getProperty(CssProperties.WHITE_SPACE) as CssWhiteSpace;
-    }
-
-    public set wordBreak(v: string | undefined) {
-        this.setProperty(CssProperties.WORD_BREAK, v);
-    }
-    public get wordBreak() {
-        return this.getProperty(CssProperties.WORD_BREAK) as string;
+    public textAlignLast(v: string): this;
+    public textAlignLast(): string | undefined;
+    public textAlignLast(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TEXT_ALIGN_LAST, v);
     }
 
-    public set wordSpacing(v: string | number | undefined) {
-        this.setProperty(CssProperties.WORD_SPACING, v);
-    }
-    public get wordSpacing() {
-        return this.getProperty(CssProperties.WORD_SPACING);
-    }
-
-    public set wordWrap(v: string | undefined) {
-        this.setProperty(CssProperties.WORD_WRAP, v);
-    }
-    public get wordWrap() {
-        return this.getProperty(CssProperties.WORD_WRAP) as string;
+    public textDecoration(v: CssTextDecoration): this;
+    public textDecoration(): CssTextDecoration | undefined;
+    public textDecoration(v?: CssTextDecoration): this | CssTextDecoration | undefined {
+        return this.fluentAccess<CssTextDecoration>(CssProperties.TEXT_DECORATION, v);
     }
 
-    public set letterSpacing(v: string | number | undefined) {
-        this.setProperty(CssProperties.LETTER_SPACING, v);
-    }
-    public get letterSpacing() {
-        return this.getProperty(CssProperties.LETTER_SPACING);
+    public textDecorationColor(v: string, unit?: CssMeasure): this;
+    public textDecorationColor(): string | undefined;
+    public textDecorationColor(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TEXT_DECORATION_COLOR, v, unit);
     }
 
-    public set direction(v: string | undefined) {
-        this.setProperty(CssProperties.DIRECTION, v);
+    public textDecorationLine(v: string, unit?: CssMeasure): this;
+    public textDecorationLine(): string | undefined;
+    public textDecorationLine(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TEXT_DECORATION_LINE, v, unit);
     }
-    public get direction() {
-        return this.getProperty(CssProperties.DIRECTION) as string;
+
+    public textDecorationStyle(v: string): this;
+    public textDecorationStyle(): string | undefined;
+    public textDecorationStyle(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TEXT_DECORATION_STYLE, v);
+    }
+
+    public textIndent(v: string | number, unit?: CssMeasure): this;
+    public textIndent(): string | number | undefined;
+    public textIndent(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.TEXT_INDENT, v, unit);
+    }
+
+    public textJustify(v: string, unit?: CssMeasure): this;
+    public textJustify(): string | undefined;
+    public textJustify(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TEXT_JUSTIFY, v, unit);
+    }
+
+    public textOverflow(v: string, unit?: CssMeasure): this;
+    public textOverflow(): string | undefined;
+    public textOverflow(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TEXT_OVERFLOW, v, unit);
+    }
+
+    public textShadow(v: string, unit?: CssMeasure): this;
+    public textShadow(): string | undefined;
+    public textShadow(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TEXT_SHADOW, v, unit);
+    }
+
+    public textTransform(v: CssTextTransform): this;
+    public textTransform(): CssTextTransform | undefined;
+    public textTransform(v?: CssTextTransform): this | CssTextTransform | undefined {
+        return this.fluentAccess<CssTextTransform>(CssProperties.TEXT_TRANSFORM, v);
+    }
+
+    public whiteSpace(v: CssWhiteSpace): this;
+    public whiteSpace(): CssWhiteSpace | undefined;
+    public whiteSpace(v?: CssWhiteSpace): this | CssWhiteSpace | undefined {
+        return this.fluentAccess<CssWhiteSpace>(CssProperties.WHITE_SPACE, v);
+    }
+
+    public wordBreak(v: string, unit?: CssMeasure): this;
+    public wordBreak(): string | undefined;
+    public wordBreak(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.WORD_BREAK, v, unit);
+    }
+
+    public wordSpacing(v: string | number, unit?: CssMeasure): this;
+    public wordSpacing(): string | number | undefined;
+    public wordSpacing(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.WORD_SPACING, v, unit);
+    }
+
+    public wordWrap(v: string, unit?: CssMeasure): this;
+    public wordWrap(): string | undefined;
+    public wordWrap(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.WORD_WRAP, v, unit);
+    }
+
+    public letterSpacing(v: string | number, unit?: CssMeasure): this;
+    public letterSpacing(): string | number | undefined;
+    public letterSpacing(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.LETTER_SPACING, v, unit);
+    }
+
+    public direction(v: string, unit?: CssMeasure): this;
+    public direction(): string | undefined;
+    public direction(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.DIRECTION, v, unit);
     }
 
     // =========================================================================
     // Backgrounds
     // =========================================================================
-    public set background(v: string | undefined) {
-        this.setProperty(CssProperties.BACKGROUND, v);
-    }
-    public get background() {
-        return this.getProperty(CssProperties.BACKGROUND) as string;
-    }
-
-    public set backgroundAttachment(v: string | undefined) {
-        this.setProperty(CssProperties.BACKGROUND_ATTACHMENT, v);
-    }
-    public get backgroundAttachment() {
-        return this.getProperty(CssProperties.BACKGROUND_ATTACHMENT) as string;
+    public background(v: string, unit?: CssMeasure): this;
+    public background(): string | undefined;
+    public background(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKGROUND, v, unit);
     }
 
-    public set backgroundClip(v: string | undefined) {
-        this.setProperty(CssProperties.BACKGROUND_CLIP, v);
-    }
-    public get backgroundClip() {
-        return this.getProperty(CssProperties.BACKGROUND_CLIP) as string;
-    }
-
-    public set backgroundColor(v: CssColors | undefined) {
-        this.setProperty(CssProperties.BACKGROUND_COLOR, v);
-    }
-    public get backgroundColor() {
-        return this.getProperty(CssProperties.BACKGROUND_COLOR) as CssColors;
+    public backgroundAttachment(v: string): this;
+    public backgroundAttachment(): string | undefined;
+    public backgroundAttachment(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKGROUND_ATTACHMENT, v);
     }
 
-    public set backgroundImage(v: string | undefined) {
-        this.setProperty(CssProperties.BACKGROUND_IMAGE, v);
-    }
-    public get backgroundImage() {
-        return this.getProperty(CssProperties.BACKGROUND_IMAGE) as string;
-    }
-
-    public set backgroundOrigin(v: string | undefined) {
-        this.setProperty(CssProperties.BACKGROUND_ORIGIN, v);
-    }
-    public get backgroundOrigin() {
-        return this.getProperty(CssProperties.BACKGROUND_ORIGIN) as string;
+    public backgroundClip(v: string): this;
+    public backgroundClip(): string | undefined;
+    public backgroundClip(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKGROUND_CLIP, v);
     }
 
-    public set backgroundPosition(v: string | undefined) {
-        this.setProperty(CssProperties.BACKGROUND_POSITION, v);
-    }
-    public get backgroundPosition() {
-        return this.getProperty(CssProperties.BACKGROUND_POSITION) as string;
-    }
-
-    public set backgroundRepeat(v: string | undefined) {
-        this.setProperty(CssProperties.BACKGROUND_REPEAT, v);
-    }
-    public get backgroundRepeat() {
-        return this.getProperty(CssProperties.BACKGROUND_REPEAT) as string;
+    public backgroundColor(v: CssColors, unit?: CssMeasure): this;
+    public backgroundColor(): CssColors | undefined;
+    public backgroundColor(v?: CssColors, unit?: CssMeasure): this | CssColors | undefined {
+        return this.fluentAccess<CssColors>(CssProperties.BACKGROUND_COLOR, v, unit);
     }
 
-    public set backgroundSize(v: string | undefined) {
-        this.setProperty(CssProperties.BACKGROUND_SIZE, v);
-    }
-    public get backgroundSize() {
-        return this.getProperty(CssProperties.BACKGROUND_SIZE) as string;
+    public backgroundImage(v: string, unit?: CssMeasure): this;
+    public backgroundImage(): string | undefined;
+    public backgroundImage(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKGROUND_IMAGE, v, unit);
     }
 
-    public set backgroundBlendMode(v: string | undefined) {
-        this.setProperty(CssProperties.BACKGROUND_BLEND_MODE, v);
+    public backgroundOrigin(v: string): this;
+    public backgroundOrigin(): string | undefined;
+    public backgroundOrigin(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKGROUND_ORIGIN, v);
     }
-    public get backgroundBlendMode() {
-        return this.getProperty(CssProperties.BACKGROUND_BLEND_MODE) as string;
+
+    public backgroundPosition(v: string, unit?: CssMeasure): this;
+    public backgroundPosition(): string | undefined;
+    public backgroundPosition(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKGROUND_POSITION, v, unit);
+    }
+
+    public backgroundRepeat(v: string): this;
+    public backgroundRepeat(): string | undefined;
+    public backgroundRepeat(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKGROUND_REPEAT, v);
+    }
+
+    public backgroundSize(v: string, unit?: CssMeasure): this;
+    public backgroundSize(): string | undefined;
+    public backgroundSize(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKGROUND_SIZE, v, unit);
+    }
+
+    public backgroundBlendMode(v: string): this;
+    public backgroundBlendMode(): string | undefined;
+    public backgroundBlendMode(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKGROUND_BLEND_MODE, v);
     }
 
     // =========================================================================
     // Borders & Outline
     // =========================================================================
-    public set border(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER, v);
-    }
-    public get border() {
-        return this.getProperty(CssProperties.BORDER) as string;
-    }
-
-    public set borderBottom(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_BOTTOM, v);
-    }
-    public get borderBottom() {
-        return this.getProperty(CssProperties.BORDER_BOTTOM) as string;
+    public border(v: string, unit?: CssMeasure): this;
+    public border(): string | undefined;
+    public border(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER, v, unit);
     }
 
-    public set borderBottomColor(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_BOTTOM_COLOR, v);
-    }
-    public get borderBottomColor() {
-        return this.getProperty(CssProperties.BORDER_BOTTOM_COLOR) as string;
-    }
-
-    public set borderBottomLeftRadius(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_BOTTOM_LEFT_RADIUS, v);
-    }
-    public get borderBottomLeftRadius() {
-        return this.getProperty(CssProperties.BORDER_BOTTOM_LEFT_RADIUS);
+    public borderBottom(v: string, unit?: CssMeasure): this;
+    public borderBottom(): string | undefined;
+    public borderBottom(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_BOTTOM, v, unit);
     }
 
-    public set borderBottomRightRadius(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_BOTTOM_RIGHT_RADIUS, v);
-    }
-    public get borderBottomRightRadius() {
-        return this.getProperty(CssProperties.BORDER_BOTTOM_RIGHT_RADIUS);
-    }
-
-    public set borderBottomStyle(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_BOTTOM_STYLE, v);
-    }
-    public get borderBottomStyle() {
-        return this.getProperty(CssProperties.BORDER_BOTTOM_STYLE) as string;
+    public borderBottomColor(v: string, unit?: CssMeasure): this;
+    public borderBottomColor(): string | undefined;
+    public borderBottomColor(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_BOTTOM_COLOR, v, unit);
     }
 
-    public set borderBottomWidth(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_BOTTOM_WIDTH, v);
-    }
-    public get borderBottomWidth() {
-        return this.getProperty(CssProperties.BORDER_BOTTOM_WIDTH);
-    }
-
-    public set borderCollapse(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_COLLAPSE, v);
-    }
-    public get borderCollapse() {
-        return this.getProperty(CssProperties.BORDER_COLLAPSE) as string;
+    public borderBottomLeftRadius(v: string | number, unit?: CssMeasure): this;
+    public borderBottomLeftRadius(): string | number | undefined;
+    public borderBottomLeftRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_BOTTOM_LEFT_RADIUS, v, unit);
     }
 
-    public set borderColor(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_COLOR, v);
-    }
-    public get borderColor() {
-        return this.getProperty(CssProperties.BORDER_COLOR) as string;
-    }
-
-    public set borderImage(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_IMAGE, v);
-    }
-    public get borderImage() {
-        return this.getProperty(CssProperties.BORDER_IMAGE) as string;
+    public borderBottomRightRadius(v: string | number, unit?: CssMeasure): this;
+    public borderBottomRightRadius(): string | number | undefined;
+    public borderBottomRightRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_BOTTOM_RIGHT_RADIUS, v, unit);
     }
 
-    public set borderImageOutset(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_IMAGE_OUTSET, v);
-    }
-    public get borderImageOutset() {
-        return this.getProperty(CssProperties.BORDER_IMAGE_OUTSET) as string;
-    }
-
-    public set borderImageRepeat(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_IMAGE_REPEAT, v);
-    }
-    public get borderImageRepeat() {
-        return this.getProperty(CssProperties.BORDER_IMAGE_REPEAT) as string;
+    public borderBottomStyle(v: string): this;
+    public borderBottomStyle(): string | undefined;
+    public borderBottomStyle(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_BOTTOM_STYLE, v);
     }
 
-    public set borderImageSlice(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_IMAGE_SLICE, v);
-    }
-    public get borderImageSlice() {
-        return this.getProperty(CssProperties.BORDER_IMAGE_SLICE) as string;
-    }
-
-    public set borderImageSource(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_IMAGE_SOURCE, v);
-    }
-    public get borderImageSource() {
-        return this.getProperty(CssProperties.BORDER_IMAGE_SOURCE) as string;
+    public borderBottomWidth(v: string | number, unit?: CssMeasure): this;
+    public borderBottomWidth(): string | number | undefined;
+    public borderBottomWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_BOTTOM_WIDTH, v, unit);
     }
 
-    public set borderImageWidth(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_IMAGE_WIDTH, v);
-    }
-    public get borderImageWidth() {
-        return this.getProperty(CssProperties.BORDER_IMAGE_WIDTH);
-    }
-
-    public set borderLeft(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_LEFT, v);
-    }
-    public get borderLeft() {
-        return this.getProperty(CssProperties.BORDER_LEFT) as string;
+    public borderCollapse(v: string, unit?: CssMeasure): this;
+    public borderCollapse(): string | undefined;
+    public borderCollapse(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_COLLAPSE, v, unit);
     }
 
-    public set borderLeftColor(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_LEFT_COLOR, v);
-    }
-    public get borderLeftColor() {
-        return this.getProperty(CssProperties.BORDER_LEFT_COLOR) as string;
-    }
-
-    public set borderLeftStyle(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_LEFT_STYLE, v);
-    }
-    public get borderLeftStyle() {
-        return this.getProperty(CssProperties.BORDER_LEFT_STYLE) as string;
+    public borderColor(v: string, unit?: CssMeasure): this;
+    public borderColor(): string | undefined;
+    public borderColor(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_COLOR, v, unit);
     }
 
-    public set borderLeftWidth(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_LEFT_WIDTH, v);
-    }
-    public get borderLeftWidth() {
-        return this.getProperty(CssProperties.BORDER_LEFT_WIDTH);
-    }
-
-    public set borderRadius(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_RADIUS, v);
-    }
-    public get borderRadius() {
-        return this.getProperty(CssProperties.BORDER_RADIUS);
+    public borderImage(v: string, unit?: CssMeasure): this;
+    public borderImage(): string | undefined;
+    public borderImage(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_IMAGE, v, unit);
     }
 
-    public set borderRight(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_RIGHT, v);
-    }
-    public get borderRight() {
-        return this.getProperty(CssProperties.BORDER_RIGHT) as string;
-    }
-
-    public set borderRightColor(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_RIGHT_COLOR, v);
-    }
-    public get borderRightColor() {
-        return this.getProperty(CssProperties.BORDER_RIGHT_COLOR) as string;
+    public borderImageOutset(v: string, unit?: CssMeasure): this;
+    public borderImageOutset(): string | undefined;
+    public borderImageOutset(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_IMAGE_OUTSET, v, unit);
     }
 
-    public set borderRightStyle(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_RIGHT_STYLE, v);
-    }
-    public get borderRightStyle() {
-        return this.getProperty(CssProperties.BORDER_RIGHT_STYLE) as string;
-    }
-
-    public set borderRightWidth(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_RIGHT_WIDTH, v);
-    }
-    public get borderRightWidth() {
-        return this.getProperty(CssProperties.BORDER_RIGHT_WIDTH);
+    public borderImageRepeat(v: string, unit?: CssMeasure): this;
+    public borderImageRepeat(): string | undefined;
+    public borderImageRepeat(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_IMAGE_REPEAT, v, unit);
     }
 
-    public set borderSpacing(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_SPACING, v);
-    }
-    public get borderSpacing() {
-        return this.getProperty(CssProperties.BORDER_SPACING);
-    }
-
-    public set borderStyle(v: CssBorderStyle | undefined) {
-        this.setProperty(CssProperties.BORDER_STYLE, v);
-    }
-    public get borderStyle() {
-        return this.getProperty(CssProperties.BORDER_STYLE) as CssBorderStyle;
+    public borderImageSlice(v: string, unit?: CssMeasure): this;
+    public borderImageSlice(): string | undefined;
+    public borderImageSlice(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_IMAGE_SLICE, v, unit);
     }
 
-    public set borderTop(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_TOP, v);
-    }
-    public get borderTop() {
-        return this.getProperty(CssProperties.BORDER_TOP) as string;
-    }
-
-    public set borderTopColor(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_TOP_COLOR, v);
-    }
-    public get borderTopColor() {
-        return this.getProperty(CssProperties.BORDER_TOP_COLOR) as string;
+    public borderImageSource(v: string, unit?: CssMeasure): this;
+    public borderImageSource(): string | undefined;
+    public borderImageSource(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_IMAGE_SOURCE, v, unit);
     }
 
-    public set borderTopLeftRadius(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_TOP_LEFT_RADIUS, v);
-    }
-    public get borderTopLeftRadius() {
-        return this.getProperty(CssProperties.BORDER_TOP_LEFT_RADIUS);
-    }
-
-    public set borderTopRightRadius(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_TOP_RIGHT_RADIUS, v);
-    }
-    public get borderTopRightRadius() {
-        return this.getProperty(CssProperties.BORDER_TOP_RIGHT_RADIUS);
+    public borderImageWidth(v: string | number, unit?: CssMeasure): this;
+    public borderImageWidth(): string | number | undefined;
+    public borderImageWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_IMAGE_WIDTH, v, unit);
     }
 
-    public set borderTopStyle(v: string | undefined) {
-        this.setProperty(CssProperties.BORDER_TOP_STYLE, v);
-    }
-    public get borderTopStyle() {
-        return this.getProperty(CssProperties.BORDER_TOP_STYLE) as string;
-    }
-
-    public set borderTopWidth(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_TOP_WIDTH, v);
-    }
-    public get borderTopWidth() {
-        return this.getProperty(CssProperties.BORDER_TOP_WIDTH);
+    public borderLeft(v: string, unit?: CssMeasure): this;
+    public borderLeft(): string | undefined;
+    public borderLeft(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_LEFT, v, unit);
     }
 
-    public set borderWidth(v: string | number | undefined) {
-        this.setProperty(CssProperties.BORDER_WIDTH, v);
-    }
-    public get borderWidth() {
-        return this.getProperty(CssProperties.BORDER_WIDTH);
-    }
-
-    public set outline(v: string | undefined) {
-        this.setProperty(CssProperties.OUTLINE, v);
-    }
-    public get outline() {
-        return this.getProperty(CssProperties.OUTLINE) as string;
+    public borderLeftColor(v: string, unit?: CssMeasure): this;
+    public borderLeftColor(): string | undefined;
+    public borderLeftColor(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_LEFT_COLOR, v, unit);
     }
 
-    public set outlineColor(v: string | undefined) {
-        this.setProperty(CssProperties.OUTLINE_COLOR, v);
-    }
-    public get outlineColor() {
-        return this.getProperty(CssProperties.OUTLINE_COLOR) as string;
-    }
-
-    public set outlineOffset(v: string | number | undefined) {
-        this.setProperty(CssProperties.OUTLINE_OFFSET, v);
-    }
-    public get outlineOffset() {
-        return this.getProperty(CssProperties.OUTLINE_OFFSET);
+    public borderLeftStyle(v: string): this;
+    public borderLeftStyle(): string | undefined;
+    public borderLeftStyle(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_LEFT_STYLE, v);
     }
 
-    public set outlineStyle(v: string | undefined) {
-        this.setProperty(CssProperties.OUTLINE_STYLE, v);
-    }
-    public get outlineStyle() {
-        return this.getProperty(CssProperties.OUTLINE_STYLE) as string;
+    public borderLeftWidth(v: string | number, unit?: CssMeasure): this;
+    public borderLeftWidth(): string | number | undefined;
+    public borderLeftWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_LEFT_WIDTH, v, unit);
     }
 
-    public set outlineWidth(v: string | number | undefined) {
-        this.setProperty(CssProperties.OUTLINE_WIDTH, v);
+    public borderRadius(v: string | number, unit?: CssMeasure): this;
+    public borderRadius(): string | number | undefined;
+    public borderRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_RADIUS, v, unit);
     }
-    public get outlineWidth() {
-        return this.getProperty(CssProperties.OUTLINE_WIDTH);
+
+    public borderRight(v: string, unit?: CssMeasure): this;
+    public borderRight(): string | undefined;
+    public borderRight(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_RIGHT, v, unit);
+    }
+
+    public borderRightColor(v: string, unit?: CssMeasure): this;
+    public borderRightColor(): string | undefined;
+    public borderRightColor(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_RIGHT_COLOR, v, unit);
+    }
+
+    public borderRightStyle(v: string): this;
+    public borderRightStyle(): string | undefined;
+    public borderRightStyle(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_RIGHT_STYLE, v);
+    }
+
+    public borderRightWidth(v: string | number, unit?: CssMeasure): this;
+    public borderRightWidth(): string | number | undefined;
+    public borderRightWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_RIGHT_WIDTH, v, unit);
+    }
+
+    public borderSpacing(v: string | number, unit?: CssMeasure): this;
+    public borderSpacing(): string | number | undefined;
+    public borderSpacing(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_SPACING, v, unit);
+    }
+
+    public borderStyle(v: CssBorderStyle): this;
+    public borderStyle(): CssBorderStyle | undefined;
+    public borderStyle(v?: CssBorderStyle): this | CssBorderStyle | undefined {
+        return this.fluentAccess<CssBorderStyle>(CssProperties.BORDER_STYLE, v);
+    }
+
+    public borderTop(v: string, unit?: CssMeasure): this;
+    public borderTop(): string | undefined;
+    public borderTop(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_TOP, v, unit);
+    }
+
+    public borderTopColor(v: string, unit?: CssMeasure): this;
+    public borderTopColor(): string | undefined;
+    public borderTopColor(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_TOP_COLOR, v, unit);
+    }
+
+    public borderTopLeftRadius(v: string | number, unit?: CssMeasure): this;
+    public borderTopLeftRadius(): string | number | undefined;
+    public borderTopLeftRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_TOP_LEFT_RADIUS, v, unit);
+    }
+
+    public borderTopRightRadius(v: string | number, unit?: CssMeasure): this;
+    public borderTopRightRadius(): string | number | undefined;
+    public borderTopRightRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_TOP_RIGHT_RADIUS, v, unit);
+    }
+
+    public borderTopStyle(v: string): this;
+    public borderTopStyle(): string | undefined;
+    public borderTopStyle(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BORDER_TOP_STYLE, v);
+    }
+
+    public borderTopWidth(v: string | number, unit?: CssMeasure): this;
+    public borderTopWidth(): string | number | undefined;
+    public borderTopWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_TOP_WIDTH, v, unit);
+    }
+
+    public borderWidth(v: string | number, unit?: CssMeasure): this;
+    public borderWidth(): string | number | undefined;
+    public borderWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.BORDER_WIDTH, v, unit);
+    }
+
+    public outline(v: string, unit?: CssMeasure): this;
+    public outline(): string | undefined;
+    public outline(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.OUTLINE, v, unit);
+    }
+
+    public outlineColor(v: string, unit?: CssMeasure): this;
+    public outlineColor(): string | undefined;
+    public outlineColor(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.OUTLINE_COLOR, v, unit);
+    }
+
+    public outlineOffset(v: string | number, unit?: CssMeasure): this;
+    public outlineOffset(): string | number | undefined;
+    public outlineOffset(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.OUTLINE_OFFSET, v, unit);
+    }
+
+    public outlineStyle(v: string, unit?: CssMeasure): this;
+    public outlineStyle(): string | undefined;
+    public outlineStyle(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.OUTLINE_STYLE, v, unit);
+    }
+
+    public outlineWidth(v: string | number, unit?: CssMeasure): this;
+    public outlineWidth(): string | number | undefined;
+    public outlineWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.OUTLINE_WIDTH, v, unit);
     }
 
     // =========================================================================
     // Effects & Animation
     // =========================================================================
-    public set transition(v: string | undefined) {
-        this.setProperty(CssProperties.TRANSITION, v);
-    }
-    public get transition() {
-        return this.getProperty(CssProperties.TRANSITION) as string;
-    }
-
-    public set transitionDelay(v: string | undefined) {
-        this.setProperty(CssProperties.TRANSITION_DELAY, v);
-    }
-    public get transitionDelay() {
-        return this.getProperty(CssProperties.TRANSITION_DELAY) as string;
+    public transition(v: string, unit?: CssMeasure): this;
+    public transition(): string | undefined;
+    public transition(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TRANSITION, v, unit);
     }
 
-    public set transitionDuration(v: string | undefined) {
-        this.setProperty(CssProperties.TRANSITION_DURATION, v);
-    }
-    public get transitionDuration() {
-        return this.getProperty(CssProperties.TRANSITION_DURATION) as string;
+    public transitionDelay(v: string, unit?: CssMeasure): this;
+    public transitionDelay(): string | undefined;
+    public transitionDelay(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TRANSITION_DELAY, v, unit);
     }
 
-    public set transitionProperty(v: string | undefined) {
-        this.setProperty(CssProperties.TRANSITION_PROPERTY, v);
+    public transitionDuration(v: string, unit?: CssMeasure): this;
+    public transitionDuration(): string | undefined;
+    public transitionDuration(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TRANSITION_DURATION, v, unit);
     }
-    public get transitionProperty() {
-        return this.getProperty(CssProperties.TRANSITION_PROPERTY) as string;
+
+    public transitionProperty(v: string, unit?: CssMeasure): this;
+    public transitionProperty(): string | undefined;
+    public transitionProperty(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TRANSITION_PROPERTY, v, unit);
     }
 
     public set transitionTimingFunction(v: string | undefined) {
@@ -1148,81 +1112,70 @@ export abstract class TawtBaseCSS {
         ) as string;
     }
 
-    public set transform(v: string | undefined) {
-        this.setProperty(CssProperties.TRANSFORM, v);
-    }
-    public get transform() {
-        return this.getProperty(CssProperties.TRANSFORM) as string;
-    }
-
-    public set transformOrigin(v: string | undefined) {
-        this.setProperty(CssProperties.TRANSFORM_ORIGIN, v);
-    }
-    public get transformOrigin() {
-        return this.getProperty(CssProperties.TRANSFORM_ORIGIN) as string;
+    public transform(v: string, unit?: CssMeasure): this;
+    public transform(): string | undefined;
+    public transform(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TRANSFORM, v, unit);
     }
 
-    public set transformStyle(v: string | undefined) {
-        this.setProperty(CssProperties.TRANSFORM_STYLE, v);
-    }
-    public get transformStyle() {
-        return this.getProperty(CssProperties.TRANSFORM_STYLE) as string;
-    }
-
-    public set animation(v: string | undefined) {
-        this.setProperty(CssProperties.ANIMATION, v);
-    }
-    public get animation() {
-        return this.getProperty(CssProperties.ANIMATION) as string;
+    public transformOrigin(v: string, unit?: CssMeasure): this;
+    public transformOrigin(): string | undefined;
+    public transformOrigin(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TRANSFORM_ORIGIN, v, unit);
     }
 
-    public set animationDelay(v: string | undefined) {
-        this.setProperty(CssProperties.ANIMATION_DELAY, v);
-    }
-    public get animationDelay() {
-        return this.getProperty(CssProperties.ANIMATION_DELAY) as string;
-    }
-
-    public set animationDirection(v: string | undefined) {
-        this.setProperty(CssProperties.ANIMATION_DIRECTION, v);
-    }
-    public get animationDirection() {
-        return this.getProperty(CssProperties.ANIMATION_DIRECTION) as string;
+    public transformStyle(v: string): this;
+    public transformStyle(): string | undefined;
+    public transformStyle(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TRANSFORM_STYLE, v);
     }
 
-    public set animationDuration(v: string | undefined) {
-        this.setProperty(CssProperties.ANIMATION_DURATION, v);
-    }
-    public get animationDuration() {
-        return this.getProperty(CssProperties.ANIMATION_DURATION) as string;
-    }
-
-    public set animationFillMode(v: string | undefined) {
-        this.setProperty(CssProperties.ANIMATION_FILL_MODE, v);
-    }
-    public get animationFillMode() {
-        return this.getProperty(CssProperties.ANIMATION_FILL_MODE) as string;
+    public animation(v: string, unit?: CssMeasure): this;
+    public animation(): string | undefined;
+    public animation(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.ANIMATION, v, unit);
     }
 
-    public set animationIterationCount(v: string | number | undefined) {
-        this.setProperty(CssProperties.ANIMATION_ITERATION_COUNT, v);
-    }
-    public get animationIterationCount() {
-        return this.getProperty(CssProperties.ANIMATION_ITERATION_COUNT);
-    }
-
-    public set animationName(v: string | undefined) {
-        this.setProperty(CssProperties.ANIMATION_NAME, v);
-    }
-    public get animationName() {
-        return this.getProperty(CssProperties.ANIMATION_NAME) as string;
+    public animationDelay(v: string, unit?: CssMeasure): this;
+    public animationDelay(): string | undefined;
+    public animationDelay(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.ANIMATION_DELAY, v, unit);
     }
 
-    public set animationPlayState(v: string | undefined) {
-        this.setProperty(CssProperties.ANIMATION_PLAY_STATE, v);
+    public animationDirection(v: string, unit?: CssMeasure): this;
+    public animationDirection(): string | undefined;
+    public animationDirection(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.ANIMATION_DIRECTION, v, unit);
     }
-    public get animationPlayState() {
-        return this.getProperty(CssProperties.ANIMATION_PLAY_STATE) as string;
+
+    public animationDuration(v: string, unit?: CssMeasure): this;
+    public animationDuration(): string | undefined;
+    public animationDuration(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.ANIMATION_DURATION, v, unit);
+    }
+
+    public animationFillMode(v: string, unit?: CssMeasure): this;
+    public animationFillMode(): string | undefined;
+    public animationFillMode(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.ANIMATION_FILL_MODE, v, unit);
+    }
+
+    public animationIterationCount(v: string | number, unit?: CssMeasure): this;
+    public animationIterationCount(): string | number | undefined;
+    public animationIterationCount(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+        return this.fluentAccess<string | number>(CssProperties.ANIMATION_ITERATION_COUNT, v, unit);
+    }
+
+    public animationName(v: string, unit?: CssMeasure): this;
+    public animationName(): string | undefined;
+    public animationName(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.ANIMATION_NAME, v, unit);
+    }
+
+    public animationPlayState(v: string, unit?: CssMeasure): this;
+    public animationPlayState(): string | undefined;
+    public animationPlayState(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.ANIMATION_PLAY_STATE, v, unit);
     }
 
     public set animationTimingFunction(v: string | undefined) {
@@ -1234,156 +1187,135 @@ export abstract class TawtBaseCSS {
         ) as string;
     }
 
-    public set filter(v: string | undefined) {
-        this.setProperty(CssProperties.FILTER, v);
-    }
-    public get filter() {
-        return this.getProperty(CssProperties.FILTER) as string;
+    public filter(v: string, unit?: CssMeasure): this;
+    public filter(): string | undefined;
+    public filter(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.FILTER, v, unit);
     }
 
-    public set backdropFilter(v: string | undefined) {
-        this.setProperty(CssProperties.BACKDROP_FILTER, v);
-    }
-    public get backdropFilter() {
-        return this.getProperty(CssProperties.BACKDROP_FILTER) as string;
+    public backdropFilter(v: string, unit?: CssMeasure): this;
+    public backdropFilter(): string | undefined;
+    public backdropFilter(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.BACKDROP_FILTER, v, unit);
     }
 
     // =========================================================================
     // Lists & Tables
     // =========================================================================
-    public set listStyle(v: string | undefined) {
-        this.setProperty(CssProperties.LIST_STYLE, v);
-    }
-    public get listStyle() {
-        return this.getProperty(CssProperties.LIST_STYLE) as string;
-    }
-
-    public set listStyleImage(v: string | undefined) {
-        this.setProperty(CssProperties.LIST_STYLE_IMAGE, v);
-    }
-    public get listStyleImage() {
-        return this.getProperty(CssProperties.LIST_STYLE_IMAGE) as string;
+    public listStyle(v: string, unit?: CssMeasure): this;
+    public listStyle(): string | undefined;
+    public listStyle(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.LIST_STYLE, v, unit);
     }
 
-    public set listStylePosition(v: string | undefined) {
-        this.setProperty(CssProperties.LIST_STYLE_POSITION, v);
-    }
-    public get listStylePosition() {
-        return this.getProperty(CssProperties.LIST_STYLE_POSITION) as string;
-    }
-
-    public set listStyleType(v: string | undefined) {
-        this.setProperty(CssProperties.LIST_STYLE_TYPE, v);
-    }
-    public get listStyleType() {
-        return this.getProperty(CssProperties.LIST_STYLE_TYPE) as string;
+    public listStyleImage(v: string, unit?: CssMeasure): this;
+    public listStyleImage(): string | undefined;
+    public listStyleImage(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.LIST_STYLE_IMAGE, v, unit);
     }
 
-    public set tableLayout(v: string | undefined) {
-        this.setProperty(CssProperties.TABLE_LAYOUT, v);
-    }
-    public get tableLayout() {
-        return this.getProperty(CssProperties.TABLE_LAYOUT) as string;
-    }
-
-    public set captionSide(v: string | undefined) {
-        this.setProperty(CssProperties.CAPTION_SIDE, v);
-    }
-    public get captionSide() {
-        return this.getProperty(CssProperties.CAPTION_SIDE) as string;
+    public listStylePosition(v: string, unit?: CssMeasure): this;
+    public listStylePosition(): string | undefined;
+    public listStylePosition(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.LIST_STYLE_POSITION, v, unit);
     }
 
-    public set emptyCells(v: string | undefined) {
-        this.setProperty(CssProperties.EMPTY_CELLS, v);
+    public listStyleType(v: string, unit?: CssMeasure): this;
+    public listStyleType(): string | undefined;
+    public listStyleType(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.LIST_STYLE_TYPE, v, unit);
     }
-    public get emptyCells() {
-        return this.getProperty(CssProperties.EMPTY_CELLS) as string;
+
+    public tableLayout(v: string, unit?: CssMeasure): this;
+    public tableLayout(): string | undefined;
+    public tableLayout(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.TABLE_LAYOUT, v, unit);
+    }
+
+    public captionSide(v: string, unit?: CssMeasure): this;
+    public captionSide(): string | undefined;
+    public captionSide(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.CAPTION_SIDE, v, unit);
+    }
+
+    public emptyCells(v: string, unit?: CssMeasure): this;
+    public emptyCells(): string | undefined;
+    public emptyCells(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.EMPTY_CELLS, v, unit);
     }
 
     // =========================================================================
     // User Interface
     // =========================================================================
-    public set cursor(v: CssCursor | undefined) {
-        this.setProperty(CssProperties.CURSOR, v);
-    }
-    public get cursor() {
-        return this.getProperty(CssProperties.CURSOR) as CssCursor;
-    }
-
-    public set pointerEvents(v: string | undefined) {
-        this.setProperty(CssProperties.POINTER_EVENTS, v);
-    }
-    public get pointerEvents() {
-        return this.getProperty(CssProperties.POINTER_EVENTS) as string;
+    public cursor(v: CssCursor): this;
+    public cursor(): CssCursor | undefined;
+    public cursor(v?: CssCursor): this | CssCursor | undefined {
+        return this.fluentAccess<CssCursor>(CssProperties.CURSOR, v);
     }
 
-    public set userSelect(v: string | undefined) {
-        this.setProperty(CssProperties.USER_SELECT, v);
-    }
-    public get userSelect() {
-        return this.getProperty(CssProperties.USER_SELECT) as string;
-    }
-
-    public set resize(v: string | undefined) {
-        this.setProperty(CssProperties.RESIZE, v);
-    }
-    public get resize() {
-        return this.getProperty(CssProperties.RESIZE) as string;
+    public pointerEvents(v: string): this;
+    public pointerEvents(): string | undefined;
+    public pointerEvents(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.POINTER_EVENTS, v);
     }
 
-    public set content(v: string | undefined) {
-        this.setProperty(CssProperties.CONTENT, v);
-    }
-    public get content() {
-        return this.getProperty(CssProperties.CONTENT) as string;
-    }
-
-    public set quotes(v: string | undefined) {
-        this.setProperty(CssProperties.QUOTES, v);
-    }
-    public get quotes() {
-        return this.getProperty(CssProperties.QUOTES) as string;
+    public userSelect(v: string): this;
+    public userSelect(): string | undefined;
+    public userSelect(v?: string): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.USER_SELECT, v);
     }
 
-    public set counterIncrement(v: string | undefined) {
-        this.setProperty(CssProperties.COUNTER_INCREMENT, v);
-    }
-    public get counterIncrement() {
-        return this.getProperty(CssProperties.COUNTER_INCREMENT) as string;
-    }
-
-    public set counterReset(v: string | undefined) {
-        this.setProperty(CssProperties.COUNTER_RESET, v);
-    }
-    public get counterReset() {
-        return this.getProperty(CssProperties.COUNTER_RESET) as string;
+    public resize(v: string, unit?: CssMeasure): this;
+    public resize(): string | undefined;
+    public resize(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.RESIZE, v, unit);
     }
 
-    public set appearance(v: string | undefined) {
-        this.setProperty(CssProperties.APPEARANCE, v);
-    }
-    public get appearance() {
-        return this.getProperty(CssProperties.APPEARANCE) as string;
-    }
-
-    public set objectFit(v: string | undefined) {
-        this.setProperty(CssProperties.OBJECT_FIT, v);
-    }
-    public get objectFit() {
-        return this.getProperty(CssProperties.OBJECT_FIT) as string;
+    public content(v: string, unit?: CssMeasure): this;
+    public content(): string | undefined;
+    public content(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.CONTENT, v, unit);
     }
 
-    public set objectPosition(v: string | undefined) {
-        this.setProperty(CssProperties.OBJECT_POSITION, v);
-    }
-    public get objectPosition() {
-        return this.getProperty(CssProperties.OBJECT_POSITION) as string;
+    public quotes(v: string, unit?: CssMeasure): this;
+    public quotes(): string | undefined;
+    public quotes(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.QUOTES, v, unit);
     }
 
-    public set willChange(v: string | undefined) {
-        this.setProperty(CssProperties.WILL_CHANGE, v);
+    public counterIncrement(v: string, unit?: CssMeasure): this;
+    public counterIncrement(): string | undefined;
+    public counterIncrement(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.COUNTER_INCREMENT, v, unit);
     }
-    public get willChange() {
-        return this.getProperty(CssProperties.WILL_CHANGE) as string;
+
+    public counterReset(v: string, unit?: CssMeasure): this;
+    public counterReset(): string | undefined;
+    public counterReset(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.COUNTER_RESET, v, unit);
+    }
+
+    public appearance(v: string, unit?: CssMeasure): this;
+    public appearance(): string | undefined;
+    public appearance(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.APPEARANCE, v, unit);
+    }
+
+    public objectFit(v: string, unit?: CssMeasure): this;
+    public objectFit(): string | undefined;
+    public objectFit(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.OBJECT_FIT, v, unit);
+    }
+
+    public objectPosition(v: string, unit?: CssMeasure): this;
+    public objectPosition(): string | undefined;
+    public objectPosition(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.OBJECT_POSITION, v, unit);
+    }
+
+    public willChange(v: string, unit?: CssMeasure): this;
+    public willChange(): string | undefined;
+    public willChange(v?: string, unit?: CssMeasure): this | string | undefined {
+        return this.fluentAccess<string>(CssProperties.WILL_CHANGE, v, unit);
     }
 }

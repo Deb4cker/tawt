@@ -18,9 +18,9 @@ export class TawtApplication {
         bodyElement.innerHTML = '';
         bodyElement.style.setProperty(CssProperties.MARGIN, '0');
         bodyElement.style.setProperty(CssProperties.PADDING, '0');
-        bodyElement.style.setProperty(CssProperties.WIDTH, '100vw');
-        bodyElement.style.setProperty(CssProperties.HEIGHT, '100vh');
-        bodyElement.style.setProperty(CssProperties.OVERFLOW, 'hidden');
+        bodyElement.style.setProperty(CssProperties.WIDTH, '100%');
+        bodyElement.style.setProperty(CssProperties.MIN_HEIGHT, '100vh');
+        bodyElement.style.setProperty(CssProperties.BACKGROUND_COLOR, 'white');
 
         this.main = new TawtMainPanel();
 
@@ -28,7 +28,7 @@ export class TawtApplication {
         // TawtMainPanel encapsulates the main application container.
         const mainPanelElement = this.main.htmlElement;
         mainPanelElement.style.setProperty(CssProperties.WIDTH, '100%');
-        mainPanelElement.style.setProperty(CssProperties.HEIGHT, '100%');
+        mainPanelElement.style.setProperty(CssProperties.MIN_HEIGHT, '100vh');
         this.main.setDisplay(CssDisplay.FLEX);
         this.main.setFlexDirection(CssFlexDirection.COLUMN);
         mainPanelElement.id = 'app';

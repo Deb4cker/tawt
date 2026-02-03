@@ -48,10 +48,6 @@ export const FontFamilies = Object.freeze({
     Impact: Object.freeze({
         STANDARD: 'Impact, Charcoal, sans-serif',
     }),
-
-    Inter: Object.freeze({
-        STANDARD: "'Inter', sans-serif",
-    }),
 } as const);
 
 type ValueOf<T> = T[keyof T];
