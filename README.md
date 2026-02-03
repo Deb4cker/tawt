@@ -212,6 +212,7 @@ import {
     TawtFormLabel,
     TawtImage,
     TawtImageFolder,
+    TawtGrid,
 } from 'tawt';
 
 // -------------------------------------------------------------------------
@@ -266,9 +267,9 @@ appPannel
     .setSize(100, CssMeasure.VW, 100, CssMeasure.VH)
     .setFontFamily('Inter')
     .setBackground('#f0f2f5')
+    .setBackground('#f0f2f5')
     .setDisplay(CssDisplay.FLEX)
-    .setFlexDirection(CssFlexDirection.COLUMN);
-
+    .setFlexDirection(CssFlexDirection.COLUMN); // Default is `COLUMN`.
 // --- Header ---
 const header = new TawtLabel('Tawt Library Showcase')
     .setFontFamily(FontFamilies.ComicSans.COMIC_SANS_MS)
@@ -557,16 +558,42 @@ imgPanel
     .add(iconRow)
     .add(labelIndex);
 
+// =========================================================================
+// Demo 7: Grid System
+// =========================================================================
+const grid = new TawtGrid();
+grid.setGap('10px');
+
+// Add a row
+const row = grid.addRow();
+
+// Add columns (they auto-balance by default)
+row.addColumn()
+    .setBackground('#FF6B6B')
+    .setPadding('20px')
+    .add(new TawtLabel('Column 1'));
+
+row.addColumn()
+    .setBackground('#4ECDC4')
+    .setPadding('20px')
+    .add(new TawtLabel('Column 2'));
+
+// Uneven columns
+const row2 = grid.addRow();
+row2.addColumn().setWeight(2).setBackground('#FFE66D'); // Takes 2/3
+row2.addColumn().setWeight(1).setBackground('#1A535C'); // Takes 1/3
+
 contentGrid.add(customIdPanel);
 contentGrid.add(listPanelDemo);
 contentGrid.add(imgPanel);
 
-appPannel.add(header);
-appPannel.add(contentGrid);
+// === Wrapper for Demos ===
+const wrapper = new TawtPanel().setGap('50px');
+wrapper.add(contentGrid);
+wrapper.add(grid); // Add the full-screen grid demo
 
-// Add the main layout panel to the TawtApplication
-app.add(appPannel);
-
+app.add(header);
+app.add(wrapper);
 app.mount();
 ```
 

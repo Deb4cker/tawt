@@ -8,6 +8,7 @@ import {
     TawtForm,
     TawtImage,
     TawtImageFolder,
+    TawtGrid,
     TawtCSSClass,
     TawtCSSId,
     TawtElement,
@@ -27,6 +28,7 @@ import {
     TawtApplication,
     FontFamilies,
     CssFontLoader,
+    CssFlexWrap,
 } from 'tawt';
 
 // -------------------------------------------------------------------------
@@ -79,8 +81,8 @@ headerIdStyle.fontWeight = CssFontWeight.BOLD;
 // -------------------------------------------------------------------------
 
 // --- App Container ---
-const appPannel = new TawtPanel();
-appPannel
+const firstPannel = new TawtPanel();
+firstPannel
     .setSize(100, CssMeasure.VW, 100, CssMeasure.VH)
     .setFontFamily('Inter')
     .setBackground('#f0f2f5')
@@ -93,11 +95,12 @@ const header = new TawtLabel('Tawt Library Showcase')
     .applyCSSId(headerIdStyle); // Applies the ID #unique-main-header
 
 // --- Content Grid ---
-const contentGrid = new TawtPanel()
+
+const firstPannelContent = new TawtPanel()
     .setFlex(CssFlexDirection.ROW, CssJustify.CENTER, CssAlign.START)
-    .setPadding('40px')
-    .setGap('30px')
-    .setFlexWrap('wrap');
+    .setPadding(40, CssMeasure.PX)
+    .setGap(30, CssMeasure.PX)
+    .setFlexWrap(CssFlexWrap.WRAP);
 
 // =========================================================================
 // Demo 1: The Form (TawtForm)
@@ -368,19 +371,141 @@ imgPanel
     .add(iconRow)
     .add(labelIndex); // Visual label only, icon is in row
 
+// =========================================================================
+// Demo 7: Grid System (TawtGrid)
+// =========================================================================
+// =========================================================================
+// Demo 7: Full Screen Grid Layout (Complex)
+// =========================================================================
+const complexGridPanel = new TawtPanel(undefined, 'complex-grid-container')
+    .setWidth(100, CssMeasure.PERCENT)
+    .setPadding('20px')
+    .setBackground('#34495e');
+
+const complexTitle = new TawtLabel(
+    'Full Layout with Grid',
+    undefined,
+    'lbl-complex-title'
+)
+    .setColor('white')
+    .setFontSize('20px')
+    .setFontWeight(CssFontWeight.BOLD)
+    .setMargin('0 0 20px 0');
+
+const layoutGrid = new TawtGrid();
+layoutGrid.setGap('10px');
+
+// Define a reusable style for interactive cells
+const cellStyle = new TawtCSSClass('grid-cell-interactive');
+cellStyle.padding = '20px';
+cellStyle.borderRadius = '8px';
+cellStyle.cursor = CssCursor.POINTER;
+cellStyle.color = '#333';
+cellStyle.fontWeight = CssFontWeight.BOLD;
+cellStyle.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+cellStyle.transition = transition(
+    CssProperties.TRANSFORM,
+    0.2,
+    CssTimingFunction.EASE_OUT
+);
+
+const addHoverEffect = (element: TawtElement) => {
+    element.on(Mouse.ENTER, (e) => {
+        const el = e.currentTarget as HTMLElement;
+        el.style.transform = 'translateY(-5px)';
+        el.style.boxShadow = '0 10px 15px rgba(0,0,0,0.2)';
+    });
+    element.on(Mouse.LEAVE, (e) => {
+        const el = e.currentTarget as HTMLElement;
+        el.style.transform = 'translateY(0)';
+        el.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+    });
+};
+
+// 1. Header Row
+const headerRow = layoutGrid.addRow();
+const headerCol = headerRow
+    .addColumn()
+    .applyCSSClass(cellStyle)
+    .setBackground('#e74c3c');
+addHoverEffect(headerCol);
+headerCol.add(
+    new TawtLabel('Header (100%)').setColor('white').setFontSize('18px')
+);
+
+// 2. Main Content Row (Sidebar + Content)
+const mainRow = layoutGrid.addRow();
+// Sidebar (1/4)
+const sidebarCol = mainRow
+    .addColumn()
+    .applyCSSClass(cellStyle)
+    .setBackground('#f1c40f');
+sidebarCol.setWeight(1);
+addHoverEffect(sidebarCol);
+sidebarCol.add(new TawtLabel('Sidebar (25%)').setColor('#333'));
+sidebarCol.add(
+    new TawtList(false).push('Menu 1').push('Menu 2').push('Menu 3')
+);
+
+// Content (3/4)
+const contentCol = mainRow
+    .addColumn()
+    .applyCSSClass(cellStyle)
+    .setBackground('#ecf0f1');
+contentCol.setWeight(3);
+addHoverEffect(contentCol);
+contentCol.add(
+    new TawtLabel('Main Content Area (75%)')
+        .setColor('#2c3e50')
+        .setFontSize('22px')
+);
+contentCol.add(
+    new TawtLabel(
+        'This column takes up 3x more space than the sidebar.'
+    ).setMargin('10px 0')
+);
+const dummyImg = new TawtPanel()
+    .setBackground('#bdc3c7')
+    .setHeight('100px')
+    .setWidth('100%')
+    .setMargin('10px 0');
+dummyImg.add(
+    new TawtLabel('Image Placeholder')
+        .setPadding('40px')
+        .setTextAlign(CssAlign.CENTER)
+);
+contentCol.add(dummyImg);
+
+// 3. Footer Row
+const footerRow = layoutGrid.addRow();
+const footerCol = footerRow
+    .addColumn()
+    .applyCSSClass(cellStyle)
+    .setBackground('#95a5a6');
+addHoverEffect(footerCol);
+footerCol.add(new TawtLabel('Footer').setColor('white'));
+
+complexGridPanel.add(complexTitle).add(layoutGrid);
+
 // -------------------------------------------------------------------------
 // 5. Mount Application
 // -------------------------------------------------------------------------
-contentGrid.add(form);
-contentGrid.add(dynamicCard);
-contentGrid.add(autoIdCard);
-contentGrid.add(customIdPanel);
-contentGrid.add(listPanelDemo);
-contentGrid.add(imgPanel);
+firstPannelContent.add(form);
+firstPannelContent.add(dynamicCard);
+firstPannelContent.add(autoIdCard);
+firstPannelContent.add(customIdPanel);
+firstPannelContent.add(listPanelDemo);
+firstPannelContent.add(imgPanel);
 
-appPannel.add(header);
-appPannel.add(contentGrid);
+const wrapperPanel = new TawtPanel()
+    .setFontFamily('Inter')
+    .setWidth(100, CssMeasure.PERCENT)
+    .setGap('50px');
 
-// Add the main layout panel to the TawtApplication
-app.add(appPannel);
+wrapperPanel.add(firstPannelContent);
+wrapperPanel.add(complexGridPanel);
+
+app.add(header);
+app.add(wrapperPanel);
+
 app.mount();

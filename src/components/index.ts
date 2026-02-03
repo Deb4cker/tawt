@@ -1,3 +1,4 @@
+export * from './grid';
 export * from './TawtImage';
 export * from './TawtImageFolder';
 export * from './TawtButton';

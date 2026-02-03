@@ -1,11 +1,17 @@
 import { TawtElement } from '../core';
-import { TawtCSSClass } from '../css';
+import { TawtCSSClass, CssDisplay, CssFlexDirection } from '../css';
 import { TagNames } from '../dom';
 import { TawtImage } from './TawtImage';
 
 export class TawtPanel extends TawtElement {
-    constructor(cssClass?: TawtCSSClass, id?: string) {
+    constructor(
+        cssClass?: TawtCSSClass,
+        id?: string,
+        direction: CssFlexDirection = CssFlexDirection.COLUMN
+    ) {
         super(TagNames.DIV, cssClass, id);
+        this.setDisplay(CssDisplay.FLEX);
+        this.setFlexDirection(direction);
     }
 
     /**

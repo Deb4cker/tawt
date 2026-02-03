@@ -1,6 +1,6 @@
 import { TawtElement } from './TawtElement';
 import { TawtMainPanel } from '../components';
-import { CssProperties } from '../css';
+import { CssProperties, CssDisplay, CssFlexDirection } from '../css';
 import { body } from '../dom';
 
 /**
@@ -29,6 +29,8 @@ export class TawtApplication {
         const mainPanelElement = this.main.htmlElement;
         mainPanelElement.style.setProperty(CssProperties.WIDTH, '100%');
         mainPanelElement.style.setProperty(CssProperties.HEIGHT, '100%');
+        this.main.setDisplay(CssDisplay.FLEX);
+        this.main.setFlexDirection(CssFlexDirection.COLUMN);
         mainPanelElement.id = 'app';
     }
 
