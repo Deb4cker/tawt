@@ -30,9 +30,16 @@ export class TawtApplication {
         mainPanelElement.style.setProperty(CssProperties.WIDTH, '100%');
         mainPanelElement.style.setProperty(CssProperties.HEIGHT, '100%');
         mainPanelElement.id = 'app';
+    }
 
+    /**
+     * Mounts the application to the DOM body.
+     * This must be called to render the application.
+     */
+    public mount(): void {
+        const bodyElement = body();
         // Append the main panel to the body, serving as the root of the Tawt application.
-        bodyElement.appendChild(mainPanelElement);
+        bodyElement.appendChild(this.main.htmlElement);
     }
 
     public add(component: TawtElement) {
@@ -41,6 +48,13 @@ export class TawtApplication {
 
     public getHtml(): string {
         return this.main.getHTML();
+    }
+
+    /**
+     * Returns the pretty-printed HTML structure of the application.
+     */
+    public getFormattedHTML(): string {
+        return this.main.getFormattedHTML();
     }
 
     public getMainPanel(): TawtMainPanel {

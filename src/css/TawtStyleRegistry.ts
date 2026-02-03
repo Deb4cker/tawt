@@ -35,9 +35,10 @@ export class TawtStyleRegistry {
         const head = document.head || document.getElementsByTagName('head')[0];
         if (head) {
             head.appendChild(this.styleElement);
-        } else {
-            document.body.appendChild(this.styleElement);
+            return;
         }
+
+        document.body.appendChild(this.styleElement);
     }
 
     /**
@@ -46,29 +47,37 @@ export class TawtStyleRegistry {
      * @param cssRules A CSS rule string (e.g., "color: red; margin: 10px;").
      */
     public inject(className: string, cssRules: string) {
-        if (!className) return;
+        this.injectSelector(`.${className}`, cssRules);
+    }
 
-        if (this.injectedClasses.has(className)) {
-            // console.log(`Tawt: Style for .${className} already injected.`);
-            return;
-        }
+    /**
+     * Injects a CSS rule for an ID selector (#id).
+     */
+    public injectId(id: string, cssRules: string) {
+        this.injectSelector(`#${id}`, cssRules);
+    }
 
-        console.log(`Tawt: Injecting style for .${className}: ${cssRules}`);
+    private injectSelector(selector: string, cssRules: string) {
+        if (!selector || this.injectedClasses.has(selector)) return;
+
+        console.log(`Tawt: Injecting style for ${selector}: ${cssRules}`);
         this.ensureStyleElement();
 
         if (this.styleElement && this.styleElement.sheet) {
             try {
-                const rule = `.${className} { ${cssRules} }`;
+                const rule = `${selector} { ${cssRules} }`;
                 this.styleElement.sheet.insertRule(rule, this.styleElement.sheet.cssRules.length);
-                this.injectedClasses.add(className);
+                this.injectedClasses.add(selector);
+                return;
             } catch (e) {
-                console.warn(`Tawt: Failed to inject CSS rule for .${className}`, e);
+                console.warn(`Tawt: Failed to inject CSS rule for ${selector}`, e);
             }
-        } else if (this.styleElement) {
-            // Fallback for older browsers or if sheet access is restricted
-            const rule = `.${className} { ${cssRules} }`;
+        }
+
+        if (this.styleElement) {
+            const rule = `${selector} { ${cssRules} }`;
             this.styleElement.textContent += rule + '\n';
-            this.injectedClasses.add(className);
+            this.injectedClasses.add(selector);
         }
     }
 }

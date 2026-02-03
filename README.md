@@ -133,10 +133,11 @@ const passwordField = new TawtTextField()
 Attach your application to the DOM.
 
 ```typescript
-const app = new TawtPanel();
-// ... (add components to app)
+const app = new TawtApplication();
+const mainPanel = new TawtPanel();
+app.add(mainPanel);
 
-// Mount to body (default)
+// Mount to body (required to render)
 app.mount();
 ```
 
@@ -171,112 +172,221 @@ import {
     TawtLabel,
     TawtButton,
     TawtTextField,
+    TawtForm,
+    TawtCSSClass,
+    TawtCSSId,
+    TawtElement,
     CssColors,
     CssMeasure,
     CssDisplay,
     CssJustify,
     CssAlign,
     CssFlexDirection,
-    CssBorderStyle,
+    CssBoxSizing,
     CssCursor,
     CssFontWeight,
-    TawtCSSClass,
-    CssBoxSizing,
     Mouse,
+    transition,
+    CssProperties,
+    CssTimingFunction,
+    TawtApplication,
 } from 'tawt';
 
-// --- Defines Reusable Styles ---
-const inputStyle = new TawtCSSClass();
-inputStyle.padding = '12px';
-inputStyle.border = '1px solid #e2e8f0';
+// -------------------------------------------------------------------------
+// 1. Global Configurations
+// -------------------------------------------------------------------------
+// Customize the auto-ID pattern for the whole application
+TawtElement.setAutoIdPattern((i) => `my-app-uid-${i}`);
+
+const app = new TawtApplication();
+
+// -------------------------------------------------------------------------
+// 2. Shared Styles (TawtCSSClass)
+// -------------------------------------------------------------------------
+// A standard card style using a Class
+const cardStyle = new TawtCSSClass('demo-card');
+cardStyle.backgroundColor = CssColors.WHITE;
+cardStyle.padding = '20px';
+cardStyle.borderRadius = '12px';
+cardStyle.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+cardStyle.flex = '1';
+cardStyle.display = CssDisplay.FLEX;
+cardStyle.flexDirection = CssFlexDirection.COLUMN;
+cardStyle.gap = '15px';
+
+// Input fields style
+const inputStyle = new TawtCSSClass('demo-input');
+inputStyle.padding = '10px';
+inputStyle.border = '1px solid #ddd';
 inputStyle.borderRadius = '6px';
-inputStyle.fontSize = '16px';
 inputStyle.width = '100%';
 inputStyle.boxSizing = CssBoxSizing.BORDER_BOX;
 
-const buttonStyle = new TawtCSSClass();
-buttonStyle.padding = '12px';
-buttonStyle.backgroundColor = CssColors.BLUE;
-buttonStyle.color = CssColors.WHITE;
-buttonStyle.fontWeight = CssFontWeight.BOLD;
-buttonStyle.borderRadius = '6px';
-buttonStyle.cursor = CssCursor.POINTER;
-buttonStyle.border = CssBorderStyle.NONE;
-buttonStyle.textAlign = CssAlign.CENTER;
+// -------------------------------------------------------------------------
+// 3. ID-Specific Styles (TawtCSSId)
+// -------------------------------------------------------------------------
+// Style specifically for a unique header element
+const headerIdStyle = new TawtCSSId('unique-main-header');
+headerIdStyle.backgroundColor = '#2c3e50';
+headerIdStyle.color = CssColors.WHITE;
+headerIdStyle.padding = '20px';
+headerIdStyle.textAlign = CssAlign.CENTER;
+headerIdStyle.fontSize = '24px';
+headerIdStyle.fontWeight = CssFontWeight.BOLD;
 
-// --- Root Application Container ---
-const app = new TawtPanel();
-app.setSize(100, CssMeasure.VW, 100, CssMeasure.VH)
-    .setBackground(CssColors.WHITESMOKE)
+// -------------------------------------------------------------------------
+// 4. Components Creation
+// -------------------------------------------------------------------------
+
+// --- App Container ---
+const appPannel = new TawtPanel();
+appPannel
+    .setSize(100, CssMeasure.VW, 100, CssMeasure.VH)
+    .setBackground('#f0f2f5')
     .setDisplay(CssDisplay.FLEX)
-    .setJustifyContent(CssJustify.CENTER)
-    .setAlignItems(CssAlign.CENTER);
+    .setFlexDirection(CssFlexDirection.COLUMN);
 
-// --- Login Card ---
-const card = new TawtPanel()
-    .setSize('400px', 'auto')
-    .setBackground(CssColors.WHITE)
-    .setPadding(30, CssMeasure.PX)
-    .setBorderRadius(12, CssMeasure.PX)
-    .setFlex(CssFlexDirection.COLUMN, CssJustify.START, CssAlign.STRETCH)
-    .setGap(15, CssMeasure.PX)
-    .setCSS('box-shadow', '0 4px 6px -1px rgba(0,0,0,0.1)');
+// --- Header ---
+const header = new TawtLabel('Tawt Library Showcase').applyCSSId(headerIdStyle); // Applies the ID #unique-main-header
 
-// --- Components ---
-const title = new TawtLabel('Welcome Back')
-    .setFontSize(24, CssMeasure.PX)
-    .setFontWeight(CssFontWeight.BOLD)
-    .setTextAlign(CssAlign.CENTER)
-    .setColor('#333')
-    .setMargin(0, 0, 10, 0, CssMeasure.PX);
+// --- Content Grid ---
+const contentGrid = new TawtPanel()
+    .setFlex(CssFlexDirection.ROW, CssJustify.CENTER, CssAlign.START)
+    .setPadding('40px')
+    .setGap('30px')
+    .setFlexWrap('wrap');
 
-const usernameInput = new TawtTextField(undefined, inputStyle)
-    .setPlaceholder('Username')
-    .setAttribute('autocomplete', 'username');
+// =========================================================================
+// Demo 1: The Form (TawtForm)
+// =========================================================================
+const formTitle = new TawtLabel('Login Form Demo').setFontWeight(
+    CssFontWeight.BOLD
+);
 
-const passwordInput = new TawtTextField(undefined, inputStyle)
-    .setPlaceholder('Password')
+const userField = new TawtTextField(undefined, inputStyle).setPlaceholder(
+    'Username (try "admin")'
+);
+
+const passField = new TawtTextField(undefined, inputStyle)
     .setAttribute('type', 'password')
-    .setAttribute('autocomplete', 'current-password');
+    .setPlaceholder('Password');
 
-const loginButton = new TawtButton('Sign In', () => {
-    const user = usernameInput.getValue();
-    const pass = passwordInput.getValue();
-
-    if (user && pass) {
-        loginButton
-            .setText('Submitting...')
-            .setEnabled(false)
-            .setCursor(CssCursor.WAIT);
-
-        // Allow UI to update before alerting
-        setTimeout(() => {
-            alert(`Logging in as: ${user}`);
-
-            // Revert state after alert is closed (and flow continues)
-            loginButton
-                .setText('Sign In')
-                .setEnabled(true)
-                .setCursor(CssCursor.POINTER);
-        }, 10);
-    } else {
-        alert('Please fill in all fields');
-        usernameInput.setBorderColor(CssColors.RED);
-    }
-})
-    .applyCSSClass(buttonStyle)
+const submitBtn = new TawtButton('Login');
+submitBtn
+    .setPadding('10px')
+    .setBackground(CssColors.BLUE)
+    .setColor(CssColors.WHITE)
+    .setBorderRadius('6px')
+    .setCursor(CssCursor.POINTER)
     .on(Mouse.ENTER, (e) => ((e.target as HTMLElement).style.opacity = '0.9'))
     .on(Mouse.LEAVE, (e) => ((e.target as HTMLElement).style.opacity = '1'));
 
-// --- Assembly ---
-card.add(title);
-card.add(usernameInput);
-card.add(passwordInput);
-card.add(loginButton);
+const form = new TawtForm()
+    .applyCSSClass(cardStyle) // Reusing the card class
+    .setWidth('350px');
 
-app.add(card);
+// Semantic structure
+form.addComponent(formTitle)
+    .addField(userField)
+    .addField(passField)
+    .addComponent(submitBtn);
 
-// --- Mount ---
+// Logic
+form.onSubmit(() => {
+    const user = userField.getValue();
+    alert(`Form Submitted!\nUser: ${user}\nID: ${userField.getId()}`);
+});
+
+// =========================================================================
+// Demo 2: Dynamic ID Styling & Events
+// =========================================================================
+const dynamicCard = new TawtPanel().applyCSSClass(cardStyle).setWidth('350px');
+
+const dynTitle = new TawtLabel('Dynamic Interactions').setFontWeight(
+    CssFontWeight.BOLD
+);
+const infoLabel = new TawtLabel('Hover over the button to see dynamic styles.');
+
+// Create a unique style for this button
+const magicBtnId = 'magic-btn';
+const magicStyle = new TawtCSSId(magicBtnId);
+magicStyle.padding = '15px';
+magicStyle.backgroundColor = CssColors.PURPLE;
+magicStyle.color = CssColors.WHITE;
+magicStyle.borderRadius = '50px';
+magicStyle.textAlign = CssAlign.CENTER;
+magicStyle.cursor = CssCursor.POINTER;
+magicStyle.transition = transition(
+    CssProperties.ALL,
+    0.3,
+    CssTimingFunction.EASE
+);
+
+const magicBtn = new TawtButton('Magic Button')
+    .applyCSSId(magicStyle)
+    .on(Mouse.CLICK, () => {
+        // Direct DO manipulation allowed via generic event if needed,
+        // but typically we'd change state or classes.
+        alert('Magic happens!');
+    });
+
+// Assembly
+dynamicCard.add(dynTitle);
+dynamicCard.add(infoLabel);
+dynamicCard.add(magicBtn);
+
+// =========================================================================
+// Demo 3: Auto-Generated IDs
+// =========================================================================
+const autoIdCard = new TawtPanel().applyCSSClass(cardStyle).setWidth('350px');
+
+const autoTitle = new TawtLabel('Auto-ID Generation').setFontWeight(
+    CssFontWeight.BOLD
+);
+const explainer = new TawtLabel(
+    'The elements below have auto-generated IDs based on the global pattern set at the top.'
+);
+
+const listPanel = new TawtPanel()
+    .setFlex(CssFlexDirection.COLUMN)
+    .setGap('10px');
+
+// Creating items in a loop
+for (let i = 1; i <= 3; i++) {
+    const item = new TawtLabel(`Item ${i}`);
+    item.setPadding('8px').setBackground('#eee').setBorderRadius('4px');
+
+    // We can read the ID immediately
+    const idLabel = new TawtLabel(`(ID: ${item.getId()})`)
+        .setFontSize('12px')
+        .setColor('#666');
+
+    const row = new TawtPanel().setFlex(
+        CssFlexDirection.ROW,
+        CssJustify.SPACE_BETWEEN,
+        CssAlign.CENTER
+    );
+    row.add(item).add(idLabel);
+    listPanel.add(row);
+}
+
+autoIdCard.add(autoTitle);
+autoIdCard.add(explainer);
+autoIdCard.add(listPanel);
+
+// -------------------------------------------------------------------------
+// 5. Mount Application
+// -------------------------------------------------------------------------
+contentGrid.add(form);
+contentGrid.add(dynamicCard);
+contentGrid.add(autoIdCard);
+
+appPannel.add(header);
+appPannel.add(contentGrid);
+
+// Add the main layout panel to the TawtApplication
+app.add(appPannel);
+
 app.mount();
 ```
 

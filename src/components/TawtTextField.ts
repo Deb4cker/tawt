@@ -1,8 +1,8 @@
-import { TawtElement } from '../core';
+import { TawtFormElement } from '../core/TawtFormElement';
 import { TawtCSSClass } from '../css';
 import { TagNames } from '../dom';
 
-export class TawtTextField extends TawtElement {
+export class TawtTextField extends TawtFormElement {
     constructor(initialText?: string, cssClass?: TawtCSSClass) {
         super(TagNames.INPUT, cssClass);
         this.setAttribute('type', 'text');

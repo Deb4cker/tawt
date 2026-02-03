@@ -5,7 +5,8 @@ import {
     CssFlexDirection,
     CssJustify,
     CssMeasure,
-    TawtCSSClass
+    TawtCSSClass,
+    TawtCSSId
 } from '../css';
 
 /**
@@ -20,6 +21,22 @@ import {
  * a new core feature that cannot be achieved via existing methods.
  */
 export abstract class TawtBase {
+    private static _uniqueIdCounter = 0;
+    private static _idGenerator: (index: number) => string = (i) => `tawt-uid-${i}`;
+
+    /**
+     * Configure the pattern used for auto-generated IDs.
+     * @param generator A function that takes the current index and returns an ID string, OR a simple prefix string.
+     */
+    public static setAutoIdPattern(pattern: string | ((index: number) => string)) {
+        if (typeof pattern === 'string') {
+            TawtBase._idGenerator = (i) => `${pattern}${i}`;
+            return;
+        }
+
+        TawtBase._idGenerator = pattern;
+    }
+
     /**
      * The underlying native DOM element.
      * Protected visibility allows subclasses (specific components) to manipulate it directly if needed.
@@ -36,6 +53,11 @@ export abstract class TawtBase {
         if (cssClass) {
             this.applyCSSClass(cssClass);
         }
+
+        // Auto-assign ID if not present
+        if (!this._htmlElement.id) {
+            this._htmlElement.id = TawtBase._idGenerator(TawtBase._uniqueIdCounter++);
+        }
     }
 
     /**
@@ -51,6 +73,31 @@ export abstract class TawtBase {
         cssClass.ensureInjected();
         this._htmlElement.className = cssClass.className;
         return this;
+    }
+
+    /**
+     * Applies a set of CSS properties defined in a `TawtCSSId` object.
+     * This sets the element's ID to match the style's ID.
+     */
+    public applyCSSId(cssId: TawtCSSId): this {
+        this.setId(cssId.id);
+        cssId.ensureInjected();
+        return this;
+    }
+
+    /**
+     * Set the element's ID.
+     */
+    public setId(id: string): this {
+        this._htmlElement.id = id;
+        return this;
+    }
+
+    /**
+     * Get the element's ID.
+     */
+    public getId(): string {
+        return this._htmlElement.id;
     }
 
     // =========================================================================
@@ -548,6 +595,58 @@ export abstract class TawtBase {
      */
     public get getHtml(): string {
         return this._htmlElement.innerHTML;
+    }
+
+    // =========================================================================
+    // Debugging / Output
+    // =========================================================================
+
+    /**
+     * Get the outer HTML of the element.
+     */
+    public getOuterHTML(): string {
+        return this._htmlElement.outerHTML;
+    }
+
+    /**
+     * Returns a pretty-printed (indented) string representation of the component's HTML.
+     * Useful for debugging or generating static snapshots.
+     */
+    public getFormattedHTML(): string {
+        return this.formatNode(this._htmlElement, 0);
+    }
+
+    private formatNode(node: Node, level: number): string {
+        const indent = '  '.repeat(level);
+
+        if (node.nodeType === Node.TEXT_NODE) {
+            const text = (node.textContent || '').trim();
+            return text ? `${indent}${text}` : '';
+        }
+
+        if (node.nodeType === Node.ELEMENT_NODE) {
+            const element = node as HTMLElement;
+            const tagName = element.tagName.toLowerCase();
+            const attributes = Array.from(element.attributes)
+                .map(attr => `${attr.name}="${attr.value}"`)
+                .join(' ');
+
+            const startTag = attributes ? `<${tagName} ${attributes}>` : `<${tagName}>`;
+            const childNodes = Array.from(element.childNodes);
+
+            if (childNodes.length === 0) {
+                return `${indent}${startTag}</${tagName}>`;
+            }
+
+            const childrenHTML = childNodes
+                .map(child => this.formatNode(child, level + 1))
+                .filter(s => s.length > 0)
+                .join('\n');
+
+            return `${indent}${startTag}\n${childrenHTML}\n${indent}</${tagName}>`;
+        }
+
+        return '';
     }
 
     // =========================================================================
