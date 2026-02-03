@@ -216,5 +216,10 @@ export const CssColors = {
     PURPLE: 'purple',
     CYAN: 'cyan',
     MAGENTA: 'magenta',
+    LIGHT_GRAY: 'lightgray',
+    DARK_GRAY: 'darkgray',
+    DIM_GRAY: 'dimgray',
+    GAINSBORO: 'gainsboro',
+    WHITESMOKE: 'whitesmoke',
 } as const;
 export type CssColors = (typeof CssColors)[keyof typeof CssColors] | string;

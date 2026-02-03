@@ -61,7 +61,7 @@ const button = new TawtButton('Click Me', () => {
     label.setColor(CssColors.BLUE);
 })
     .setPadding(10, CssMeasure.PX)
-    .setBackground(CssColors.GRAY_LIGHT)
+    .setBackground(CssColors.LIGHT_GRAY)
     .setBorderRadius(4, CssMeasure.PX);
 
 app.add(label);
