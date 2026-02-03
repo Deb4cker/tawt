@@ -21,12 +21,16 @@ import {
     CssProperties,
     CssTimingFunction,
     TawtApplication,
-    FontFamilies
+    FontFamilies,
+    CssFontLoader
 } from 'tawt';
 
 // -------------------------------------------------------------------------
 // 1. Global Configurations
 // -------------------------------------------------------------------------
+// Load Inter font from Google Fonts to ensure it works everywhere
+CssFontLoader.loadGoogleFont('Inter', [400, 700]);
+
 // Customize the auto-ID pattern for the whole application
 TawtElement.setAutoIdPattern((i) => `my-app-uid-${i}`);
 

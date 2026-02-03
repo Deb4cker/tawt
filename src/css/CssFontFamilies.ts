@@ -55,6 +55,6 @@ export const FontFamilies = Object.freeze({
 } as const);
 
 type ValueOf<T> = T[keyof T];
-export type FontFamilies = ValueOf<{
+export type FontFamily = ValueOf<{
     [K in keyof typeof FontFamilies]: ValueOf<(typeof FontFamilies)[K]>;
 }>;

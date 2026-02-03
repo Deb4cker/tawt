@@ -160,6 +160,23 @@ const {
 new TawtButton('Test').setColor(CssColors.RED);
 ```
 
+### 7. Global Configuration & Fonts
+
+You can easily import external fonts (like Google Fonts) and set them globally.
+
+```typescript
+import { CssFontLoader, FontFamilies, TawtElement } from 'tawt';
+
+// Load Inter font from Google Fonts (uses <link> tag for performance)
+CssFontLoader.loadGoogleFont('Inter', [400, 700]);
+
+// Or load any custom URL
+// CssFontLoader.loadViaLink('https://example.com/font.css');
+
+// Set global auto-ID pattern
+TawtElement.setAutoIdPattern((i) => `app-uid-${i}`);
+```
+
 ---
 
 ## 💡 Comprehensive Example: Login Form

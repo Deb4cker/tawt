@@ -57,6 +57,27 @@ export class TawtStyleRegistry {
         this.injectSelector(`#${id}`, cssRules);
     }
 
+    /**
+     * Injects an @import rule.
+     * MUST be inserted at the top of the stylesheet.
+     */
+    public injectImport(url: string) {
+        const importRule = `@import url('${url}');`;
+        if (this.injectedClasses.has(importRule)) return;
+
+        this.ensureStyleElement();
+
+        if (this.styleElement && this.styleElement.sheet) {
+            try {
+                // @import rules must be at the very beginning
+                this.styleElement.sheet.insertRule(importRule, 0);
+                this.injectedClasses.add(importRule);
+            } catch (e) {
+                console.warn(`Tawt: Failed to inject font import ${url}`, e);
+            }
+        }
+    }
+
     private injectSelector(selector: string, cssRules: string) {
         if (!selector || this.injectedClasses.has(selector)) return;
 
