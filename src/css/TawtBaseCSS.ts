@@ -122,32 +122,55 @@ export abstract class TawtBaseCSS {
 
     public top(v: string | number, unit?: CssMeasure): this;
     public top(): string | number | undefined;
-    public top(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+    public top(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
         return this.fluentAccess<string | number>(CssProperties.TOP, v, unit);
     }
 
     public right(v: string | number, unit?: CssMeasure): this;
     public right(): string | number | undefined;
-    public right(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+    public right(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
         return this.fluentAccess<string | number>(CssProperties.RIGHT, v, unit);
     }
 
     public bottom(v: string | number, unit?: CssMeasure): this;
     public bottom(): string | number | undefined;
-    public bottom(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BOTTOM, v, unit);
+    public bottom(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BOTTOM,
+            v,
+            unit
+        );
     }
 
     public left(v: string | number, unit?: CssMeasure): this;
     public left(): string | number | undefined;
-    public left(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+    public left(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
         return this.fluentAccess<string | number>(CssProperties.LEFT, v, unit);
     }
 
     public zIndex(v: string | number, unit?: CssMeasure): this;
     public zIndex(): string | number | undefined;
-    public zIndex(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.Z_INDEX, v, unit);
+    public zIndex(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.Z_INDEX,
+            v,
+            unit
+        );
     }
 
     public float(v: string, unit?: CssMeasure): this;
@@ -203,38 +226,76 @@ export abstract class TawtBaseCSS {
     // =========================================================================
     public width(v: string | number, unit?: CssMeasure): this;
     public width(): string | number | undefined;
-    public width(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+    public width(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
         return this.fluentAccess<string | number>(CssProperties.WIDTH, v, unit);
     }
 
     public height(v: string | number, unit?: CssMeasure): this;
     public height(): string | number | undefined;
-    public height(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.HEIGHT, v, unit);
+    public height(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.HEIGHT,
+            v,
+            unit
+        );
     }
 
     public minWidth(v: string | number, unit?: CssMeasure): this;
     public minWidth(): string | number | undefined;
-    public minWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.MIN_WIDTH, v, unit);
+    public minWidth(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.MIN_WIDTH,
+            v,
+            unit
+        );
     }
 
     public minHeight(v: string | number, unit?: CssMeasure): this;
     public minHeight(): string | number | undefined;
-    public minHeight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.MIN_HEIGHT, v, unit);
+    public minHeight(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.MIN_HEIGHT,
+            v,
+            unit
+        );
     }
 
     public maxWidth(v: string | number, unit?: CssMeasure): this;
     public maxWidth(): string | number | undefined;
-    public maxWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.MAX_WIDTH, v, unit);
+    public maxWidth(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.MAX_WIDTH,
+            v,
+            unit
+        );
     }
 
     public maxHeight(v: string | number, unit?: CssMeasure): this;
     public maxHeight(): string | number | undefined;
-    public maxHeight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.MAX_HEIGHT, v, unit);
+    public maxHeight(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.MAX_HEIGHT,
+            v,
+            unit
+        );
     }
 
     public margin(v: string | number, unit?: CssMeasure): this;
@@ -266,31 +327,63 @@ export abstract class TawtBaseCSS {
                 `${v}${u} ${v2}${u} ${v3}${u} ${v4}${u}`
             );
         }
-        return this.fluentAccess<string | number>(CssProperties.MARGIN, v, v2 as CssMeasure);
+        return this.fluentAccess<string | number>(
+            CssProperties.MARGIN,
+            v,
+            v2 as CssMeasure
+        );
     }
 
     public marginTop(v: string | number, unit?: CssMeasure): this;
     public marginTop(): string | number | undefined;
-    public marginTop(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.MARGIN_TOP, v, unit);
+    public marginTop(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.MARGIN_TOP,
+            v,
+            unit
+        );
     }
 
     public marginRight(v: string | number, unit?: CssMeasure): this;
     public marginRight(): string | number | undefined;
-    public marginRight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.MARGIN_RIGHT, v, unit);
+    public marginRight(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.MARGIN_RIGHT,
+            v,
+            unit
+        );
     }
 
     public marginBottom(v: string | number, unit?: CssMeasure): this;
     public marginBottom(): string | number | undefined;
-    public marginBottom(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.MARGIN_BOTTOM, v, unit);
+    public marginBottom(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.MARGIN_BOTTOM,
+            v,
+            unit
+        );
     }
 
     public marginLeft(v: string | number, unit?: CssMeasure): this;
     public marginLeft(): string | number | undefined;
-    public marginLeft(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.MARGIN_LEFT, v, unit);
+    public marginLeft(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.MARGIN_LEFT,
+            v,
+            unit
+        );
     }
 
     public padding(v: string | number, unit?: CssMeasure): this;
@@ -322,31 +415,63 @@ export abstract class TawtBaseCSS {
                 `${v}${u} ${v2}${u} ${v3}${u} ${v4}${u}`
             );
         }
-        return this.fluentAccess<string | number>(CssProperties.PADDING, v, v2 as CssMeasure);
+        return this.fluentAccess<string | number>(
+            CssProperties.PADDING,
+            v,
+            v2 as CssMeasure
+        );
     }
 
     public paddingTop(v: string | number, unit?: CssMeasure): this;
     public paddingTop(): string | number | undefined;
-    public paddingTop(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.PADDING_TOP, v, unit);
+    public paddingTop(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.PADDING_TOP,
+            v,
+            unit
+        );
     }
 
     public paddingRight(v: string | number, unit?: CssMeasure): this;
     public paddingRight(): string | number | undefined;
-    public paddingRight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.PADDING_RIGHT, v, unit);
+    public paddingRight(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.PADDING_RIGHT,
+            v,
+            unit
+        );
     }
 
     public paddingBottom(v: string | number, unit?: CssMeasure): this;
     public paddingBottom(): string | number | undefined;
-    public paddingBottom(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.PADDING_BOTTOM, v, unit);
+    public paddingBottom(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.PADDING_BOTTOM,
+            v,
+            unit
+        );
     }
 
     public paddingLeft(v: string | number, unit?: CssMeasure): this;
     public paddingLeft(): string | number | undefined;
-    public paddingLeft(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.PADDING_LEFT, v, unit);
+    public paddingLeft(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.PADDING_LEFT,
+            v,
+            unit
+        );
     }
 
     public boxSizing(v: CssBoxSizing): this;
@@ -363,8 +488,15 @@ export abstract class TawtBaseCSS {
 
     public opacity(v: string | number, unit?: CssMeasure): this;
     public opacity(): string | number | undefined;
-    public opacity(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.OPACITY, v, unit);
+    public opacity(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.OPACITY,
+            v,
+            unit
+        );
     }
 
     // =========================================================================
@@ -388,10 +520,14 @@ export abstract class TawtBaseCSS {
 
         if (
             (v !== undefined && isDirection(v)) ||
-            (arguments.length > 1 && v2 && Object.values(CssJustify).includes(v2 as any)) // Disambiguation heuristics
+            (arguments.length > 1 &&
+                v2 &&
+                Object.values(CssJustify).includes(v2 as any)) // Disambiguation heuristics
         ) {
             this.display(CssDisplay.FLEX);
-            this.flexDirection((v as CssFlexDirection) || CssFlexDirection.COLUMN);
+            this.flexDirection(
+                (v as CssFlexDirection) || CssFlexDirection.COLUMN
+            );
             if (v2) {
                 this.justifyContent((v2 as CssJustify) || CssJustify.START);
             } else {
@@ -415,8 +551,13 @@ export abstract class TawtBaseCSS {
 
     public flexDirection(v: CssFlexDirection): this;
     public flexDirection(): CssFlexDirection | undefined;
-    public flexDirection(v?: CssFlexDirection): this | CssFlexDirection | undefined {
-        return this.fluentAccess<CssFlexDirection>(CssProperties.FLEX_DIRECTION, v);
+    public flexDirection(
+        v?: CssFlexDirection
+    ): this | CssFlexDirection | undefined {
+        return this.fluentAccess<CssFlexDirection>(
+            CssProperties.FLEX_DIRECTION,
+            v
+        );
     }
 
     public flexWrap(v: CssFlexWrap): this;
@@ -451,26 +592,50 @@ export abstract class TawtBaseCSS {
 
     public order(v: string | number, unit?: CssMeasure): this;
     public order(): string | number | undefined;
-    public order(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+    public order(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
         return this.fluentAccess<string | number>(CssProperties.ORDER, v, unit);
     }
 
     public flexGrow(v: string | number, unit?: CssMeasure): this;
     public flexGrow(): string | number | undefined;
-    public flexGrow(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.FLEX_GROW, v, unit);
+    public flexGrow(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.FLEX_GROW,
+            v,
+            unit
+        );
     }
 
     public flexShrink(v: string | number, unit?: CssMeasure): this;
     public flexShrink(): string | number | undefined;
-    public flexShrink(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.FLEX_SHRINK, v, unit);
+    public flexShrink(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.FLEX_SHRINK,
+            v,
+            unit
+        );
     }
 
     public flexBasis(v: string | number, unit?: CssMeasure): this;
     public flexBasis(): string | number | undefined;
-    public flexBasis(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.FLEX_BASIS, v, unit);
+    public flexBasis(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.FLEX_BASIS,
+            v,
+            unit
+        );
     }
 
     public alignSelf(v: CssAlign): this;
@@ -493,20 +658,37 @@ export abstract class TawtBaseCSS {
 
     public gap(v: string | number, unit?: CssMeasure): this;
     public gap(): string | number | undefined;
-    public gap(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
+    public gap(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
         return this.fluentAccess<string | number>(CssProperties.GAP, v, unit);
     }
 
     public rowGap(v: string | number, unit?: CssMeasure): this;
     public rowGap(): string | number | undefined;
-    public rowGap(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.ROW_GAP, v, unit);
+    public rowGap(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.ROW_GAP,
+            v,
+            unit
+        );
     }
 
     public columnGap(v: string | number, unit?: CssMeasure): this;
     public columnGap(): string | number | undefined;
-    public columnGap(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.COLUMN_GAP, v, unit);
+    public columnGap(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.COLUMN_GAP,
+            v,
+            unit
+        );
     }
 
     public grid(v: string, unit?: CssMeasure): this;
@@ -523,44 +705,81 @@ export abstract class TawtBaseCSS {
 
     public gridAutoColumns(v: string, unit?: CssMeasure): this;
     public gridAutoColumns(): string | undefined;
-    public gridAutoColumns(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.GRID_AUTO_COLUMNS, v, unit);
+    public gridAutoColumns(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.GRID_AUTO_COLUMNS,
+            v,
+            unit
+        );
     }
 
     public gridAutoFlow(v: string, unit?: CssMeasure): this;
     public gridAutoFlow(): string | undefined;
-    public gridAutoFlow(v?: string, unit?: CssMeasure): this | string | undefined {
+    public gridAutoFlow(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.GRID_AUTO_FLOW, v, unit);
     }
 
     public gridAutoRows(v: string, unit?: CssMeasure): this;
     public gridAutoRows(): string | undefined;
-    public gridAutoRows(v?: string, unit?: CssMeasure): this | string | undefined {
+    public gridAutoRows(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.GRID_AUTO_ROWS, v, unit);
     }
 
     public gridColumn(v: string, unit?: CssMeasure): this;
     public gridColumn(): string | undefined;
-    public gridColumn(v?: string, unit?: CssMeasure): this | string | undefined {
+    public gridColumn(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.GRID_COLUMN, v, unit);
     }
 
     public gridColumnEnd(v: string, unit?: CssMeasure): this;
     public gridColumnEnd(): string | undefined;
-    public gridColumnEnd(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.GRID_COLUMN_END, v, unit);
+    public gridColumnEnd(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.GRID_COLUMN_END,
+            v,
+            unit
+        );
     }
 
     public gridColumnGap(v: string, unit?: CssMeasure): this;
     public gridColumnGap(): string | undefined;
-    public gridColumnGap(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.GRID_COLUMN_GAP, v, unit);
+    public gridColumnGap(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.GRID_COLUMN_GAP,
+            v,
+            unit
+        );
     }
 
     public gridColumnStart(v: string, unit?: CssMeasure): this;
     public gridColumnStart(): string | undefined;
-    public gridColumnStart(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.GRID_COLUMN_START, v, unit);
+    public gridColumnStart(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.GRID_COLUMN_START,
+            v,
+            unit
+        );
     }
 
     public gridGap(v: string, unit?: CssMeasure): this;
@@ -577,44 +796,77 @@ export abstract class TawtBaseCSS {
 
     public gridRowEnd(v: string, unit?: CssMeasure): this;
     public gridRowEnd(): string | undefined;
-    public gridRowEnd(v?: string, unit?: CssMeasure): this | string | undefined {
+    public gridRowEnd(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.GRID_ROW_END, v, unit);
     }
 
     public gridRowGap(v: string, unit?: CssMeasure): this;
     public gridRowGap(): string | undefined;
-    public gridRowGap(v?: string, unit?: CssMeasure): this | string | undefined {
+    public gridRowGap(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.GRID_ROW_GAP, v, unit);
     }
 
     public gridRowStart(v: string, unit?: CssMeasure): this;
     public gridRowStart(): string | undefined;
-    public gridRowStart(v?: string, unit?: CssMeasure): this | string | undefined {
+    public gridRowStart(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.GRID_ROW_START, v, unit);
     }
 
     public gridTemplate(v: string, unit?: CssMeasure): this;
     public gridTemplate(): string | undefined;
-    public gridTemplate(v?: string, unit?: CssMeasure): this | string | undefined {
+    public gridTemplate(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.GRID_TEMPLATE, v, unit);
     }
 
     public gridTemplateAreas(v: string, unit?: CssMeasure): this;
     public gridTemplateAreas(): string | undefined;
-    public gridTemplateAreas(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.GRID_TEMPLATE_AREAS, v, unit);
+    public gridTemplateAreas(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.GRID_TEMPLATE_AREAS,
+            v,
+            unit
+        );
     }
 
     public gridTemplateColumns(v: string, unit?: CssMeasure): this;
     public gridTemplateColumns(): string | undefined;
-    public gridTemplateColumns(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.GRID_TEMPLATE_COLUMNS, v, unit);
+    public gridTemplateColumns(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.GRID_TEMPLATE_COLUMNS,
+            v,
+            unit
+        );
     }
 
     public gridTemplateRows(v: string, unit?: CssMeasure): this;
     public gridTemplateRows(): string | undefined;
-    public gridTemplateRows(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.GRID_TEMPLATE_ROWS, v, unit);
+    public gridTemplateRows(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.GRID_TEMPLATE_ROWS,
+            v,
+            unit
+        );
     }
 
     // =========================================================================
@@ -622,7 +874,10 @@ export abstract class TawtBaseCSS {
     // =========================================================================
     public color(v: CssColors, unit?: CssMeasure): this;
     public color(): CssColors | undefined;
-    public color(v?: CssColors, unit?: CssMeasure): this | CssColors | undefined {
+    public color(
+        v?: CssColors,
+        unit?: CssMeasure
+    ): this | CssColors | undefined {
         return this.fluentAccess<CssColors>(CssProperties.COLOR, v, unit);
     }
 
@@ -634,14 +889,24 @@ export abstract class TawtBaseCSS {
 
     public fontFamily(v: string, unit?: CssMeasure): this;
     public fontFamily(): string | undefined;
-    public fontFamily(v?: string, unit?: CssMeasure): this | string | undefined {
+    public fontFamily(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.FONT_FAMILY, v, unit);
     }
 
     public fontSize(v: string | number, unit?: CssMeasure): this;
     public fontSize(): string | number | undefined;
-    public fontSize(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.FONT_SIZE, v, unit);
+    public fontSize(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.FONT_SIZE,
+            v,
+            unit
+        );
     }
 
     public fontStyle(v: string): this;
@@ -664,20 +929,37 @@ export abstract class TawtBaseCSS {
 
     public fontSizeAdjust(v: string, unit?: CssMeasure): this;
     public fontSizeAdjust(): string | undefined;
-    public fontSizeAdjust(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.FONT_SIZE_ADJUST, v, unit);
+    public fontSizeAdjust(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.FONT_SIZE_ADJUST,
+            v,
+            unit
+        );
     }
 
     public fontStretch(v: string, unit?: CssMeasure): this;
     public fontStretch(): string | undefined;
-    public fontStretch(v?: string, unit?: CssMeasure): this | string | undefined {
+    public fontStretch(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.FONT_STRETCH, v, unit);
     }
 
     public lineHeight(v: string | number, unit?: CssMeasure): this;
     public lineHeight(): string | number | undefined;
-    public lineHeight(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.LINE_HEIGHT, v, unit);
+    public lineHeight(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.LINE_HEIGHT,
+            v,
+            unit
+        );
     }
 
     public textAlign(v: CssTextAlign): this;
@@ -694,56 +976,99 @@ export abstract class TawtBaseCSS {
 
     public textDecoration(v: CssTextDecoration): this;
     public textDecoration(): CssTextDecoration | undefined;
-    public textDecoration(v?: CssTextDecoration): this | CssTextDecoration | undefined {
-        return this.fluentAccess<CssTextDecoration>(CssProperties.TEXT_DECORATION, v);
+    public textDecoration(
+        v?: CssTextDecoration
+    ): this | CssTextDecoration | undefined {
+        return this.fluentAccess<CssTextDecoration>(
+            CssProperties.TEXT_DECORATION,
+            v
+        );
     }
 
     public textDecorationColor(v: string, unit?: CssMeasure): this;
     public textDecorationColor(): string | undefined;
-    public textDecorationColor(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.TEXT_DECORATION_COLOR, v, unit);
+    public textDecorationColor(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.TEXT_DECORATION_COLOR,
+            v,
+            unit
+        );
     }
 
     public textDecorationLine(v: string, unit?: CssMeasure): this;
     public textDecorationLine(): string | undefined;
-    public textDecorationLine(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.TEXT_DECORATION_LINE, v, unit);
+    public textDecorationLine(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.TEXT_DECORATION_LINE,
+            v,
+            unit
+        );
     }
 
     public textDecorationStyle(v: string): this;
     public textDecorationStyle(): string | undefined;
     public textDecorationStyle(v?: string): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.TEXT_DECORATION_STYLE, v);
+        return this.fluentAccess<string>(
+            CssProperties.TEXT_DECORATION_STYLE,
+            v
+        );
     }
 
     public textIndent(v: string | number, unit?: CssMeasure): this;
     public textIndent(): string | number | undefined;
-    public textIndent(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.TEXT_INDENT, v, unit);
+    public textIndent(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.TEXT_INDENT,
+            v,
+            unit
+        );
     }
 
     public textJustify(v: string, unit?: CssMeasure): this;
     public textJustify(): string | undefined;
-    public textJustify(v?: string, unit?: CssMeasure): this | string | undefined {
+    public textJustify(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.TEXT_JUSTIFY, v, unit);
     }
 
     public textOverflow(v: string, unit?: CssMeasure): this;
     public textOverflow(): string | undefined;
-    public textOverflow(v?: string, unit?: CssMeasure): this | string | undefined {
+    public textOverflow(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.TEXT_OVERFLOW, v, unit);
     }
 
     public textShadow(v: string, unit?: CssMeasure): this;
     public textShadow(): string | undefined;
-    public textShadow(v?: string, unit?: CssMeasure): this | string | undefined {
+    public textShadow(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.TEXT_SHADOW, v, unit);
     }
 
     public textTransform(v: CssTextTransform): this;
     public textTransform(): CssTextTransform | undefined;
-    public textTransform(v?: CssTextTransform): this | CssTextTransform | undefined {
-        return this.fluentAccess<CssTextTransform>(CssProperties.TEXT_TRANSFORM, v);
+    public textTransform(
+        v?: CssTextTransform
+    ): this | CssTextTransform | undefined {
+        return this.fluentAccess<CssTextTransform>(
+            CssProperties.TEXT_TRANSFORM,
+            v
+        );
     }
 
     public whiteSpace(v: CssWhiteSpace): this;
@@ -760,8 +1085,15 @@ export abstract class TawtBaseCSS {
 
     public wordSpacing(v: string | number, unit?: CssMeasure): this;
     public wordSpacing(): string | number | undefined;
-    public wordSpacing(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.WORD_SPACING, v, unit);
+    public wordSpacing(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.WORD_SPACING,
+            v,
+            unit
+        );
     }
 
     public wordWrap(v: string, unit?: CssMeasure): this;
@@ -772,8 +1104,15 @@ export abstract class TawtBaseCSS {
 
     public letterSpacing(v: string | number, unit?: CssMeasure): this;
     public letterSpacing(): string | number | undefined;
-    public letterSpacing(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.LETTER_SPACING, v, unit);
+    public letterSpacing(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.LETTER_SPACING,
+            v,
+            unit
+        );
     }
 
     public direction(v: string, unit?: CssMeasure): this;
@@ -787,14 +1126,20 @@ export abstract class TawtBaseCSS {
     // =========================================================================
     public background(v: string, unit?: CssMeasure): this;
     public background(): string | undefined;
-    public background(v?: string, unit?: CssMeasure): this | string | undefined {
+    public background(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.BACKGROUND, v, unit);
     }
 
     public backgroundAttachment(v: string): this;
     public backgroundAttachment(): string | undefined;
     public backgroundAttachment(v?: string): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BACKGROUND_ATTACHMENT, v);
+        return this.fluentAccess<string>(
+            CssProperties.BACKGROUND_ATTACHMENT,
+            v
+        );
     }
 
     public backgroundClip(v: string): this;
@@ -805,14 +1150,28 @@ export abstract class TawtBaseCSS {
 
     public backgroundColor(v: CssColors, unit?: CssMeasure): this;
     public backgroundColor(): CssColors | undefined;
-    public backgroundColor(v?: CssColors, unit?: CssMeasure): this | CssColors | undefined {
-        return this.fluentAccess<CssColors>(CssProperties.BACKGROUND_COLOR, v, unit);
+    public backgroundColor(
+        v?: CssColors,
+        unit?: CssMeasure
+    ): this | CssColors | undefined {
+        return this.fluentAccess<CssColors>(
+            CssProperties.BACKGROUND_COLOR,
+            v,
+            unit
+        );
     }
 
     public backgroundImage(v: string, unit?: CssMeasure): this;
     public backgroundImage(): string | undefined;
-    public backgroundImage(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BACKGROUND_IMAGE, v, unit);
+    public backgroundImage(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BACKGROUND_IMAGE,
+            v,
+            unit
+        );
     }
 
     public backgroundOrigin(v: string): this;
@@ -823,8 +1182,15 @@ export abstract class TawtBaseCSS {
 
     public backgroundPosition(v: string, unit?: CssMeasure): this;
     public backgroundPosition(): string | undefined;
-    public backgroundPosition(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BACKGROUND_POSITION, v, unit);
+    public backgroundPosition(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BACKGROUND_POSITION,
+            v,
+            unit
+        );
     }
 
     public backgroundRepeat(v: string): this;
@@ -835,14 +1201,24 @@ export abstract class TawtBaseCSS {
 
     public backgroundSize(v: string, unit?: CssMeasure): this;
     public backgroundSize(): string | undefined;
-    public backgroundSize(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BACKGROUND_SIZE, v, unit);
+    public backgroundSize(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BACKGROUND_SIZE,
+            v,
+            unit
+        );
     }
 
     public backgroundBlendMode(v: string): this;
     public backgroundBlendMode(): string | undefined;
     public backgroundBlendMode(v?: string): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BACKGROUND_BLEND_MODE, v);
+        return this.fluentAccess<string>(
+            CssProperties.BACKGROUND_BLEND_MODE,
+            v
+        );
     }
 
     // =========================================================================
@@ -856,26 +1232,50 @@ export abstract class TawtBaseCSS {
 
     public borderBottom(v: string, unit?: CssMeasure): this;
     public borderBottom(): string | undefined;
-    public borderBottom(v?: string, unit?: CssMeasure): this | string | undefined {
+    public borderBottom(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.BORDER_BOTTOM, v, unit);
     }
 
     public borderBottomColor(v: string, unit?: CssMeasure): this;
     public borderBottomColor(): string | undefined;
-    public borderBottomColor(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BORDER_BOTTOM_COLOR, v, unit);
+    public borderBottomColor(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BORDER_BOTTOM_COLOR,
+            v,
+            unit
+        );
     }
 
     public borderBottomLeftRadius(v: string | number, unit?: CssMeasure): this;
     public borderBottomLeftRadius(): string | number | undefined;
-    public borderBottomLeftRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_BOTTOM_LEFT_RADIUS, v, unit);
+    public borderBottomLeftRadius(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_BOTTOM_LEFT_RADIUS,
+            v,
+            unit
+        );
     }
 
     public borderBottomRightRadius(v: string | number, unit?: CssMeasure): this;
     public borderBottomRightRadius(): string | number | undefined;
-    public borderBottomRightRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_BOTTOM_RIGHT_RADIUS, v, unit);
+    public borderBottomRightRadius(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_BOTTOM_RIGHT_RADIUS,
+            v,
+            unit
+        );
     }
 
     public borderBottomStyle(v: string): this;
@@ -886,68 +1286,133 @@ export abstract class TawtBaseCSS {
 
     public borderBottomWidth(v: string | number, unit?: CssMeasure): this;
     public borderBottomWidth(): string | number | undefined;
-    public borderBottomWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_BOTTOM_WIDTH, v, unit);
+    public borderBottomWidth(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_BOTTOM_WIDTH,
+            v,
+            unit
+        );
     }
 
     public borderCollapse(v: string, unit?: CssMeasure): this;
     public borderCollapse(): string | undefined;
-    public borderCollapse(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BORDER_COLLAPSE, v, unit);
+    public borderCollapse(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BORDER_COLLAPSE,
+            v,
+            unit
+        );
     }
 
     public borderColor(v: string, unit?: CssMeasure): this;
     public borderColor(): string | undefined;
-    public borderColor(v?: string, unit?: CssMeasure): this | string | undefined {
+    public borderColor(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.BORDER_COLOR, v, unit);
     }
 
     public borderImage(v: string, unit?: CssMeasure): this;
     public borderImage(): string | undefined;
-    public borderImage(v?: string, unit?: CssMeasure): this | string | undefined {
+    public borderImage(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.BORDER_IMAGE, v, unit);
     }
 
     public borderImageOutset(v: string, unit?: CssMeasure): this;
     public borderImageOutset(): string | undefined;
-    public borderImageOutset(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BORDER_IMAGE_OUTSET, v, unit);
+    public borderImageOutset(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BORDER_IMAGE_OUTSET,
+            v,
+            unit
+        );
     }
 
     public borderImageRepeat(v: string, unit?: CssMeasure): this;
     public borderImageRepeat(): string | undefined;
-    public borderImageRepeat(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BORDER_IMAGE_REPEAT, v, unit);
+    public borderImageRepeat(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BORDER_IMAGE_REPEAT,
+            v,
+            unit
+        );
     }
 
     public borderImageSlice(v: string, unit?: CssMeasure): this;
     public borderImageSlice(): string | undefined;
-    public borderImageSlice(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BORDER_IMAGE_SLICE, v, unit);
+    public borderImageSlice(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BORDER_IMAGE_SLICE,
+            v,
+            unit
+        );
     }
 
     public borderImageSource(v: string, unit?: CssMeasure): this;
     public borderImageSource(): string | undefined;
-    public borderImageSource(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BORDER_IMAGE_SOURCE, v, unit);
+    public borderImageSource(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BORDER_IMAGE_SOURCE,
+            v,
+            unit
+        );
     }
 
     public borderImageWidth(v: string | number, unit?: CssMeasure): this;
     public borderImageWidth(): string | number | undefined;
-    public borderImageWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_IMAGE_WIDTH, v, unit);
+    public borderImageWidth(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_IMAGE_WIDTH,
+            v,
+            unit
+        );
     }
 
     public borderLeft(v: string, unit?: CssMeasure): this;
     public borderLeft(): string | undefined;
-    public borderLeft(v?: string, unit?: CssMeasure): this | string | undefined {
+    public borderLeft(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.BORDER_LEFT, v, unit);
     }
 
     public borderLeftColor(v: string, unit?: CssMeasure): this;
     public borderLeftColor(): string | undefined;
-    public borderLeftColor(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BORDER_LEFT_COLOR, v, unit);
+    public borderLeftColor(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BORDER_LEFT_COLOR,
+            v,
+            unit
+        );
     }
 
     public borderLeftStyle(v: string): this;
@@ -958,26 +1423,50 @@ export abstract class TawtBaseCSS {
 
     public borderLeftWidth(v: string | number, unit?: CssMeasure): this;
     public borderLeftWidth(): string | number | undefined;
-    public borderLeftWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_LEFT_WIDTH, v, unit);
+    public borderLeftWidth(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_LEFT_WIDTH,
+            v,
+            unit
+        );
     }
 
     public borderRadius(v: string | number, unit?: CssMeasure): this;
     public borderRadius(): string | number | undefined;
-    public borderRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_RADIUS, v, unit);
+    public borderRadius(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_RADIUS,
+            v,
+            unit
+        );
     }
 
     public borderRight(v: string, unit?: CssMeasure): this;
     public borderRight(): string | undefined;
-    public borderRight(v?: string, unit?: CssMeasure): this | string | undefined {
+    public borderRight(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.BORDER_RIGHT, v, unit);
     }
 
     public borderRightColor(v: string, unit?: CssMeasure): this;
     public borderRightColor(): string | undefined;
-    public borderRightColor(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BORDER_RIGHT_COLOR, v, unit);
+    public borderRightColor(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BORDER_RIGHT_COLOR,
+            v,
+            unit
+        );
     }
 
     public borderRightStyle(v: string): this;
@@ -988,14 +1477,28 @@ export abstract class TawtBaseCSS {
 
     public borderRightWidth(v: string | number, unit?: CssMeasure): this;
     public borderRightWidth(): string | number | undefined;
-    public borderRightWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_RIGHT_WIDTH, v, unit);
+    public borderRightWidth(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_RIGHT_WIDTH,
+            v,
+            unit
+        );
     }
 
     public borderSpacing(v: string | number, unit?: CssMeasure): this;
     public borderSpacing(): string | number | undefined;
-    public borderSpacing(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_SPACING, v, unit);
+    public borderSpacing(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_SPACING,
+            v,
+            unit
+        );
     }
 
     public borderStyle(v: CssBorderStyle): this;
@@ -1012,20 +1515,41 @@ export abstract class TawtBaseCSS {
 
     public borderTopColor(v: string, unit?: CssMeasure): this;
     public borderTopColor(): string | undefined;
-    public borderTopColor(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BORDER_TOP_COLOR, v, unit);
+    public borderTopColor(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BORDER_TOP_COLOR,
+            v,
+            unit
+        );
     }
 
     public borderTopLeftRadius(v: string | number, unit?: CssMeasure): this;
     public borderTopLeftRadius(): string | number | undefined;
-    public borderTopLeftRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_TOP_LEFT_RADIUS, v, unit);
+    public borderTopLeftRadius(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_TOP_LEFT_RADIUS,
+            v,
+            unit
+        );
     }
 
     public borderTopRightRadius(v: string | number, unit?: CssMeasure): this;
     public borderTopRightRadius(): string | number | undefined;
-    public borderTopRightRadius(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_TOP_RIGHT_RADIUS, v, unit);
+    public borderTopRightRadius(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_TOP_RIGHT_RADIUS,
+            v,
+            unit
+        );
     }
 
     public borderTopStyle(v: string): this;
@@ -1036,14 +1560,28 @@ export abstract class TawtBaseCSS {
 
     public borderTopWidth(v: string | number, unit?: CssMeasure): this;
     public borderTopWidth(): string | number | undefined;
-    public borderTopWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_TOP_WIDTH, v, unit);
+    public borderTopWidth(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_TOP_WIDTH,
+            v,
+            unit
+        );
     }
 
     public borderWidth(v: string | number, unit?: CssMeasure): this;
     public borderWidth(): string | number | undefined;
-    public borderWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.BORDER_WIDTH, v, unit);
+    public borderWidth(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.BORDER_WIDTH,
+            v,
+            unit
+        );
     }
 
     public outline(v: string, unit?: CssMeasure): this;
@@ -1054,26 +1592,46 @@ export abstract class TawtBaseCSS {
 
     public outlineColor(v: string, unit?: CssMeasure): this;
     public outlineColor(): string | undefined;
-    public outlineColor(v?: string, unit?: CssMeasure): this | string | undefined {
+    public outlineColor(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.OUTLINE_COLOR, v, unit);
     }
 
     public outlineOffset(v: string | number, unit?: CssMeasure): this;
     public outlineOffset(): string | number | undefined;
-    public outlineOffset(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.OUTLINE_OFFSET, v, unit);
+    public outlineOffset(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.OUTLINE_OFFSET,
+            v,
+            unit
+        );
     }
 
     public outlineStyle(v: string, unit?: CssMeasure): this;
     public outlineStyle(): string | undefined;
-    public outlineStyle(v?: string, unit?: CssMeasure): this | string | undefined {
+    public outlineStyle(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.OUTLINE_STYLE, v, unit);
     }
 
     public outlineWidth(v: string | number, unit?: CssMeasure): this;
     public outlineWidth(): string | number | undefined;
-    public outlineWidth(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.OUTLINE_WIDTH, v, unit);
+    public outlineWidth(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.OUTLINE_WIDTH,
+            v,
+            unit
+        );
     }
 
     // =========================================================================
@@ -1081,26 +1639,50 @@ export abstract class TawtBaseCSS {
     // =========================================================================
     public transition(v: string, unit?: CssMeasure): this;
     public transition(): string | undefined;
-    public transition(v?: string, unit?: CssMeasure): this | string | undefined {
+    public transition(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.TRANSITION, v, unit);
     }
 
     public transitionDelay(v: string, unit?: CssMeasure): this;
     public transitionDelay(): string | undefined;
-    public transitionDelay(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.TRANSITION_DELAY, v, unit);
+    public transitionDelay(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.TRANSITION_DELAY,
+            v,
+            unit
+        );
     }
 
     public transitionDuration(v: string, unit?: CssMeasure): this;
     public transitionDuration(): string | undefined;
-    public transitionDuration(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.TRANSITION_DURATION, v, unit);
+    public transitionDuration(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.TRANSITION_DURATION,
+            v,
+            unit
+        );
     }
 
     public transitionProperty(v: string, unit?: CssMeasure): this;
     public transitionProperty(): string | undefined;
-    public transitionProperty(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.TRANSITION_PROPERTY, v, unit);
+    public transitionProperty(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.TRANSITION_PROPERTY,
+            v,
+            unit
+        );
     }
 
     public set transitionTimingFunction(v: string | undefined) {
@@ -1120,8 +1702,15 @@ export abstract class TawtBaseCSS {
 
     public transformOrigin(v: string, unit?: CssMeasure): this;
     public transformOrigin(): string | undefined;
-    public transformOrigin(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.TRANSFORM_ORIGIN, v, unit);
+    public transformOrigin(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.TRANSFORM_ORIGIN,
+            v,
+            unit
+        );
     }
 
     public transformStyle(v: string): this;
@@ -1138,44 +1727,89 @@ export abstract class TawtBaseCSS {
 
     public animationDelay(v: string, unit?: CssMeasure): this;
     public animationDelay(): string | undefined;
-    public animationDelay(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.ANIMATION_DELAY, v, unit);
+    public animationDelay(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.ANIMATION_DELAY,
+            v,
+            unit
+        );
     }
 
     public animationDirection(v: string, unit?: CssMeasure): this;
     public animationDirection(): string | undefined;
-    public animationDirection(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.ANIMATION_DIRECTION, v, unit);
+    public animationDirection(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.ANIMATION_DIRECTION,
+            v,
+            unit
+        );
     }
 
     public animationDuration(v: string, unit?: CssMeasure): this;
     public animationDuration(): string | undefined;
-    public animationDuration(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.ANIMATION_DURATION, v, unit);
+    public animationDuration(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.ANIMATION_DURATION,
+            v,
+            unit
+        );
     }
 
     public animationFillMode(v: string, unit?: CssMeasure): this;
     public animationFillMode(): string | undefined;
-    public animationFillMode(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.ANIMATION_FILL_MODE, v, unit);
+    public animationFillMode(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.ANIMATION_FILL_MODE,
+            v,
+            unit
+        );
     }
 
     public animationIterationCount(v: string | number, unit?: CssMeasure): this;
     public animationIterationCount(): string | number | undefined;
-    public animationIterationCount(v?: string | number, unit?: CssMeasure): this | string | number | undefined {
-        return this.fluentAccess<string | number>(CssProperties.ANIMATION_ITERATION_COUNT, v, unit);
+    public animationIterationCount(
+        v?: string | number,
+        unit?: CssMeasure
+    ): this | string | number | undefined {
+        return this.fluentAccess<string | number>(
+            CssProperties.ANIMATION_ITERATION_COUNT,
+            v,
+            unit
+        );
     }
 
     public animationName(v: string, unit?: CssMeasure): this;
     public animationName(): string | undefined;
-    public animationName(v?: string, unit?: CssMeasure): this | string | undefined {
+    public animationName(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.ANIMATION_NAME, v, unit);
     }
 
     public animationPlayState(v: string, unit?: CssMeasure): this;
     public animationPlayState(): string | undefined;
-    public animationPlayState(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.ANIMATION_PLAY_STATE, v, unit);
+    public animationPlayState(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.ANIMATION_PLAY_STATE,
+            v,
+            unit
+        );
     }
 
     public set animationTimingFunction(v: string | undefined) {
@@ -1195,8 +1829,15 @@ export abstract class TawtBaseCSS {
 
     public backdropFilter(v: string, unit?: CssMeasure): this;
     public backdropFilter(): string | undefined;
-    public backdropFilter(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.BACKDROP_FILTER, v, unit);
+    public backdropFilter(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.BACKDROP_FILTER,
+            v,
+            unit
+        );
     }
 
     // =========================================================================
@@ -1210,37 +1851,67 @@ export abstract class TawtBaseCSS {
 
     public listStyleImage(v: string, unit?: CssMeasure): this;
     public listStyleImage(): string | undefined;
-    public listStyleImage(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.LIST_STYLE_IMAGE, v, unit);
+    public listStyleImage(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.LIST_STYLE_IMAGE,
+            v,
+            unit
+        );
     }
 
     public listStylePosition(v: string, unit?: CssMeasure): this;
     public listStylePosition(): string | undefined;
-    public listStylePosition(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.LIST_STYLE_POSITION, v, unit);
+    public listStylePosition(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.LIST_STYLE_POSITION,
+            v,
+            unit
+        );
     }
 
     public listStyleType(v: string, unit?: CssMeasure): this;
     public listStyleType(): string | undefined;
-    public listStyleType(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.LIST_STYLE_TYPE, v, unit);
+    public listStyleType(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.LIST_STYLE_TYPE,
+            v,
+            unit
+        );
     }
 
     public tableLayout(v: string, unit?: CssMeasure): this;
     public tableLayout(): string | undefined;
-    public tableLayout(v?: string, unit?: CssMeasure): this | string | undefined {
+    public tableLayout(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.TABLE_LAYOUT, v, unit);
     }
 
     public captionSide(v: string, unit?: CssMeasure): this;
     public captionSide(): string | undefined;
-    public captionSide(v?: string, unit?: CssMeasure): this | string | undefined {
+    public captionSide(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.CAPTION_SIDE, v, unit);
     }
 
     public emptyCells(v: string, unit?: CssMeasure): this;
     public emptyCells(): string | undefined;
-    public emptyCells(v?: string, unit?: CssMeasure): this | string | undefined {
+    public emptyCells(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.EMPTY_CELLS, v, unit);
     }
 
@@ -1285,19 +1956,32 @@ export abstract class TawtBaseCSS {
 
     public counterIncrement(v: string, unit?: CssMeasure): this;
     public counterIncrement(): string | undefined;
-    public counterIncrement(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.COUNTER_INCREMENT, v, unit);
+    public counterIncrement(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.COUNTER_INCREMENT,
+            v,
+            unit
+        );
     }
 
     public counterReset(v: string, unit?: CssMeasure): this;
     public counterReset(): string | undefined;
-    public counterReset(v?: string, unit?: CssMeasure): this | string | undefined {
+    public counterReset(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.COUNTER_RESET, v, unit);
     }
 
     public appearance(v: string, unit?: CssMeasure): this;
     public appearance(): string | undefined;
-    public appearance(v?: string, unit?: CssMeasure): this | string | undefined {
+    public appearance(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.APPEARANCE, v, unit);
     }
 
@@ -1309,13 +1993,23 @@ export abstract class TawtBaseCSS {
 
     public objectPosition(v: string, unit?: CssMeasure): this;
     public objectPosition(): string | undefined;
-    public objectPosition(v?: string, unit?: CssMeasure): this | string | undefined {
-        return this.fluentAccess<string>(CssProperties.OBJECT_POSITION, v, unit);
+    public objectPosition(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
+        return this.fluentAccess<string>(
+            CssProperties.OBJECT_POSITION,
+            v,
+            unit
+        );
     }
 
     public willChange(v: string, unit?: CssMeasure): this;
     public willChange(): string | undefined;
-    public willChange(v?: string, unit?: CssMeasure): this | string | undefined {
+    public willChange(
+        v?: string,
+        unit?: CssMeasure
+    ): this | string | undefined {
         return this.fluentAccess<string>(CssProperties.WILL_CHANGE, v, unit);
     }
 }

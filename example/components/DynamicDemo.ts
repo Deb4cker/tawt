@@ -1,10 +1,4 @@
-import {
-    TawtPanel,
-    TawtLabel,
-    TawtButton,
-    CssFontWeight,
-    Mouse,
-} from 'tawt';
+import { TawtPanel, TawtLabel, TawtButton, CssFontWeight, Mouse } from 'tawt';
 import { cardStyle, magicBtnStyle } from '../styles.ts';
 
 export class DynamicDemo extends TawtPanel {

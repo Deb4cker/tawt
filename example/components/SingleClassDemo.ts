@@ -9,17 +9,16 @@ import {
     CssJustify,
     CssCursor,
     CssMeasure,
-    CssFontWeight
-} from "tawt";
+    CssFontWeight,
+} from 'tawt';
 
 /**
  * Single Class Demo
- * 
+ *
  * This example demonstrates how to define a single reusable CSS class
  * and apply it to multiple elements.
  */
 export class SingleClassDemo extends TawtPanel {
-
     constructor() {
         super();
         this.init();
@@ -27,7 +26,11 @@ export class SingleClassDemo extends TawtPanel {
 
     protected init(): void {
         this.setWidth(100, CssMeasure.PERCENT);
-        this.setFlex(CssFlexDirection.COLUMN, CssJustify.CENTER, CssAlign.CENTER);
+        this.setFlex(
+            CssFlexDirection.COLUMN,
+            CssJustify.CENTER,
+            CssAlign.CENTER
+        );
         this.setGap(20);
         this.setPadding(20);
 
@@ -53,7 +56,7 @@ export class SingleClassDemo extends TawtPanel {
         btn2.applyCSSClass(primaryBtnStyle);
 
         // 3. Add to panel
-        const label = new TawtLabel("Reusable Class Example");
+        const label = new TawtLabel('Reusable Class Example');
         label.setFontSize(20).setFontWeight(CssFontWeight.BOLD);
 
         this.add(label);

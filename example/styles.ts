@@ -14,7 +14,7 @@ import {
     CssTimingFunction,
     transition,
     CssMeasure,
-    CssTextAlign
+    CssTextAlign,
 } from 'tawt';
 
 export const wrapperGlobalStyle = new TawtCSSClass('wrapper-global-style')
@@ -65,11 +65,9 @@ export const gridCellStyle = new TawtCSSClass('grid-cell-interactive')
     .color('#333' as any)
     .fontWeight(CssFontWeight.BOLD)
     .boxShadow('0 4px 6px rgba(0,0,0,0.1)')
-    .transition(transition(
-        CssProperties.TRANSFORM,
-        0.2,
-        CssTimingFunction.EASE_OUT
-    ));
+    .transition(
+        transition(CssProperties.TRANSFORM, 0.2, CssTimingFunction.EASE_OUT)
+    );
 
 export const magicBtnStyle = new TawtCSSId('magic-btn')
     .padding(15, CssMeasure.PX)
@@ -78,11 +76,7 @@ export const magicBtnStyle = new TawtCSSId('magic-btn')
     .borderRadius(50, CssMeasure.PX)
     .textAlign(CssAlign.CENTER)
     .cursor(CssCursor.POINTER)
-    .transition(transition(
-        CssProperties.ALL,
-        0.3,
-        CssTimingFunction.EASE
-    ));
+    .transition(transition(CssProperties.ALL, 0.3, CssTimingFunction.EASE));
 
 export const demosPanelStyle = new TawtCSSClass('demos-panel')
     .fontFamily('Inter')

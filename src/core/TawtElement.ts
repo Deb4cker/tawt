@@ -64,7 +64,9 @@ export abstract class TawtBase {
 
         // Auto-assign ID if not present
         if (!this._htmlElement.id) {
-            this._htmlElement.id = TawtBase._idGenerator(TawtBase._uniqueIdCounter++);
+            this._htmlElement.id = TawtBase._idGenerator(
+                TawtBase._uniqueIdCounter++
+            );
         }
 
         this.init();

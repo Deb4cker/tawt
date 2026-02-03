@@ -1,5 +1,10 @@
 import { TawtElement } from '../core';
-import { TawtCSSClass, CssDisplay, CssFlexDirection, CssProperties } from '../css';
+import {
+    TawtCSSClass,
+    CssDisplay,
+    CssFlexDirection,
+    CssProperties,
+} from '../css';
 import { TagNames } from '../dom';
 import { TawtImage } from './TawtImage';
 

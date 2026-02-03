@@ -1,11 +1,10 @@
-import {
-    TawtPanel,
-    TawtLabel,
-    CssFontLoader,
-    TawtElement
-} from "tawt";
+import { TawtPanel, TawtLabel, CssFontLoader, TawtElement } from 'tawt';
 
-import { demosPanelStyle, headerIdStyle, wrapperGlobalStyle } from './styles.ts';
+import {
+    demosPanelStyle,
+    headerIdStyle,
+    wrapperGlobalStyle,
+} from './styles.ts';
 
 import { LoginForm } from './components/LoginForm.ts';
 import { TableDemo } from './components/TableDemo.ts';
@@ -36,8 +35,7 @@ export class Wrapper extends TawtPanel {
     }
 
     private createHeader(): TawtLabel {
-        return new TawtLabel('Tawt Library Showcase')
-            .applyCSSId(headerIdStyle);
+        return new TawtLabel('Tawt Library Showcase').applyCSSId(headerIdStyle);
     }
 
     private createDemosPanel(): TawtPanel {
