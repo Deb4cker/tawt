@@ -1,6 +1,6 @@
 # TAWT (TypeScript Abstract Window Toolkit)
 
-> A modern, lightweight, Swing-inspired library for building web UIs with a **fluent, object-oriented API**.
+> A modern and lightweight library for building web UIs with a **fluent, object-oriented API**.
 
 TAWT brings the structure and elegance of component-based development to the DOM, wrapped in TypeScript's type safety. Build interfaces with **classes instead of templates** and **methods instead of CSS files**.
 
