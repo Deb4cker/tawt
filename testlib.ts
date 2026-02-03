@@ -6,6 +6,8 @@ import {
     TawtButton,
     TawtTextField,
     TawtForm,
+    TawtImage,
+    TawtImageFolder,
     TawtCSSClass,
     TawtCSSId,
     TawtElement,
@@ -306,6 +308,66 @@ listPanelDemo
     .add(olLabel)
     .add(orderedList);
 
+// =========================================================================
+// Demo 6: Images & TawtImageFolder
+// =========================================================================
+const imgPanel = new TawtPanel(cardStyle, 'img-demo-panel').setWidth('350px');
+const imgTitle = new TawtLabel(
+    'Image Support',
+    undefined,
+    'lbl-img-title'
+).setFontWeight(CssFontWeight.BOLD);
+
+// 1. TawtImageFolder Usage
+// Note: In browser we must provide the file list for index access to work
+const iconsFolder = new TawtImageFolder('https://img.icons8.com/ios/50', [
+    '000000/typescript.png', // index 0
+    '000000/javascript--v1.png', // index 1
+]);
+
+// 2. Direct string usage via addImage()
+const labelDirect = new TawtLabel('Direct URL (addImage):')
+    .setFontSize('12px')
+    .setColor('#666');
+const directPanel = new TawtPanel()
+    .setPadding('10px')
+    .setBorder('1px dashed #ccc');
+// Using a placeholder image service
+directPanel.addImage('https://via.placeholder.com/150x50?text=Direct+Add');
+
+// 3. Using Folder .get()
+const labelFolder = new TawtLabel('From Folder .get():')
+    .setFontSize('12px')
+    .setColor('#666')
+    .setMargin('10px 0 0 0');
+const tsIcon = iconsFolder.get('000000/typescript.png');
+tsIcon.setWidth('40px').setHeight('40px');
+
+// 4. Using Folder Index Access [1] (Proxy)
+const labelIndex = new TawtLabel('From Folder [1] (Index):')
+    .setFontSize('12px')
+    .setColor('#666')
+    .setMargin('10px 0 0 0');
+// @ts-ignore - access via index is proxied
+const jsIcon = iconsFolder[1] as TawtImage;
+if (jsIcon) {
+    jsIcon.setWidth('40px').setHeight('40px');
+}
+
+const iconRow = new TawtPanel()
+    .setFlex(CssFlexDirection.ROW, CssJustify.START)
+    .setGap('15px');
+iconRow.add(tsIcon);
+if (jsIcon) iconRow.add(jsIcon);
+
+imgPanel
+    .add(imgTitle)
+    .add(labelDirect)
+    .add(directPanel)
+    .add(labelFolder)
+    .add(iconRow)
+    .add(labelIndex); // Visual label only, icon is in row
+
 // -------------------------------------------------------------------------
 // 5. Mount Application
 // -------------------------------------------------------------------------
@@ -314,6 +376,7 @@ contentGrid.add(dynamicCard);
 contentGrid.add(autoIdCard);
 contentGrid.add(customIdPanel);
 contentGrid.add(listPanelDemo);
+contentGrid.add(imgPanel);
 
 appPannel.add(header);
 appPannel.add(contentGrid);

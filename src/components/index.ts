@@ -1,3 +1,5 @@
+export * from './TawtImage';
+export * from './TawtImageFolder';
 export * from './TawtButton';
 export * from './TawtList';
 export * from './TawtLabel';
