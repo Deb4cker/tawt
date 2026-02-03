@@ -39,6 +39,7 @@ export const CssProperties = {
     WHITE_SPACE: 'white-space',
     CURSOR: 'cursor',
     GAP: 'gap',
+    BOX_SIZING: 'box-sizing',
     OVERFLOW: 'overflow',
 } as const;
 

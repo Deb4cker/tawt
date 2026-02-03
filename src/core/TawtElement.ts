@@ -338,20 +338,42 @@ export abstract class TawtBase {
     /**
      * Set padding (internal spacing).
      */
+    /**
+     * Set padding (internal spacing).
+     */
     public setPadding(padding: string | number): this;
     public setPadding(padding: number, unit: CssMeasure): this;
-    public setPadding(padding: string | number, unit?: CssMeasure): this {
-        const value = unit ? `${padding}${unit}` : padding;
+    public setPadding(top: number, right: number, bottom: number, left: number, unit?: CssMeasure): this;
+    public setPadding(arg1: string | number, arg2?: CssMeasure | number, arg3?: number, arg4?: number, unit?: CssMeasure): this {
+        if (typeof arg1 === 'number' && typeof arg2 === 'number' && typeof arg3 === 'number' && typeof arg4 === 'number') {
+            const u = unit || CssMeasure.PX;
+            return this.setCSS(CssProperties.PADDING, `${arg1}${u} ${arg2}${u} ${arg3}${u} ${arg4}${u}`);
+        }
+
+        const value = arg2 && Object.values(CssMeasure).includes(arg2 as CssMeasure)
+            ? `${arg1}${arg2}`
+            : arg1;
         return this.setCSS(CssProperties.PADDING, value);
     }
 
     /**
      * Set margin (external spacing).
      */
+    /**
+     * Set margin (external spacing).
+     */
     public setMargin(margin: string | number): this;
     public setMargin(margin: number, unit: CssMeasure): this;
-    public setMargin(margin: string | number, unit?: CssMeasure): this {
-        const value = unit ? `${margin}${unit}` : margin;
+    public setMargin(top: number, right: number, bottom: number, left: number, unit?: CssMeasure): this;
+    public setMargin(arg1: string | number, arg2?: CssMeasure | number, arg3?: number, arg4?: number, unit?: CssMeasure): this {
+        if (typeof arg1 === 'number' && typeof arg2 === 'number' && typeof arg3 === 'number' && typeof arg4 === 'number') {
+            const u = unit || CssMeasure.PX;
+            return this.setCSS(CssProperties.MARGIN, `${arg1}${u} ${arg2}${u} ${arg3}${u} ${arg4}${u}`);
+        }
+
+        const value = arg2 && Object.values(CssMeasure).includes(arg2 as CssMeasure)
+            ? `${arg1}${arg2}`
+            : arg1;
         return this.setCSS(CssProperties.MARGIN, value);
     }
 

@@ -1,5 +1,6 @@
 import {
     CssDisplay,
+    CssBoxSizing,
     CssPosition,
     CssOverflow,
     CssFlexDirection,
@@ -76,6 +77,15 @@ export class TawtCSSClass {
     }
     public get display(): CssDisplay | undefined {
         return this._display;
+    }
+
+    // Box Sizing
+    private _boxSizing: CssBoxSizing | undefined;
+    public set boxSizing(value: CssBoxSizing | undefined) {
+        this._boxSizing = value;
+    }
+    public get boxSizing(): CssBoxSizing | undefined {
+        return this._boxSizing;
     }
 
     // Position
@@ -373,6 +383,7 @@ export class TawtCSSClass {
 
         // Map private fields to CSS property names (kebab-case)
         if (this._display !== undefined) props[CssProperties.DISPLAY] = this._display;
+        if (this._boxSizing !== undefined) props[CssProperties.BOX_SIZING] = this._boxSizing;
         if (this._position !== undefined) props[CssProperties.POSITION] = this._position;
         if (this._top !== undefined) props[CssProperties.TOP] = this._top;
         if (this._right !== undefined) props[CssProperties.RIGHT] = this._right;
