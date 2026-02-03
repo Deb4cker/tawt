@@ -207,7 +207,6 @@ import {
     CssProperties,
     CssTimingFunction,
     TawtApplication,
-    TawtApplication,
     FontFamilies,
     TawtList,
 } from 'tawt';
