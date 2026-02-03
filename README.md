@@ -209,6 +209,7 @@ import {
     TawtApplication,
     FontFamilies,
     TawtList,
+    TawtFormLabel,
 } from 'tawt';
 
 // -------------------------------------------------------------------------
@@ -285,14 +286,6 @@ const formTitle = new TawtLabel('Login Form Demo').setFontWeight(
     CssFontWeight.BOLD
 );
 
-const userField = new TawtTextField(undefined, inputStyle).setPlaceholder(
-    'Username (try "admin")'
-);
-
-const passField = new TawtTextField(undefined, inputStyle)
-    .setAttribute('type', 'password')
-    .setPlaceholder('Password');
-
 const submitBtn = new TawtButton('Login');
 submitBtn
     .setPadding('10px')
@@ -307,9 +300,31 @@ const form = new TawtForm()
     .applyCSSClass(cardStyle) // Reusing the card class
     .setWidth('350px');
 
+const userLabel = new TawtFormLabel(
+    'Username:',
+    undefined,
+    'lbl-username'
+).setFor('input-username');
+const userField = new TawtTextField(
+    undefined,
+    inputStyle,
+    'input-username'
+).setPlaceholder('Type "admin"');
+
+const passLabel = new TawtFormLabel(
+    'Password:',
+    undefined,
+    'lbl-password'
+).setFor('input-password');
+const passField = new TawtTextField(undefined, inputStyle, 'input-password')
+    .setAttribute('type', 'password')
+    .setPlaceholder('*****');
+
 // Semantic structure
 form.addComponent(formTitle)
+    .addComponent(userLabel)
     .addField(userField)
+    .addComponent(passLabel)
     .addField(passField)
     .addComponent(submitBtn);
 

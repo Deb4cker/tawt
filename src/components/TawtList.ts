@@ -14,7 +14,11 @@ export class TawtList extends TawtElement {
      * @param cssClass Optional style.
      * @param id Optional custom ID.
      */
-    constructor(ordered: boolean = false, cssClass?: TawtCSSClass, id?: string) {
+    constructor(
+        ordered: boolean = false,
+        cssClass?: TawtCSSClass,
+        id?: string
+    ) {
         super(ordered ? TagNames.OL : TagNames.UL, cssClass, id);
     }
 

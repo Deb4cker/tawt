@@ -1,6 +1,7 @@
 export * from './TawtButton';
 export * from './TawtList';
 export * from './TawtLabel';
+export * from './TawtFormLabel';
 export * from './TawtTextField';
 export * from './TawtPanel';
 export * from './TawtMainPanel';

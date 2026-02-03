@@ -2,6 +2,7 @@ import {
     TawtPanel,
     TawtList,
     TawtLabel,
+    TawtFormLabel,
     TawtButton,
     TawtTextField,
     TawtForm,
@@ -103,13 +104,25 @@ const formTitle = new TawtLabel('Login Form Demo').setFontWeight(
     CssFontWeight.BOLD
 );
 
-const userField = new TawtTextField(undefined, inputStyle).setPlaceholder(
-    'Username (try "admin")'
-);
+const userLabel = new TawtFormLabel(
+    'Username:',
+    undefined,
+    'lbl-username'
+).setFor('input-username');
+const userField = new TawtTextField(
+    undefined,
+    inputStyle,
+    'input-username'
+).setPlaceholder('Type "admin"');
 
-const passField = new TawtTextField(undefined, inputStyle)
+const passLabel = new TawtFormLabel(
+    'Password:',
+    undefined,
+    'lbl-password'
+).setFor('input-password');
+const passField = new TawtTextField(undefined, inputStyle, 'input-password')
     .setAttribute('type', 'password')
-    .setPlaceholder('Password');
+    .setPlaceholder('*****');
 
 const submitBtn = new TawtButton('Login');
 submitBtn
@@ -127,7 +140,9 @@ const form = new TawtForm()
 
 // Semantic structure
 form.addComponent(formTitle)
+    .addComponent(userLabel)
     .addField(userField)
+    .addComponent(passLabel)
     .addField(passField)
     .addComponent(submitBtn);
 
@@ -217,11 +232,16 @@ autoIdCard.add(listPanel);
 // =========================================================================
 // Demo 4: Custom ID via Constructor
 // =========================================================================
-const customIdPanel = new TawtPanel(cardStyle, 'custom-id-panel-container')
-    .setWidth('350px');
+const customIdPanel = new TawtPanel(
+    cardStyle,
+    'custom-id-panel-container'
+).setWidth('350px');
 
-const customIdTitle = new TawtLabel('Custom ID Demo', undefined, 'lbl-custom-title')
-    .setFontWeight(CssFontWeight.BOLD);
+const customIdTitle = new TawtLabel(
+    'Custom ID Demo',
+    undefined,
+    'lbl-custom-title'
+).setFontWeight(CssFontWeight.BOLD);
 
 const customIdBtn = new TawtButton(
     'Button with Custom ID',
@@ -229,7 +249,8 @@ const customIdBtn = new TawtButton(
     undefined,
     'btn-custom-id-123'
 );
-customIdBtn.setPadding('10px')
+customIdBtn
+    .setPadding('10px')
     .setBackground(CssColors.GREEN)
     .setColor(CssColors.WHITE)
     .setBorderRadius('6px')
@@ -237,37 +258,49 @@ customIdBtn.setPadding('10px')
 
 const checkIdLabel = new TawtLabel('Inspect me to see ID="btn-custom-id-123"');
 
-customIdPanel.add(customIdTitle)
-    .add(customIdBtn)
-    .add(checkIdLabel);
+customIdPanel.add(customIdTitle).add(customIdBtn).add(checkIdLabel);
 
 // =========================================================================
 // Demo 5: TawtList (ul / ol)
 // =========================================================================
-const listPanelDemo = new TawtPanel(cardStyle, 'list-demo-panel').setWidth('350px');
+const listPanelDemo = new TawtPanel(cardStyle, 'list-demo-panel').setWidth(
+    '350px'
+);
 
-const listTitle = new TawtLabel('List Demo', undefined, 'lbl-list-title').setFontWeight(CssFontWeight.BOLD);
+const listTitle = new TawtLabel(
+    'List Demo',
+    undefined,
+    'lbl-list-title'
+).setFontWeight(CssFontWeight.BOLD);
 
 // Unordered List (default)
-const ulLabel = new TawtLabel('Unordered List (Default):').setFontSize('14px').setColor('#555');
+const ulLabel = new TawtLabel('Unordered List (Default):')
+    .setFontSize('14px')
+    .setColor('#555');
 const simpleList = new TawtList(false, undefined, 'my-ul-list');
 simpleList.push('First Item (String)');
 simpleList.push('Second Item (String)');
 simpleList.setCSS('list-style-position', 'inside'); // Fix bullet position inside padding
 
 // Pushing a TawtElement
-const richItem = new TawtLabel('I am a TawtLabel inside a LI').setColor(CssColors.BLUE);
+const richItem = new TawtLabel('I am a TawtLabel inside a LI').setColor(
+    CssColors.BLUE
+);
 simpleList.push(richItem);
 
 // Ordered List
-const olLabel = new TawtLabel('Ordered List (Numbered):').setFontSize('14px').setColor('#555').setMargin('10px 0 0 0');
+const olLabel = new TawtLabel('Ordered List (Numbered):')
+    .setFontSize('14px')
+    .setColor('#555')
+    .setMargin('10px 0 0 0');
 const orderedList = new TawtList(true, undefined, 'my-ol-list');
 orderedList.setCSS('list-style-position', 'inside');
 orderedList.push('Step 1: Initialize');
 orderedList.push('Step 2: Execute');
 orderedList.push('Step 3: Verify');
 
-listPanelDemo.add(listTitle)
+listPanelDemo
+    .add(listTitle)
     .add(ulLabel)
     .add(simpleList)
     .add(olLabel)
