@@ -1,5 +1,6 @@
 import {
     TawtPanel,
+    TawtList,
     TawtLabel,
     TawtButton,
     TawtTextField,
@@ -240,6 +241,38 @@ customIdPanel.add(customIdTitle)
     .add(customIdBtn)
     .add(checkIdLabel);
 
+// =========================================================================
+// Demo 5: TawtList (ul / ol)
+// =========================================================================
+const listPanelDemo = new TawtPanel(cardStyle, 'list-demo-panel').setWidth('350px');
+
+const listTitle = new TawtLabel('List Demo', undefined, 'lbl-list-title').setFontWeight(CssFontWeight.BOLD);
+
+// Unordered List (default)
+const ulLabel = new TawtLabel('Unordered List (Default):').setFontSize('14px').setColor('#555');
+const simpleList = new TawtList(false, undefined, 'my-ul-list');
+simpleList.push('First Item (String)');
+simpleList.push('Second Item (String)');
+simpleList.setCSS('list-style-position', 'inside'); // Fix bullet position inside padding
+
+// Pushing a TawtElement
+const richItem = new TawtLabel('I am a TawtLabel inside a LI').setColor(CssColors.BLUE);
+simpleList.push(richItem);
+
+// Ordered List
+const olLabel = new TawtLabel('Ordered List (Numbered):').setFontSize('14px').setColor('#555').setMargin('10px 0 0 0');
+const orderedList = new TawtList(true, undefined, 'my-ol-list');
+orderedList.setCSS('list-style-position', 'inside');
+orderedList.push('Step 1: Initialize');
+orderedList.push('Step 2: Execute');
+orderedList.push('Step 3: Verify');
+
+listPanelDemo.add(listTitle)
+    .add(ulLabel)
+    .add(simpleList)
+    .add(olLabel)
+    .add(orderedList);
+
 // -------------------------------------------------------------------------
 // 5. Mount Application
 // -------------------------------------------------------------------------
@@ -247,6 +280,7 @@ contentGrid.add(form);
 contentGrid.add(dynamicCard);
 contentGrid.add(autoIdCard);
 contentGrid.add(customIdPanel);
+contentGrid.add(listPanelDemo);
 
 appPannel.add(header);
 appPannel.add(contentGrid);
