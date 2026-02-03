@@ -29,7 +29,7 @@ To use use TAWT in a Vanilla project, you need an entry point (usually `index.ht
 
 **1. Create `index.html`**
 
-Define an element where your app will mount (e.g., `<div id="app"></div>`).
+Define your entry HTML.
 
 ```html
 <!doctype html>
@@ -40,7 +40,6 @@ Define an element where your app will mount (e.g., `<div id="app"></div>`).
         <title>My TAWT App</title>
     </head>
     <body>
-        <div id="app"></div>
         <!-- Load your script as a module -->
         <script type="module" src="/src/main.ts"></script>
     </body>
@@ -139,9 +138,6 @@ const app = new TawtPanel();
 
 // Mount to body (default)
 app.mount();
-
-// OR Mount to a specific selector
-app.mount('#app');
 ```
 
 ---
@@ -281,7 +277,7 @@ card.add(loginButton);
 app.add(card);
 
 // --- Mount ---
-app.mount('#app');
+app.mount();
 ```
 
 ## 🤝 Contributing
