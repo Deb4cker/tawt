@@ -1,10 +1,10 @@
-import { Mouse } from '../core/Events';
-import { TawtElement } from '../core/TawtElement';
-import { BUTTON } from '../dom/TagNames';
+import { Mouse, TawtElement } from '../core';
+import { TawtCSSClass } from '../css';
+import { TagNames } from '../dom';
 
 export class TawtButton extends TawtElement {
-    constructor(text?: string, onClick?: (e: any) => void) {
-        super(BUTTON);
+    constructor(text?: string, onClick?: (e: any) => void, cssClass?: TawtCSSClass) {
+        super(TagNames.BUTTON, cssClass);
         this.setText(text || '');
         if (onClick) {
             this.onClick(onClick);

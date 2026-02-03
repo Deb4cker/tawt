@@ -1,19 +1,20 @@
-import { TawtElement } from '../core/TawtElement';
-import { INPUT } from '../dom/TagNames';
+import { TawtElement } from '../core';
+import { TawtCSSClass } from '../css';
+import { TagNames } from '../dom';
 
 export class TawtTextField extends TawtElement {
-    constructor(initialText?: string) {
-        super(INPUT);
+    constructor(initialText?: string, cssClass?: TawtCSSClass) {
+        super(TagNames.INPUT, cssClass);
         this.setAttribute('type', 'text');
         this.setValue(initialText || '');
     }
 
     public getValue(): string {
-        return this._jqueryElement.val() as string;
+        return (this._htmlElement as HTMLInputElement).value;
     }
 
     public setValue(value: string): this {
-        this._jqueryElement.val(value);
+        (this._htmlElement as HTMLInputElement).value = value;
         return this;
     }
 

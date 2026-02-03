@@ -10,10 +10,10 @@ export default defineConfig({
             fileName: 'tawt',
         },
         rollupOptions: {
-            external: ['jquery'],
+            // external: [], // No external dependencies
             output: {
                 globals: {
-                    jquery: '$',
+                    // No globals
                 },
             },
         },

@@ -1,8 +1,9 @@
-import { TawtBase } from '../core/TawtElement';
-import { MAIN } from '../dom/TagNames';
+import { TawtBase } from '../core';
+import { TawtCSSClass } from '../css';
+import { TagNames } from '../dom';
 
 export class TawtMainPanel extends TawtBase {
-    constructor() {
-        super(MAIN);
+    constructor(cssClass?: TawtCSSClass) {
+        super(TagNames.MAIN, cssClass);
     }
 }

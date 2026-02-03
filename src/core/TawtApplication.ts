@@ -1,27 +1,38 @@
 import { TawtElement } from './TawtElement';
-import { TawtMainPanel } from '../components/TawtMainPanel';
-import { CssProperties } from '../css/CssProperties';
-import { main, body } from '../dom/QueryElements';
+import { TawtMainPanel } from '../components';
+import { CssProperties } from '../css';
+import { body } from '../dom';
 
+/**
+ * The main application entry point for Tawt.
+ * 
+ * RESPONSIBILITY:
+ * This class initializes the document body styles and sets up the root `TawtMainPanel`.
+ * It acts as the container for all other Tawt components.
+ */
 export class TawtApplication {
     public main: TawtMainPanel;
 
     constructor() {
         const bodyElement = body();
-        bodyElement.empty();
-        bodyElement.css(CssProperties.MARGIN, '0');
-        bodyElement.css(CssProperties.PADDING, '0');
-        bodyElement.css(CssProperties.WIDTH, '100vw');
-        bodyElement.css(CssProperties.HEIGHT, '100vh');
-        bodyElement.css(CssProperties.OVERFLOW, 'hidden');
+        bodyElement.innerHTML = '';
+        bodyElement.style.setProperty(CssProperties.MARGIN, '0');
+        bodyElement.style.setProperty(CssProperties.PADDING, '0');
+        bodyElement.style.setProperty(CssProperties.WIDTH, '100vw');
+        bodyElement.style.setProperty(CssProperties.HEIGHT, '100vh');
+        bodyElement.style.setProperty(CssProperties.OVERFLOW, 'hidden');
 
         this.main = new TawtMainPanel();
-        const mainPanelElement = main();
-        mainPanelElement.css(CssProperties.WIDTH, '100%');
-        mainPanelElement.css(CssProperties.HEIGHT, '100%');
 
-        mainPanelElement.attr('id', 'app');
-        bodyElement.append(mainPanelElement);
+        // Attach the TawtMainPanel to the existing DOM.
+        // TawtMainPanel encapsulates the main application container.
+        const mainPanelElement = this.main.htmlElement;
+        mainPanelElement.style.setProperty(CssProperties.WIDTH, '100%');
+        mainPanelElement.style.setProperty(CssProperties.HEIGHT, '100%');
+        mainPanelElement.id = 'app';
+
+        // Append the main panel to the body, serving as the root of the Tawt application.
+        bodyElement.appendChild(mainPanelElement);
     }
 
     public add(component: TawtElement) {

@@ -2,7 +2,11 @@
 
 > A lightweight, Swing-inspired TypeScript library for building web user interfaces with a fluent, object-oriented API.
 
-TAWT brings the organized, object-oriented approach of Java Swing to the modern web, wrapped in the safety and developer experience of TypeScript. It leverages jQuery for DOM manipulation but provides a cleaner, component-based abstraction layer.
+TAWT brings the organized, object-oriented approach of Java Swing to the modern web, wrapped in the safety and developer experience of TypeScript. It provides a cleaner, component-based abstraction layer over native DOM.
+
+> [!WARNING]
+> **This project is currently under active development.**
+> If you would like to know more about the project or contribute, please contact us at **tawt_development@proton.me**.
 
 ## ✨ Features
 
@@ -11,6 +15,7 @@ TAWT brings the organized, object-oriented approach of Java Swing to the modern 
 - **Type Safety**: Written in TypeScript with full type definitions.
 - **Flexbox Made Easy**: Built-in helpers for Flexbox layouts (`.setFlex()`, `.setFlexGrow()`, etc.).
 - **CSS Abstractions**: Manage styles via a structured API without juggling raw CSS strings.
+- **Zero jQuery**: Now completely native and lightweight (Previous versions depended on jQuery).
 
 ## 📦 Installation
 
@@ -18,46 +23,75 @@ TAWT brings the organized, object-oriented approach of Java Swing to the modern 
 npm install tawt
 ```
 
-_Note: jQuery is a peer dependency._
-
 ## 🚀 Usage
 
-Here is a simple example of how to create a basic application with a label and a button:
+You can use TAWT in two ways: **Direct Imports** (Recommended for performance/production) or **Registry Usage** (Rapid prototyping).
+
+### 1. Direct Imports (Recommended)
+
+Better for Tree Shaking and performance.
 
 ```typescript
 import {
-    TawtApplication,
-    TawtButton,
-    TawtLabel,
     TawtPanel,
+    TawtLabel,
+    TawtButton,
+    CssColors,
+    CssMeasure,
+    CssDisplay,
+    CssJustify,
     CssAlign,
+    CssFlexDirection,
 } from 'tawt';
 
-// Initialize the application (automatically attaches to the body)
-const app = new TawtApplication();
+const app = new TawtPanel();
+app.setSize(100, CssMeasure.VW, 100, CssMeasure.VH)
+    .setBackground(CssColors.WHITE)
+    .setDisplay(CssDisplay.FLEX)
+    .setFlexDirection(CssFlexDirection.COLUMN)
+    .setJustifyContent(CssJustify.CENTER)
+    .setAlignItems(CssAlign.CENTER);
 
-// Create a panel to hold our components
-const mainPanel = app.getMainPanel();
+const label = new TawtLabel('Hello from TAWT!')
+    .setFontSize(32, CssMeasure.PX)
+    .setColor(CssColors.BLACK);
 
-// Configure layout (Flexbox)
-mainPanel.setFlex(undefined, undefined, CssAlign.CENTER);
-
-// Create components
-const titleLabel = new TawtLabel('Welcome to TAWT!')
-    .setFontSize('2rem')
-    .setMargin(20);
-
-const actionButton = new TawtButton('Click Me', () => {
-    alert('Button Clicked!');
+const button = new TawtButton('Click Me', () => {
+    label.setText('You clicked the button!');
+    label.setColor(CssColors.BLUE);
 })
-    .setPadding(10)
-    .setBackground('#007bff')
-    .setColor('white')
-    .setBorderRadius(5);
+    .setPadding(10, CssMeasure.PX)
+    .setBackground(CssColors.GRAY_LIGHT)
+    .setBorderRadius(4, CssMeasure.PX);
 
-// Add components to the main panel
-mainPanel.add(titleLabel);
-mainPanel.add(actionButton);
+app.add(label);
+app.add(button);
+
+// Mount to DOM
+app.mount(); // Defaults to body
+```
+
+### 2. Registry Usage (Quick Prototyping)
+
+Access everything from a single `tawt()` function.
+
+```typescript
+import { tawt } from 'tawt';
+
+// Destructure components and CSS helpers
+const {
+    components: {
+        tawtPanel: TawtPanel,
+        tawtLabel: TawtLabel,
+        tawtButton: TawtButton,
+    },
+    css: {
+        cssProperties: { CssColors, CssMeasure },
+    },
+} = tawt();
+
+const app = new TawtPanel();
+// ... usage is the same from here
 ```
 
 ## 🧩 Core Components
@@ -69,6 +103,7 @@ The base class for all components. Provides methods for:
 - **Styling**: `setCSS`, `setVisible`, `setBackground`, `setColor`...
 - **Layout**: `setFlex`, `setWidth`, `setHeight`, `setMargin`, `setPadding`...
 - **Events**: `on`, `off`, `onClick`...
+- **Mounting**: `mount()` (attach to body), `mount('#app')`...
 
 ### `TawtButton`
 
@@ -84,7 +119,7 @@ A text input field.
 
 ```typescript
 const input = new TawtTextField()
-    .setPlaceholder('Enter your name')
+    .setAttribute('placeholder', 'Enter your name')
     .setValue('John Doe');
 
 console.log(input.getValue());
@@ -92,7 +127,7 @@ console.log(input.getValue());
 
 ### `TawtLabel`
 
-A simple text display component (renders as a `<span>`).
+A simple text display component (renders as a `<span>` or other textual tag).
 
 ```typescript
 new TawtLabel('Hello World').setFontWeight('bold');

@@ -1,9 +1,10 @@
-import { TawtElement } from '../core/TawtElement';
-import { SPAN } from '../dom/TagNames';
+import { TawtElement } from '../core';
+import { TawtCSSClass } from '../css';
+import { TagNames } from '../dom';
 
 export class TawtLabel extends TawtElement {
-    constructor(text?: string) {
-        super(SPAN);
+    constructor(text?: string, cssClass?: TawtCSSClass) {
+        super(TagNames.SPAN, cssClass);
         this.setText(text || '');
     }
 

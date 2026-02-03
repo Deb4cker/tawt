@@ -1,22 +1,58 @@
-import $ from 'jquery';
 import {
     CssProperties,
     CssAlign,
     CssDisplay,
     CssFlexDirection,
     CssJustify,
-} from '../css/CssProperties';
-import { CssMeasure } from '../css/CssMeasures';
+    CssMeasure,
+    TawtCSSClass
+} from '../css';
 
+/**
+ * Base abstract class for all Tawt components.
+ * 
+ * DESIGN NOTE:
+ * This class wraps a native `HTMLElement`. It provides a fluent API similar to
+ * Java Swing, abstracting away the direct DOM manipulation.
+ * 
+ * INTERNAL USAGE:
+ * Contributors should avoid accessing `_htmlElement` directly unless implementing
+ * a new core feature that cannot be achieved via existing methods.
+ */
 export abstract class TawtBase {
-    protected _jqueryElement: JQuery<HTMLElement>;
+    /**
+     * The underlying native DOM element.
+     * Protected visibility allows subclasses (specific components) to manipulate it directly if needed.
+     */
+    protected _htmlElement: HTMLElement;
 
     /**
      * Create a new TawtBase.
      * @param tagName The HTML tag name to create (e.g. 'div', 'button').
+     * @param cssClass Optional TawtCSSClass to apply.
      */
-    constructor(tagName: string) {
-        this._jqueryElement = $(`<${tagName}>`);
+    constructor(tagName: string, cssClass?: TawtCSSClass) {
+        this._htmlElement = document.createElement(tagName);
+        if (cssClass) {
+            this.applyCSSClass(cssClass);
+        }
+    }
+
+    /**
+     * Applies a set of CSS properties defined in a `TawtCSSClass` object.
+     * 
+     * @param cssClass The TawtCSSClass instance containing style definitions.
+     * @returns this instance for method chaining.
+     * 
+     * IMPLEMENTATION DETAIL:
+     * Iterates over valid properties in the TawtCSSClass and applies them via `setCSS`.
+     */
+    public applyCSSClass(cssClass: TawtCSSClass): this {
+        const props = cssClass.getValidProperties();
+        Object.entries(props).forEach(([property, value]) => {
+            this.setCSS(property, value);
+        });
+        return this;
     }
 
     // =========================================================================
@@ -24,18 +60,14 @@ export abstract class TawtBase {
     // =========================================================================
 
     /**
-     * Get the underlying JQuery element.
-     * Use this only if you need to perform operations not covered by the TawtElement API.
+     * Exposes the underlying `HTMLElement` for cases where direct DOM access is required.
+     * 
+     * CAUTION:
+     * Direct manipulation of this element may bypass Tawt's internal state tracking consistent logic.
+     * Use with care.
      */
-    protected get jqueryElement(): JQuery<HTMLElement> {
-        return this._jqueryElement;
-    }
-
-    /**
-     * Get the underlying native HTMLElement.
-     */
-    public get htmlElement(): HTMLElement | undefined {
-        return this._jqueryElement.get(0);
+    public get htmlElement(): HTMLElement {
+        return this._htmlElement;
     }
 
     // =========================================================================
@@ -43,12 +75,16 @@ export abstract class TawtBase {
     // =========================================================================
 
     /**
-     * Set a CSS property.
-     * @param property The CSS property name.
-     * @param value The value to set.
+     * Sets a single CSS property on the element.
+     * 
+     * @param property The CSS property name (kebab-case preferred, e.g., 'background-color').
+     * @param value The value to apply.
+     * 
+     * NOTE:
+     * Uses `style.setProperty` to ensure compatibility and correct handling of priority (though priority is not currently exposed).
      */
     public setCSS(property: string, value: string | number): this {
-        this._jqueryElement.css(property, value);
+        this._htmlElement.style.setProperty(property, String(value));
         return this;
     }
 
@@ -58,7 +94,7 @@ export abstract class TawtBase {
      * @returns The value of the property.
      */
     public getCSS(property: string): string {
-        return this._jqueryElement.css(property);
+        return this._htmlElement.style.getPropertyValue(property);
     }
 
     // =========================================================================
@@ -461,7 +497,7 @@ export abstract class TawtBase {
      * Set inner text.
      */
     public setText(text: string): this {
-        this._jqueryElement.text(text);
+        this._htmlElement.textContent = text;
         return this;
     }
 
@@ -469,14 +505,14 @@ export abstract class TawtBase {
      * Get inner text.
      */
     public getText(): string {
-        return this._jqueryElement.text();
+        return this._htmlElement.textContent || '';
     }
 
     /**
      * Set inner HTML.
      */
     public setHTML(html: string): this {
-        this._jqueryElement.html(html);
+        this._htmlElement.innerHTML = html;
         return this;
     }
 
@@ -484,14 +520,14 @@ export abstract class TawtBase {
      * Get inner HTML.
      */
     public getHTML(): string {
-        return this._jqueryElement.html();
+        return this._htmlElement.innerHTML;
     }
 
     /**
      * Get inner HTML (Deprecated: use getHTML() instead).
      */
     public get getHtml(): string {
-        return this._jqueryElement.html();
+        return this._htmlElement.innerHTML;
     }
 
     // =========================================================================
@@ -502,7 +538,7 @@ export abstract class TawtBase {
      * Set visibility (show/hide).
      */
     public setVisible(visible: boolean): this {
-        visible ? this._jqueryElement.show() : this._jqueryElement.hide();
+        this._htmlElement.style.display = visible ? '' : 'none';
         return this;
     }
 
@@ -510,7 +546,12 @@ export abstract class TawtBase {
      * Enable or disable the element.
      */
     public setEnabled(enabled: boolean): this {
-        this._jqueryElement.prop('disabled', !enabled);
+        if (enabled) {
+            this._htmlElement.removeAttribute('disabled');
+            return this;
+        }
+
+        this._htmlElement.setAttribute('disabled', 'disabled');
         return this;
     }
 
@@ -525,7 +566,7 @@ export abstract class TawtBase {
      * Set an HTML attribute.
      */
     public setAttribute(attribute: string, value: string | number): this {
-        this._jqueryElement.attr(attribute, value);
+        this._htmlElement.setAttribute(attribute, String(value));
         return this;
     }
 
@@ -533,14 +574,14 @@ export abstract class TawtBase {
      * Get an HTML attribute value.
      */
     public getAttribute(attribute: string): string | undefined {
-        return this._jqueryElement.attr(attribute);
+        return this._htmlElement.getAttribute(attribute) || undefined;
     }
 
     /**
      * Remove an HTML attribute.
      */
     public removeAttribute(attribute: string): this {
-        this._jqueryElement.removeAttr(attribute);
+        this._htmlElement.removeAttribute(attribute);
         return this;
     }
 
@@ -553,9 +594,9 @@ export abstract class TawtBase {
      */
     public on(
         event: string,
-        handler: (event: JQuery.TriggeredEvent) => void
+        handler: (event: Event) => void
     ): this {
-        this._jqueryElement.on(event, handler);
+        this._htmlElement.addEventListener(event, handler);
         return this;
     }
 
@@ -564,9 +605,14 @@ export abstract class TawtBase {
      */
     public off(
         event: string,
-        handler?: (event: JQuery.TriggeredEvent) => void
+        handler?: (event: Event) => void
     ): this {
-        this._jqueryElement.off(event, handler);
+        if (handler) {
+            this._htmlElement.removeEventListener(event, handler);
+        }
+        // Note: Without handler, removeEventListener doesn't work like jQuery's .off(). 
+        // Native DOM requires the specific handler instance to remove it.
+        // For strict compatibility we'd need to store handlers, but for now we follow native behavior.
         return this;
     }
 
@@ -576,12 +622,40 @@ export abstract class TawtBase {
 
     /**
      * Add a child component to this component.
-     * Takes TSSwingElement, NOT TSSwingBase, preventing TSMainPanel from being added if it doesn't extend TSSwingElement.
      */
-    public add(component: TawtElement | JQuery | HTMLElement | string): this {
-        component instanceof TawtBase
-            ? this._jqueryElement.append(component.jqueryElement)
-            : this._jqueryElement.append(component as any);
+    public add(component: TawtElement | HTMLElement | string): this {
+        if (component instanceof TawtBase) {
+            this._htmlElement.appendChild(component.htmlElement);
+            return this;
+        }
+
+        if (component instanceof HTMLElement) {
+            this._htmlElement.appendChild(component);
+            return this;
+        }
+
+        this._htmlElement.appendChild(document.createTextNode(String(component)));
+        return this;
+    }
+
+    // =========================================================================
+    // Mounting
+    // =========================================================================
+
+    /**
+     * Mounts the component to the DOM.
+     * @param destination Selector string (e.g. '#app', 'body') or HTMLElement. Defaults to 'body'.
+     */
+    public mount(destination: string | HTMLElement = 'body'): this {
+        const target = typeof destination === 'string'
+            ? document.querySelector(destination)
+            : destination;
+
+        if (!target) {
+            throw new Error(`Tawt: Target element not found for selector "${destination}"`);
+        }
+
+        target.appendChild(this._htmlElement);
         return this;
     }
 }
@@ -591,7 +665,7 @@ export class TawtElement extends TawtBase {
      * Set the element ID.
      */
     public setID(id: string): this {
-        this._jqueryElement.attr('id', id);
+        this._htmlElement.id = id;
         return this;
     }
 
@@ -599,7 +673,7 @@ export class TawtElement extends TawtBase {
      * Add a CSS class.
      */
     public addClass(className: string): this {
-        this._jqueryElement.addClass(className);
+        this._htmlElement.classList.add(className);
         return this;
     }
 
@@ -607,7 +681,7 @@ export class TawtElement extends TawtBase {
      * Remove a CSS class.
      */
     public removeClass(className: string): this {
-        this._jqueryElement.removeClass(className);
+        this._htmlElement.classList.remove(className);
         return this;
     }
 }
