@@ -1,7 +1,11 @@
 # tawt
 
+<<<<<<< HEAD
 > **A lightweight, fluent, object-oriented UI library for the browser.**  
 > Build web interfaces with TypeScript the way you'd build a Java Swing application — no templates, no JSX, just pure code.
+=======
+> A modern and lightweight library for building web UIs with a **fluent, object-oriented API**.
+>>>>>>> 01e7126ca5b0b6113ebdd1e95a697645a71572ca
 
 [![npm version](https://img.shields.io/npm/v/tawt.svg)](https://www.npmjs.com/package/tawt)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
