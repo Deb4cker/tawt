@@ -228,7 +228,6 @@ export class TawtHttp {
             return response.text() as unknown as T;
         }
 
-        // Try JSON first, fallback to text
         try {
             return await response.json();
         } catch {
@@ -239,7 +238,9 @@ export class TawtHttp {
     /**
      * Static method for quick GET requests.
      */
-    public static async get<T = any>(url: string): Promise<TawtHttpResponse<T>> {
+    public static async get<T = any>(
+        url: string
+    ): Promise<TawtHttpResponse<T>> {
         return new TawtHttp().get<T>(url);
     }
 
