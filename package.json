@@ -1,6 +1,6 @@
 {
     "name": "tawt",
-    "version": "0.0.8",
+    "version": "0.0.9",
     "description": "A lightweight library for building web user interfaces with a fluent, object-oriented API.",
     "author": "Nicolas Debacher <ndebacher@gmail.com>",
     "license": "MIT",
