@@ -20,5 +20,5 @@
             "tawt": ["./src/index.ts"]
         }
     },
-    "include": ["src", "testlib.ts"]
+    "include": ["src", "testlib.ts", "example"]
 }

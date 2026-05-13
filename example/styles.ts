@@ -19,68 +19,87 @@ import {
 
 export const wrapperGlobalStyle = new TawtCSSClass('wrapper-global-style')
     .display(CssDisplay.FLEX)
-    .flexDirection(CssFlexDirection.ROW)
+    .flexDirection(CssFlexDirection.COLUMN)
     .alignItems(CssAlign.CENTER)
-    .justifyContent(CssJustify.CENTER)
     .width(100, CssMeasure.PERCENT)
-    .gap(30)
-    .flexWrap(CssFlexWrap.WRAP)
-    .fontFamily('Inter');
+    .fontFamily('Inter')
+    .setCSS('min-height', '100vh')
+    .setCSS('background-color', '#f8fafc')
+    .setCSS('color', '#0f172a');
 
 export const cardStyle = new TawtCSSClass('demo-card')
     .backgroundColor(CssColors.WHITE)
-    .padding(20, CssMeasure.PX)
-    .borderRadius(12, CssMeasure.PX)
-    .boxShadow('0 2px 10px rgba(0,0,0,0.05)')
-    .flex('1')
+    .padding(32, CssMeasure.PX)
+    .borderRadius(20, CssMeasure.PX)
+    .boxShadow('0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01)')
     .display(CssDisplay.FLEX)
     .flexDirection(CssFlexDirection.COLUMN)
-    .gap(15, CssMeasure.PX);
+    .gap(20, CssMeasure.PX)
+    .setCSS('flex', '1 1 350px')
+    .setCSS('max-width', '500px')
+    .setCSS('border', '1px solid rgba(226, 232, 240, 0.5)')
+    .setCSS('backdrop-filter', 'blur(10px)');
 
 export const inputStyle = new TawtCSSClass('demo-input')
-    .padding(10, CssMeasure.PX)
-    .border('1px solid #ddd')
-    .borderRadius(6, CssMeasure.PX)
+    .padding(12, CssMeasure.PX)
+    .border('1px solid #cbd5e1')
+    .borderRadius(8, CssMeasure.PX)
     .width(100, CssMeasure.PERCENT)
-    .boxSizing(CssBoxSizing.BORDER_BOX);
+    .boxSizing(CssBoxSizing.BORDER_BOX)
+    .setCSS('outline', 'none')
+    .setCSS('transition', 'border-color 0.2s ease, box-shadow 0.2s ease')
+    .setCSS('font-family', 'Inter')
+    .setCSS('font-size', '14px');
 
 export const headerIdStyle = new TawtCSSId('main-header')
-    .backgroundColor('#2c3e50')
     .color(CssColors.WHITE)
-    .padding(20, CssMeasure.PX)
+    .padding(40, CssMeasure.PX)
     .textAlign(CssAlign.CENTER)
-    .fontSize(24, CssMeasure.PX)
+    .fontSize(36, CssMeasure.PX)
     .fontWeight(CssFontWeight.BOLD)
-    .width(100, CssMeasure.PERCENT);
+    .width(100, CssMeasure.PERCENT)
+    .setCSS('background', 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)')
+    .setCSS('box-shadow', '0 4px 20px rgba(0, 0, 0, 0.1)')
+    .setCSS('letter-spacing', '-0.02em');
 
 export const tableCellStyle = new TawtCSSClass('demo-table-cell')
-    .padding(10, CssMeasure.PX)
-    .border('1px solid #ddd')
-    .textAlign(CssTextAlign.LEFT);
+    .padding(12, CssMeasure.PX)
+    .border('none')
+    .setCSS('border-bottom', '1px solid #e2e8f0')
+    .textAlign(CssTextAlign.LEFT)
+    .setCSS('color', '#334155');
 
 export const gridCellStyle = new TawtCSSClass('grid-cell-interactive')
-    .padding(20, CssMeasure.PX)
-    .borderRadius(8, CssMeasure.PX)
+    .padding(24, CssMeasure.PX)
+    .borderRadius(16, CssMeasure.PX)
     .cursor(CssCursor.POINTER)
     .color('#333' as any)
     .fontWeight(CssFontWeight.BOLD)
-    .boxShadow('0 4px 6px rgba(0,0,0,0.1)')
+    .boxShadow('0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)')
     .transition(
         transition(CssProperties.TRANSFORM, 0.2, CssTimingFunction.EASE_OUT)
     );
 
 export const magicBtnStyle = new TawtCSSId('magic-btn')
-    .padding(15, CssMeasure.PX)
-    .backgroundColor(CssColors.PURPLE)
+    .padding(16, CssMeasure.PX)
+    .backgroundColor('#8b5cf6' as any)
     .color(CssColors.WHITE)
     .borderRadius(50, CssMeasure.PX)
     .textAlign(CssAlign.CENTER)
     .cursor(CssCursor.POINTER)
+    .fontWeight(CssFontWeight.BOLD)
+    .setCSS('box-shadow', '0 10px 15px -3px rgba(139, 92, 246, 0.3)')
     .transition(transition(CssProperties.ALL, 0.3, CssTimingFunction.EASE));
 
 export const demosPanelStyle = new TawtCSSClass('demos-panel')
     .fontFamily('Inter')
-    .flex(CssFlexDirection.ROW, CssJustify.CENTER, CssAlign.START)
-    .gap(30, CssMeasure.PX)
+    .display(CssDisplay.FLEX)
+    .flexDirection(CssFlexDirection.ROW)
+    .justifyContent(CssJustify.CENTER)
+    .alignItems(CssAlign.START)
+    .gap(40, CssMeasure.PX)
     .flexWrap(CssFlexWrap.WRAP)
-    .width(100, CssMeasure.PERCENT);
+    .width(100, CssMeasure.PERCENT)
+    .padding(40, CssMeasure.PX)
+    .setCSS('max-width', '1400px')
+    .setCSS('box-sizing', 'border-box');

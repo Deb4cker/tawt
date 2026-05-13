@@ -5,14 +5,12 @@ import {
     CssFontWeight,
     CssFlexDirection,
     CssJustify,
-    TawtImage,
 } from 'tawt';
 import { cardStyle } from '../styles.ts';
 
 export class ImageDemo extends TawtPanel {
     constructor() {
         super(cardStyle, 'img-demo-panel');
-        this.setWidth('350px');
 
         const imgTitle = new TawtLabel(
             'Image Support',

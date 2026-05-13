@@ -3,6 +3,7 @@ export * from './table';
 export * from './TawtImage';
 export * from './TawtImageFolder';
 export * from './TawtButton';
+export * from './TawtButtonShape';
 export * from './TawtList';
 export * from './TawtLabel';
 export * from './TawtFormLabel';

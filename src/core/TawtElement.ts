@@ -27,7 +27,7 @@ export abstract class TawtBase {
 
     /**
      * Configure the pattern used for auto-generated IDs.
-     * @param generator A function that takes the current index and returns an ID string, OR a simple prefix string.
+     * @param pattern A function that takes the current index and returns an ID string, OR a simple prefix string.
      */
     public static setAutoIdPattern(
         pattern: string | ((index: number) => string)
@@ -42,7 +42,6 @@ export abstract class TawtBase {
 
     /**
      * The underlying native DOM element.
-     * Protected visibility allows subclasses (specific components) to manipulate it directly if needed.
      */
     protected _htmlElement: HTMLElement;
 
@@ -62,7 +61,6 @@ export abstract class TawtBase {
             this._htmlElement.id = id;
         }
 
-        // Auto-assign ID if not present
         if (!this._htmlElement.id) {
             this._htmlElement.id = TawtBase._idGenerator(
                 TawtBase._uniqueIdCounter++
@@ -75,10 +73,8 @@ export abstract class TawtBase {
     /**
      * Lifecycle method called after the constructor (and ID generation) is complete.
      * Override this method to initialize your component's UI, add children, or set up events.
-     * This avoids cluttering the constructor.
      */
     protected init(): void {
-        // No-op by default
     }
 
     /**
@@ -86,13 +82,18 @@ export abstract class TawtBase {
      *
      * @param cssClass The TawtCSSClass instance containing style definitions.
      * @returns this instance for method chaining.
-     *
-     * IMPLEMENTATION DETAIL:
-     * Iterates over valid properties in the TawtCSSClass and applies them via `setCSS`.
      */
     public applyCSSClass(cssClass: TawtCSSClass): this {
         cssClass.ensureInjected();
-        this._htmlElement.className = cssClass.className;
+        this._htmlElement.classList.add(cssClass.className);
+        return this;
+    }
+
+    /**
+     * Removes a `TawtCSSClass` from the element.
+     */
+    public removeCSSClass(cssClass: TawtCSSClass): this {
+        this._htmlElement.classList.remove(cssClass.className);
         return this;
     }
 
@@ -121,33 +122,18 @@ export abstract class TawtBase {
         return this._htmlElement.id;
     }
 
-    // =========================================================================
-    // Accessors
-    // =========================================================================
-
     /**
      * Exposes the underlying `HTMLElement` for cases where direct DOM access is required.
-     *
-     * CAUTION:
-     * Direct manipulation of this element may bypass Tawt's internal state tracking consistent logic.
-     * Use with care.
      */
     public get htmlElement(): HTMLElement {
         return this._htmlElement;
     }
-
-    // =========================================================================
-    // General CSS Access methods
-    // =========================================================================
 
     /**
      * Sets a single CSS property on the element.
      *
      * @param property The CSS property name (kebab-case preferred, e.g., 'background-color').
      * @param value The value to apply.
-     *
-     * NOTE:
-     * Uses `style.setProperty` to ensure compatibility and correct handling of priority (though priority is not currently exposed).
      */
     public setCSS(property: string, value: string | number): this {
         this._htmlElement.style.setProperty(property, String(value));

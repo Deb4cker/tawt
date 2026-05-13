@@ -13,6 +13,7 @@ import { ListDemo } from './components/ListDemo.ts';
 import { ImageDemo } from './components/ImageDemo.ts';
 import { DynamicDemo } from './components/DynamicDemo.ts';
 import { HttpDemo } from './components/HttpDemo.ts';
+import { ButtonShapeDemo } from './components/ButtonShapeDemo.ts';
 
 export class Wrapper extends TawtPanel {
     constructor() {
@@ -44,6 +45,7 @@ export class Wrapper extends TawtPanel {
         demosPanel
             .add(new LoginForm())
             .add(new TableDemo())
+            .add(new ButtonShapeDemo())
             .add(new DynamicDemo())
             .add(new ListDemo())
             .add(new ImageDemo())

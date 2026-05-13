@@ -17,7 +17,7 @@ import { cardStyle, inputStyle } from '../styles.ts';
 export class LoginForm extends TawtPanel {
     constructor() {
         super();
-        this.applyCSSClass(cardStyle).setWidth('350px');
+        this.applyCSSClass(cardStyle);
 
         const formTitle = new TawtLabel('Login Form Demo').setFontWeight(
             CssFontWeight.BOLD

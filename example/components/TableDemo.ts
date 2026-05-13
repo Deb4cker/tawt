@@ -10,7 +10,6 @@ import { cardStyle, tableCellStyle } from '../styles.ts';
 export class TableDemo extends TawtPanel {
     constructor() {
         super(cardStyle, 'table-demo-panel');
-        this.setWidth('350px');
 
         const tableTitle = new TawtLabel(
             'Data Table Demo',
@@ -44,7 +43,7 @@ export class TableDemo extends TawtPanel {
             row.addCell().setText(role).applyCSSClass(tableCellStyle);
 
             if (id === '1') {
-                const cell = row.getCell(1); // 'Alice'
+                row.getCell(1); // 'Alice'
             }
         };
 

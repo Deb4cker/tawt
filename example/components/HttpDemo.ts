@@ -7,9 +7,10 @@ import {
     CssFlexDirection,
     CssJustify,
     CssAlign,
-    CssMeasure,
     CssFontWeight,
 } from 'tawt';
+
+import { cardStyle } from '../styles.ts';
 
 /**
  * HTTP Demo Component
@@ -21,17 +22,13 @@ export class HttpDemo extends TawtPanel {
     private resultLabel!: TawtLabel;
 
     constructor() {
-        super(undefined, 'http-demo');
+        super(cardStyle, 'http-demo');
         this.init();
     }
 
     protected init(): void {
-        this.setWidth(100, CssMeasure.PERCENT)
-            .setFlex(CssFlexDirection.COLUMN, CssJustify.START, CssAlign.START)
-            .setGap(20)
-            .setPadding(20)
-            .setBackground('#f9f9f9')
-            .setBorderRadius(8);
+        this.setFlex(CssFlexDirection.COLUMN, CssJustify.START, CssAlign.START)
+            .setGap(20);
 
         // Title
         const title = new TawtLabel('HTTP Client Demo')

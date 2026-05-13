@@ -4,7 +4,6 @@ import { cardStyle } from '../styles.ts';
 export class ListDemo extends TawtPanel {
     constructor() {
         super(cardStyle, 'list-demo-panel');
-        this.setWidth('350px');
 
         const listTitle = new TawtLabel(
             'List Demo',

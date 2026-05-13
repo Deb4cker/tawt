@@ -4,7 +4,6 @@ import { cardStyle, magicBtnStyle } from '../styles.ts';
 export class DynamicDemo extends TawtPanel {
     constructor() {
         super(cardStyle); // No ID
-        this.setWidth('350px');
 
         const dynTitle = new TawtLabel('Dynamic Interactions').setFontWeight(
             CssFontWeight.BOLD

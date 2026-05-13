@@ -2,17 +2,12 @@ import {
     TawtPanel,
     TawtLabel,
     TawtGrid,
-    TawtCSSClass,
     TawtElement,
     TawtList,
     CssMeasure,
     CssFontWeight,
-    CssCursor,
-    CssProperties,
-    CssTimingFunction,
     CssAlign,
     Mouse,
-    transition,
 } from 'tawt';
 import { gridCellStyle } from '../styles.ts';
 
